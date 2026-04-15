@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VINAGA · Asesoría de Moda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="VINAGA_ANALYTICS"></script>
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold-l:#E2C97E;
+  --dark:#1C1208;
+  --titanium:#241A0C;
+  --titanium-2:#2C2010;
+  --text:#F0E6D0;
+  --muted:#9A8A6A;
+  --line:rgba(201,168,76,0.22);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:'Jost',sans-serif;
+  background:radial-gradient(ellipse at top,#332412 0%,var(--dark) 70%);
+  color:var(--text);
+  font-weight:300;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.5px}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{max-width:100%;display:block}
+
+/* Header */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px 10px;
+  background:linear-gradient(to bottom,rgba(13,12,10,.95),rgba(13,12,10,.7) 80%,transparent);
+  backdrop-filter:blur(8px);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:4px;color:var(--gold)}
+.back{color:var(--gold);font-size:15px;padding:10px 16px;opacity:.9;border:1px solid var(--line);border-radius:20px;min-height:40px;min-width:80px}
+.back:active{background:rgba(201,168,76,.1)}
+.back.hidden{visibility:hidden;pointer-events:none}
+.envios-badge{font-family:Jost,sans-serif;font-size:11px;
+color:#C9A84C;border:1px solid #C9A84C55;border-radius:20px;
+padding:3px 10px;white-space:nowrap;margin-right:8px}
+@media(max-width:380px){.envios-badge{display:none}}
+
+.horario-banner{
+  position:sticky;top:60px;z-index:150;
+  background:#1A0E06;color:#B0A898;
+  font-size:10px;letter-spacing:.3px;
+  padding:6px 14px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border-bottom:1px solid rgba(201,168,76,.12);
+}
+.horario-banner span{color:#E2C97E}
+
+/* Progress */
+.progress{
+  position:sticky;top:88px;z-index:99;margin:0 18px;
+  display:flex;gap:6px;
+}
+.progress span{flex:1;height:2px;background:rgba(201,168,76,0.15);border-radius:1px;overflow:hidden;position:relative}
+.progress span.active::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold-l));box-shadow:0 0 8px rgba(201,168,76,.5)}
+
+/* Screen */
+.screen{
+  display:none;
+  padding:80px 20px 120px;
+  min-height:100vh;
+  animation:fade .4s ease;
+}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.title{font-size:28px;line-height:1.15;margin-bottom:6px;color:#fff}
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:22px;letter-spacing:.3px}
+
+/* S0 grid 2x4 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;padding:0 8px;margin-top:16px}
+.card-label{font-size:13px;color:#E2C97E;text-align:center;padding:6px 0;font-family:Jost,sans-serif;display:block}
+.card video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+
+.card-sub{
+  font-size:11px;color:var(--muted);
+  text-align:center;padding:0 8px 8px;
+  font-family:Jost,sans-serif;display:block;
+}
+#s1 .card{
+  background:linear-gradient(160deg,var(--titanium-2),var(--titanium));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;text-align:center;
+}
+#s1 .card .card-label{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;padding:0}
+
+/* Floating WhatsApp */
+.wa-float{
+  position:fixed;bottom:20px;right:20px;z-index:90;pointer-events:auto;
+  background:linear-gradient(135deg,#1A1208,#2C2010);
+  border:1.5px solid var(--gold);
+  color:var(--gold);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
+  padding:12px 16px;border-radius:30px;
+  box-shadow:0 4px 20px rgba(0,0,0,.6),0 0 20px rgba(201,168,76,.2);
+  text-decoration:none;letter-spacing:.5px;
+  display:flex;align-items:center;gap:6px;
+}
+.wa-float:active{transform:scale(.95)}
+.card{
+  position:relative;aspect-ratio:1/1.15;border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,var(--titanium-2),var(--titanium));
+  border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:10px;
+}
+.card.placeholder{
+  background:linear-gradient(160deg,#3a2d14,#1a1208);
+}
+.card.placeholder::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 35%,rgba(201,168,76,.18),transparent 60%);
+}
+.card video,.card .fallback-icon{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.card .fallback-icon{
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,76,.35);font-size:56px;
+  z-index:0;
+}
+.card video{z-index:1;background:transparent}
+.card video.loaded ~ .fallback-icon{display:none}
+.card-label{position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.card-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,10,.85) 0%,transparent 50%);z-index:1}
+.badge{
+  position:absolute;top:10px;right:10px;z-index:3;
+  background:var(--gold);color:var(--dark);
+  font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 8px;border-radius:10px;
+}
+.wa-link{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:28px auto 0;padding:14px;
+  color:var(--gold);font-size:14px;letter-spacing:.5px;
+  border:1px solid var(--line);border-radius:30px;
+  max-width:320px;
+}
+
+/* S1, S2 lists */
+.opt-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.opt{
+  position:relative;
+  padding:22px 20px;
+  background:linear-gradient(135deg,var(--titanium-2),var(--titanium));
+  border:1px solid var(--line);border-radius:14px;
+  font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;
+  text-align:left;transition:all .25s;
+}
+.opt:active{transform:scale(.98);border-color:var(--gold)}
+.opt .sub{display:block;font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.5px}
+.opt.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(201,168,76,.2)}
+
+/* S3 talla */
+.talla-wrap{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.talla-wrap{grid-template-columns:1fr 1fr}}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.field label span{color:var(--gold)}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:2px;background:var(--line);
+  outline:none;border-radius:2px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--gold);cursor:pointer;box-shadow:0 0 10px rgba(201,168,76,.4);
+}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  padding:9px 14px;font-size:12px;
+  border:1px solid var(--line);border-radius:20px;
+  color:var(--text);letter-spacing:.5px;
+}
+.chip.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:500}
+
+/* S3 split layout */
+.s3-split{display:flex;gap:20px;flex-direction:row}
+.s3-panel{
+  flex:1;position:sticky;top:100px;align-self:flex-start;
+  background:#0e0906;border:1px solid var(--line);border-radius:14px;
+  padding:28px 20px;min-height:380px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+}
+.s3-panel .talla-big{font-family:'Cormorant Garamond',serif;font-size:80px;color:var(--gold);line-height:1}
+.s3-panel .talla-sub{font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+.s3-panel .mini-boxes{display:flex;gap:10px}
+.s3-panel .mini-box{
+  background:var(--titanium);border:1px solid var(--line);border-radius:10px;
+  padding:10px 16px;text-align:center;min-width:70px;
+}
+.s3-panel .mini-box .mb-v{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}
+.s3-panel .mini-box .mb-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.s3-panel .fit-btns{display:flex;gap:6px}
+.s3-panel .fit-btn{
+  padding:8px 14px;font-size:11px;border:1px solid var(--line);
+  border-radius:20px;color:var(--text);background:none;cursor:pointer;
+}
+.s3-panel .fit-btn.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:500}
+.s3-controls{flex:1}
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:20px;justify-content:center}
+.stepper .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.stepper .dot.active{border-color:var(--gold);color:var(--gold);font-weight:600}
+.stepper .dot.done{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.stepper .line{width:40px;height:2px;background:var(--line)}
+.stepper .line.done{background:var(--gold)}
+.s3-step{display:none}.s3-step.active{display:block}
+.big-val{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold);text-align:center;margin:4px 0 8px}
+.skip-link{display:block;text-align:center;margin-top:10px;font-size:12px;color:var(--muted);cursor:pointer}
+@media(max-width:600px){
+  .s3-split{flex-direction:column}
+  .s3-panel{position:relative;top:0;min-height:auto;padding:20px 16px}
+  .s3-panel .talla-big{font-size:60px}
+}
+.sugestion{margin-top:16px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold)}
+.disclaimer{font-size:10px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5;max-width:280px}
+
+/* S-Zapatos */
+.sz-result{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  border-radius:14px;padding:20px;text-align:center;margin-bottom:20px;
+}
+.sz-result .sz-eu{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--dark);line-height:1}
+.sz-result .sz-us{font-size:14px;color:rgba(13,12,10,.6);margin-top:2px}
+.sz-result .sz-cm{font-size:12px;color:rgba(13,12,10,.5);margin-top:4px}
+.sz-ruler{
+  display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:10px 0 16px;margin:0 -20px;padding-left:20px;padding-right:20px;
+  scrollbar-width:none;
+}
+.sz-ruler::-webkit-scrollbar{display:none}
+.sz-tile{
+  flex:0 0 72px;scroll-snap-align:center;
+  background:var(--titanium);border:1px solid var(--line);
+  border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;
+}
+.sz-tile.active{border-color:var(--gold);background:rgba(201,168,76,.08);box-shadow:0 0 16px rgba(201,168,76,.2)}
+.sz-tile .t-eu{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff}
+.sz-tile .t-us{font-size:9px;color:var(--muted)}
+.sz-tile .t-cm{font-size:9px;color:var(--gold)}
+.sz-tip{font-size:11px;color:var(--muted);text-align:center;margin:12px 0;line-height:1.6;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.sz-horma{display:flex;gap:8px;margin:16px 0}
+.sz-horma .h-btn{
+  flex:1;padding:12px;border:1px solid var(--line);border-radius:12px;
+  text-align:center;font-size:12px;color:var(--text);background:none;cursor:pointer;
+}
+.sz-horma .h-btn.active{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.sz-horma .h-btn span{display:block;font-family:'Cormorant Garamond',serif;font-size:16px;color:#fff;margin-bottom:2px}
+.sz-divider{height:1px;background:var(--line);margin:18px 0}
+.sz-product{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.sz-product video{width:100px;height:100px;object-fit:cover;border-radius:10px;pointer-events:none}
+.sz-product .sp-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff}
+.sz-product .sp-desc{font-size:11px;color:var(--muted);margin:4px 0;line-height:1.5}
+.sz-product .sp-tags{display:flex;gap:6px;flex-wrap:wrap}
+.sz-product .sp-tag{font-size:9px;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:3px 8px}
+
+/* S4 color */
+.color-section{margin-bottom:28px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-head h3{font-size:20px;color:#fff}
+.h-scroll{
+  display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:0 -20px;padding-left:20px;padding-right:20px;
+}
+.h-scroll::-webkit-scrollbar{display:none}
+.prod{
+  flex:0 0 160px;scroll-snap-align:start;
+  background:var(--titanium);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;position:relative;
+}
+.prod img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#201d19}
+.prod-info{padding:10px}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:15px;color:#fff;line-height:1.2}
+.prod-price{font-size:12px;color:var(--gold);margin-top:4px}
+.prod.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(201,168,76,.3)}
+.prod.selected::after{
+  content:"✓";position:absolute;top:8px;right:8px;
+  width:26px;height:26px;background:var(--gold);color:var(--dark);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;
+}
+
+/* S5 armador */
+.hero-selected{
+  background:var(--titanium-2);border:1px solid var(--gold);
+  border-radius:14px;padding:14px;margin-bottom:20px;
+  display:flex;gap:14px;align-items:center;
+}
+.hero-selected img{width:80px;height:100px;object-fit:cover;border-radius:8px}
+.hero-selected .h-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff}
+.hero-selected .h-price{color:var(--gold);font-size:13px;margin-top:4px}
+.total-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  padding:16px 20px;
+  background:linear-gradient(to top,var(--dark) 60%,transparent);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.total-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.total-amount{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--dark);font-weight:500;letter-spacing:1px;
+  padding:14px 22px;border-radius:30px;font-size:13px;
+  text-transform:uppercase;box-shadow:0 4px 20px rgba(201,168,76,.3);
+}
+
+/* S6 resumen */
+.resume-item{
+  display:flex;gap:12px;padding:12px;
+  background:var(--titanium);border:1px solid var(--line);
+  border-radius:12px;margin-bottom:10px;
+  transition:all .3s;align-items:center;
+}
+.resume-item img{width:60px;height:75px;object-fit:cover;border-radius:8px}
+.resume-item.removed{opacity:.4}
+.resume-item.removed .r-name{text-decoration:line-through}
+.r-cat{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.r-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:#fff;margin:2px 0}
+.r-price{color:var(--gold);font-size:13px}
+.delivery-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.delivery-opt{
+  padding:14px;border:1px solid var(--line);border-radius:12px;
+  font-size:12px;color:var(--text);text-align:center;
+}
+.delivery-opt.active{border-color:var(--gold);background:rgba(201,168,76,.05)}
+.delivery-opt .d-t{font-family:'Cormorant Garamond',serif;font-size:16px;color:#fff;display:block;margin-bottom:4px}
+.delivery-opt .d-s{font-size:10px;color:var(--muted)}
+.cta-group{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.btn-wa{
+  background:#25D366;color:#fff;padding:14px;border-radius:30px;
+  font-weight:500;letter-spacing:.5px;font-size:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+
+/* Exit modal */
+.modal{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:var(--titanium-2);border:1px solid var(--gold);
+  border-radius:16px;padding:26px;max-width:340px;width:100%;
+}
+.modal-box h3{font-size:24px;color:#fff;margin-bottom:8px}
+.modal-box p{font-size:12px;color:var(--muted);margin-bottom:18px}
+.modal-box .opt{padding:14px;font-size:14px;margin-bottom:8px}
+.modal-box .btn-primary{width:100%;margin-top:10px}
+
+.loader{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.empty{color:var(--muted);font-size:12px;padding:20px;text-align:center}
+</style>
+<meta id="vcfg" data-t1="patTsukb90z9D" data-t2="CcTH.b1f01a768be11e8a42329ec621a8cbac7145d360333cf4c6036eef0f4e81c353">  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5LT4WKSFE2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5LT4WKSFE2');</script>
+  <!-- Meta Pixel -->
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','433829739358488');fbq('track','PageView');</script>
+  <!-- Tracking -->
+  <script>
+  function trackScreen(id){if(typeof gtag!=='undefined')gtag('event','screen_view',{screen_name:id});if(typeof fbq!=='undefined')fbq('trackCustom','ScreenView',{screen:id});}
+  function trackCategoria(cat){if(typeof gtag!=='undefined')gtag('event','select_content',{content_type:'categoria',item_id:cat});if(typeof fbq!=='undefined')fbq('trackCustom','SelectCategoria',{categoria:cat});}
+  function trackWhatsApp(d){if(typeof gtag!=='undefined')gtag('event','generate_lead',{value:1,currency:'COP',categoria:d.cat||'',talla:d.talla||''});if(typeof fbq!=='undefined')fbq('track','Lead',{content_category:d.cat||''});}
+  </script>
+  <style id="splashCss">
+  #splash{position:fixed;inset:0;background:#1C1208;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s ease}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash-logo{font-family:Georgia,serif;font-size:48px;color:#C9A84C;letter-spacing:8px;font-weight:300;animation:fadeUp .8s ease forwards}
+  #splash-sub{font-size:11px;color:#9A8B7A;letter-spacing:3px;margin-top:8px;animation:fadeUp .8s .2s ease both}
+  #splash-line{width:0;height:1px;background:#C9A84C;margin-top:20px;animation:expand .8s .4s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes expand{from{width:0;opacity:0}to{width:40px;opacity:1}}
+  </style>
+  <script id="splashJs">
+  window.addEventListener("DOMContentLoaded",function(){
+    window._appStart=Date.now();
+    var sp=document.getElementById("splash");
+    if(sp){setTimeout(function(){sp.classList.add("hide");setTimeout(function(){sp.remove();},700);},1800);}
+  });
+  </script>
+<style>.card-plain{background:#140d06;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:160px;border:0.5px solid #3a2d20}.card-icon{font-size:32px;line-height:1}</style>
+</head>
+<body>
+  <div id="splash"><div id="splash-logo">VINAGA</div><div id="splash-sub">ASESORIA DIGITAL</div><div id="splash-line"></div></div>
+
+
+<header class="topbar">
+  <div class="logo">VINAGA</div>
+  <span class="envios-badge">📦 Enviamos a todo el país</span>
+  <button class="back hidden" id="backBtn" type="button">← Volver</button>
+</header>
+
+<div class="horario-banner">
+  📍 Cra 74B #52A-69, Normandía · Bogotá&nbsp;&nbsp;|&nbsp;&nbsp;<span>Lun–Sáb 10am–7pm</span>&nbsp;·&nbsp;<span>Dom y Fest 11am–4pm</span>
+</div>
+
+<div class="progress" id="progress">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- S0 -->
+<section class="screen active" id="s0">
+<h1 class="title serif">Asesoría gratuita</h1>
+<p class="subtitle">Selecciona el catálogo · desliza para ver todos ↓</p>
+
+<div class="grid2">
+
+  <button class="card" onclick="window.nav('trajes')">
+    <span class="badge">MÁS PEDIDO</span>
+    <video autoplay loop muted playsinline src="/videos/trajes.mp4"></video>
+    <span class="card-label">Trajes</span>
+  </button>
+
+  <button class="card" onclick="window.nav('blazer')">
+    <video autoplay loop muted playsinline src="/videos/blazer.mp4"></video>
+    <span class="card-label">Blazer y combinados</span>
+  </button>
+
+  <button class="card" onclick="window.nav('gabanes')">
+    <video autoplay loop muted playsinline src="/videos/gabanes.mp4"></video>
+    <span class="card-label">Gabanes</span>
+  </button>
+
+  <button class="card" onclick="window.nav('accesorios')">
+    <video autoplay loop muted playsinline src="/videos/accesorios.mp4"></video>
+    <span class="card-label">Accesorios</span>
+  </button>
+
+  <button class="card" onclick="window.nav('camisas')">
+    <video autoplay loop muted playsinline src="/videos/camisas.mp4"></video>
+    <span class="card-label">Camisas y Buzos</span>
+  </button>
+
+  <button class="card" onclick="window.nav('zapatos')">
+    <video autoplay loop muted playsinline src="/videos/zapatos.mp4"></video>
+    <span class="card-label">Zapatos</span>
+  </button>
+
+  <button class="card" onclick="window.nav('buzos_capota')">
+    <video autoplay loop muted playsinline src="/videos/buzos_capota.mp4"></video>
+    <span class="card-label">Buzos de capota</span>
+  </button>
+
+</div>
+
+<a class="wa-link" id="waDirect0" href="#">Prefiero hablar por WhatsApp →</a>
+</section>
+
+<!-- S1 -->
+<section class="screen" id="s1">
+  <div style="padding:16px 16px 8px;text-align:center"><div style="display:inline-block;padding:12px 24px;border:0.5px solid #C9A84C44;border-radius:30px;font-family:Georgia,serif;font-size:18px;color:#C9A84C;letter-spacing:1px;background:#C9A84C0a">¿Para qué ocasión lo buscas?</div><div style="font-size:11px;color:#9A8B7A;margin-top:8px;letter-spacing:.5px">Cuéntanos y armamos el look ideal para ti</div></div>
+  <div class="grid2" id="s1Grid"></div>
+</section>
+
+<!-- S2 -->
+<section class="screen" id="s2">
+<style>
+.s2-wrap{padding:20px 20px 24px;display:flex;flex-direction:column;justify-content:flex-start}
+.s2-intro{font-size:13px;color:#E2C97E;text-align:center;margin-bottom:20px;line-height:1.6}
+.s2-titulo{font-family:Georgia,serif;font-size:26px;color:#C9A84C;text-align:center;letter-spacing:1px;margin-bottom:10px;margin-top:8px}
+.s2-card{display:flex;align-items:center;gap:0;border-radius:12px;overflow:hidden;border:1.5px solid #2a1c0c;margin-bottom:12px;cursor:pointer;transition:all .2s;background:#140d06}
+.s2-card:active{opacity:.85}
+.s2-card.hot{border-color:#5a2a10}
+.s2-card.med{border-color:#1a3a5e}
+.s2-card.cold{border-color:#1a2a3a}
+.s2-icon{width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px}
+.hot .s2-icon{background:#2a1008}
+.med .s2-icon{background:#0a1a2a}
+.cold .s2-icon{background:#0a1220}
+.s2-info{padding:10px 12px;flex:1}
+.s2-clima{font-size:15px;color:#E2C97E;font-weight:500;margin-bottom:4px}
+.s2-ciudades{font-size:11px;color:#9A8B7A;margin-bottom:4px}
+.s2-tela{font-size:10px;color:#C9A84C;background:#C9A84C18;border:0.5px solid #C9A84C33;padding:3px 8px;border-radius:4px;display:inline-block}
+</style>
+<div class="s2-wrap">
+  <div class="s2-titulo">¿Para qué clima es el traje?</div>
+  <div class="s2-intro">Selecciona tu ciudad o el clima donde lo vas a usar. Con esto te recomendamos la tela perfecta y los colores que mejor te van a funcionar.</div>
+  <div class="s2-card hot" onclick="s2Elegir('calido')">
+    <div class="s2-icon">&#9728;</div>
+    <div class="s2-info">
+      <div class="s2-clima">Clima calido</div>
+      <div class="s2-ciudades">Medellin, Cali, Barranquilla, Cartagena</div>
+      <div class="s2-tela">Recomendado: Lino Liviano</div>
+    </div>
+  </div>
+  <div class="s2-card med" onclick="s2Elegir('templado')">
+    <div class="s2-icon">&#9729;</div>
+    <div class="s2-info">
+      <div class="s2-clima">Clima templado</div>
+      <div class="s2-ciudades">Bucaramanga, Pereira, Manizales, Armenia</div>
+      <div class="s2-tela">Ambas telas funcionan</div>
+    </div>
+  </div>
+  <div class="s2-card cold" onclick="s2Elegir('frio')">
+    <div class="s2-icon">&#9925;</div>
+    <div class="s2-info">
+      <div class="s2-clima">Clima frio</div>
+      <div class="s2-ciudades">Bogota, Tunja, Pasto, Zipaquira</div>
+      <div class="s2-tela">Recomendado: Pano Soho</div>
+    </div>
+  </div>
+</div>
+<script>
+function s2Elegir(clima){
+  if(!window.state) window.state={};
+  window.state.clima=clima;
+  var sc=document.querySelectorAll('.screen');
+  for(var i=0;i<sc.length;i++) sc[i].classList.remove('active');
+  var s3=document.getElementById('s3');
+  if(s3){s3.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);}
+  if(typeof trackScreen==='function') trackScreen('s3');
+}
+</script>
+</section>
+
+<!-- S3 Talla -->
+<section class="screen" id="s3">
+<style>
+.s3-wrap{padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.s3-hint{font-size:11px;color:#9A8B7A;text-align:center;line-height:1.6}
+.s3-sl-lbl{display:flex;justify-content:space-between;font-size:11px;color:#9A8B7A;margin-bottom:4px}
+.s3-sl-val{color:#C9A84C;font-weight:500}
+.s3-slider{width:100%;height:4px;background:#2a1c0c;border-radius:2px;outline:none;-webkit-appearance:none;cursor:pointer}
+.s3-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#C9A84C;border:2px solid #1C1208;cursor:pointer}
+.s3-talla-box{background:#0e0906;border-radius:12px;padding:14px;text-align:center}
+.s3-talla-letra{font-family:Georgia,serif;font-size:64px;color:#C9A84C;line-height:1}
+.s3-talla-lbl{font-size:9px;color:#5a4a36;letter-spacing:2px;margin-top:2px}
+.s3-camisa-q{font-size:13px;color:#E2C97E;font-weight:500;text-align:center;line-height:1.4}
+.s3-camisa-sub{font-size:10px;color:#9A8B7A;text-align:center;margin-top:2px}
+.s3-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.s3-cam{padding:8px 12px;border:0.5px solid #2a1c0c;border-radius:14px;font-size:11px;color:#9A8B7A;cursor:pointer;transition:all .15s;font-family:Jost,sans-serif}
+.s3-cam.on{background:#C9A84C;color:#1C1208;border-color:#C9A84C;font-weight:600}
+.s3-aviso{background:#1a1007;border-left:2px solid #C9A84C44;padding:8px 10px;border-radius:0 6px 6px 0;font-size:10px;color:#9A8B7A;line-height:1.5}
+.s3-continuar{width:100%;padding:16px;background:#C9A84C;color:#1C1208;font-family:Jost,sans-serif;font-size:14px;font-weight:700;border:none;border-radius:10px;cursor:pointer;letter-spacing:.5px}
+</style>
+<div class="s3-wrap">
+  <div class="s3-hint">Mueve los controles para calcular tu talla estimada</div>
+  <div>
+    <div class="s3-sl-lbl"><span>Estatura</span><span class="s3-sl-val" id="s3EstVal">175 cm</span></div>
+    <input type="range" class="s3-slider" id="s3Est" min="155" max="210" value="175" oninput="s3Actualizar()">
+  </div>
+  <div>
+    <div class="s3-sl-lbl"><span>Peso</span><span class="s3-sl-val" id="s3PesVal">75 kg</span></div>
+    <input type="range" class="s3-slider" id="s3Pes" min="50" max="130" value="75" oninput="s3Actualizar()">
+  </div>
+  <div class="s3-talla-box">
+    <div class="s3-talla-letra" id="s3TallaLetra">M</div>
+    <div class="s3-talla-lbl">TALLA ESTIMADA DEL TRAJE</div>
+  </div>
+  <div class="s3-camisa-q">¿Qué talla de camisa usas normalmente?</div>
+  <div class="s3-camisa-sub">Esto nos ayuda a afinar el ajuste del cuello y mangas</div>
+  <div class="s3-chips">
+    <div class="s3-cam" onclick="s3SetCam(this,'XS')">XS</div>
+    <div class="s3-cam" onclick="s3SetCam(this,'S')">S</div>
+    <div class="s3-cam on" onclick="s3SetCam(this,'M')">M</div>
+    <div class="s3-cam" onclick="s3SetCam(this,'L')">L</div>
+    <div class="s3-cam" onclick="s3SetCam(this,'XL')">XL</div>
+    <div class="s3-cam" onclick="s3SetCam(this,'2XL')">2XL</div>
+    <div class="s3-cam" onclick="s3SetCam(this,'3XL')">3XL</div>
+  </div>
+  <div class="s3-aviso">Nuestro asesor confirma tu talla exacta antes del pedido — no te preocupes si no estás seguro.</div>
+  <button class="s3-continuar" onclick="s3Continuar()">CONTINUAR</button>
+</div>
+<script>
+var s3Cam='M';
+var s3TallaMap=[
+  [0,63,155,164,'XS'],[0,63,165,174,'S'],
+  [64,80,155,164,'S'],[64,80,165,174,'M'],[64,80,175,184,'M'],
+  [81,95,165,174,'M'],[81,95,175,184,'L'],[81,95,185,210,'L'],
+  [96,115,165,174,'L'],[96,115,175,184,'L'],[96,115,185,210,'XL'],
+  [116,130,165,210,'XL']
+];
+function s3CalcTalla(est,pes){
+  for(var i=0;i<s3TallaMap.length;i++){
+    var r=s3TallaMap[i];
+    if(pes>=r[0]&&pes<=r[1]&&est>=r[2]&&est<=r[3]) return r[4];
+  }
+  if(pes>115) return 'XL';
+  if(est>190) return 'XL';
+  return 'M';
+}
+function s3Actualizar(){
+  var est=parseInt(document.getElementById('s3Est').value);
+  var pes=parseInt(document.getElementById('s3Pes').value);
+  document.getElementById('s3EstVal').textContent=est+' cm';
+  document.getElementById('s3PesVal').textContent=pes+' kg';
+  var t=s3CalcTalla(est,pes);
+  document.getElementById('s3TallaLetra').textContent=t;
+  if(!window.state) window.state={};
+  window.state.talla={talla:t,fit:'regular',camisa:s3Cam,est:est,pes:pes};
+}
+function s3SetCam(el,v){
+  document.querySelectorAll('.s3-cam').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on'); s3Cam=v;
+  if(!window.state) window.state={};
+  window.state.talla=window.state.talla||{};
+  window.state.talla.camisa=v;
+}
+function s3Continuar(){
+  s3Actualizar();
+  if(typeof showScreen==='function') showScreen('s4');
+  else if(typeof nav==='function') nav('s4');
+}
+document.addEventListener('DOMContentLoaded',s3Actualizar);
+if(document.readyState!=='loading') s3Actualizar();
+</script>
+</section>
+
+<!-- S-Zapatos -->
+<section class="screen" id="s-zapatos">
+  <h1 class="title serif">Talla de zapato</h1>
+  <p class="subtitle">Toca tu talla o desliza para encontrar tu número</p>
+
+  <div class="sz-result" id="szResult">
+    <div class="sz-eu" id="zEU">40</div>
+    <div class="sz-us" id="zUS">US 7.5-8</div>
+    <div class="sz-cm" id="zCM">26–27 cm de pie</div>
+  </div>
+
+  <div class="sz-ruler" id="zRuler">
+    <div class="sz-tile" data-idx="0"><div class="t-eu">36</div><div class="t-us">US 4-4.5</div><div class="t-cm">22–23 cm</div></div>
+    <div class="sz-tile" data-idx="1"><div class="t-eu">37</div><div class="t-us">US 5-5.5</div><div class="t-cm">23.5–24 cm</div></div>
+    <div class="sz-tile" data-idx="2"><div class="t-eu">38</div><div class="t-us">US 6-6.5</div><div class="t-cm">24.5–25 cm</div></div>
+    <div class="sz-tile" data-idx="3"><div class="t-eu">39</div><div class="t-us">US 7</div><div class="t-cm">25.5–26 cm</div></div>
+    <div class="sz-tile active" data-idx="4"><div class="t-eu">40</div><div class="t-us">US 7.5-8</div><div class="t-cm">26–27 cm</div></div>
+    <div class="sz-tile" data-idx="5"><div class="t-eu">41</div><div class="t-us">US 8.5-9</div><div class="t-cm">27–27.5 cm</div></div>
+    <div class="sz-tile" data-idx="6"><div class="t-eu">42</div><div class="t-us">US 9.5-10</div><div class="t-cm">28–28.5 cm</div></div>
+    <div class="sz-tile" data-idx="7"><div class="t-eu">43</div><div class="t-us">US 10.5-11</div><div class="t-cm">29–29.5 cm</div></div>
+    <div class="sz-tile" data-idx="8"><div class="t-eu">44</div><div class="t-us">US 11-11.5</div><div class="t-cm">30–30.5 cm</div></div>
+    <div class="sz-tile" data-idx="9"><div class="t-eu">45</div><div class="t-us">US 12</div><div class="t-cm">31–31.5 cm</div></div>
+  </div>
+
+  <div class="sz-tip">Pon el pie en papel, marca del talón al dedo más largo y mide en cm.</div>
+
+  <div class="sz-horma" id="szHorma">
+    <button class="h-btn active" data-h="normal"><span>Normal / Ancha</span>Pie estándar</button>
+    <button class="h-btn" data-h="estrecha"><span>Europea estrecha</span>Pie delgado</button>
+  </div>
+
+  <div class="sz-divider"></div>
+
+  <div class="sz-product">
+    <video autoplay loop muted playsinline src="/videos/zapatos.mp4" style="width:100px;height:100px;object-fit:cover;border-radius:10px;border:0.5px solid #3a2d20"></video>
+    <div>
+      <div class="sp-title">Zapatos VINAGA</div>
+      <div class="sp-desc">Horma premium, acabado artesanal. Disponibles en tallas 36–45.</div>
+      <div class="sp-tags">
+        <span class="sp-tag">Cuero genuino</span>
+        <span class="sp-tag">Tallas EU</span>
+        <span class="sp-tag">Normal y Estrecha</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn-primary" onclick="zapContinuar()">CONTINUAR →</button>
+  </div>
+
+  <script>
+  (function(){
+    document.querySelectorAll('#zRuler .sz-tile').forEach(function(tile){
+      tile.addEventListener('click',function(){
+        document.querySelectorAll('#zRuler .sz-tile').forEach(function(t){t.classList.remove('active')});
+        tile.classList.add('active');
+        document.getElementById('zEU').textContent=tile.querySelector('.t-eu').textContent;
+        document.getElementById('zUS').textContent=tile.querySelector('.t-us').textContent;
+        document.getElementById('zCM').textContent=tile.querySelector('.t-cm').textContent.replace(' cm','')+' cm de pie';
+      });
+    });
+    document.querySelectorAll('#szHorma .h-btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('#szHorma .h-btn').forEach(function(x){x.classList.remove('active')});
+        b.classList.add('active');
+      });
+    });
+    // Scroll to active
+    var act=document.querySelector('#zRuler .sz-tile.active');
+    if(act) setTimeout(function(){act.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},300);
+  })();
+  
+function zapContinuar(){
+  if(!window.state)window.state={};
+  window.state.cat='zapatos';
+  window.state.zapato={
+    eu:document.getElementById('zEU')?document.getElementById('zEU').textContent:'',
+    horma:document.querySelector('#s-zapatos .h-btn.active')?document.querySelector('#s-zapatos .h-btn.active').textContent.trim():''
+  };
+  var sc=document.querySelectorAll('.screen');
+  for(var i=0;i<sc.length;i++)sc[i].classList.remove('active');
+  var s4=document.getElementById('s4');
+  if(s4){s4.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);if(typeof s4Render==='function')s4Render();}
+}
+</script>
+</section>
+
+<!-- S4 Color -->
+<section class="screen" id="s4">
+<style>
+.s4-wrap{padding:8px;display:flex;flex-direction:column;gap:6px}
+.s4-header{background:#0e0906;border-radius:9px;overflow:hidden;border:0.5px solid #2a1c0c}
+.s4-wa-row{padding:8px 10px;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid #2a1c0c;cursor:pointer}
+.s4-wa-icon{width:30px;height:30px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.s4-wa-info{flex:1}
+.s4-wa-t{font-size:11px;color:#fff;font-weight:600}
+.s4-wa-s{font-size:9px;color:#9A8B7A;margin-top:1px}
+.s4-wa-arr{font-size:14px;color:#25D366;flex-shrink:0}
+.s4-explore-row{padding:8px 10px;display:flex;align-items:center;gap:8px}
+.s4-explore-txt{flex:1}
+.s4-explore-t{font-family:Georgia,serif;font-size:13px;color:#C9A84C;line-height:1.4}
+.s4-explore-s{font-size:9px;color:#9A8B7A;margin-top:2px;line-height:1.5}
+.s4-arrow-down{width:24px;height:24px;border-radius:50%;background:#C9A84C22;border:0.5px solid #C9A84C44;display:flex;align-items:center;justify-content:center}
+.s4-arrow-lbl{font-size:6px;color:#C9A84C;letter-spacing:.3px;text-align:center;margin-top:1px}
+.s4-divd{display:flex;align-items:center;gap:6px}
+.s4-divl{flex:1;height:0.5px;background:#C9A84C44}
+.s4-divt{font-size:9px;color:#C9A84C;letter-spacing:.5px;white-space:nowrap}
+.s4-total{display:flex;align-items:center;justify-content:space-between}
+.s4-tv{font-family:Georgia,serif;font-size:16px;color:#C9A84C}
+.s4-ts{font-size:8px;color:#9A8B7A}
+.s4-cot{padding:8px 14px;font-size:10px;font-weight:700;border:none;border-radius:6px;cursor:pointer}
+.s4-cot-off{background:#2a1c0c;color:#5a4a36}
+.s4-cot-on{background:#C9A84C;color:#1C1208}
+.s4-sep{height:0.5px;background:#2a1c0c}
+.s4-sec-t{font-size:9px;color:#C9A84C;font-weight:500;letter-spacing:.5px;margin-bottom:5px}
+.s4-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.s4-row::-webkit-scrollbar{display:none}
+.s4c{flex-shrink:0;width:150px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
+.s4c.sel{border-color:#C9A84C}
+.s4c-img{width:150px;height:190px;position:relative;background:#140d06}
+.s4c-img img{width:100%;height:100%;object-fit:contain;display:block;padding:4px;background:#140d06}
+.s4c-disp-ok{position:absolute;top:0;left:0;right:0;background:#4a9a6a;padding:3px 5px;text-align:center}
+.s4c-disp-no{position:absolute;top:0;left:0;right:0;background:#2a1c0c;padding:3px 5px}
+.s4c-disp-t{font-size:7px;color:#fff;font-weight:600;text-align:center}
+.s4c-disp-no .s4c-disp-t{color:#9A8B7A}
+.s4c-pre{position:absolute;bottom:0;left:0;right:0;padding:4px 6px;background:linear-gradient(0deg,#0e0906ee,transparent)}
+.s4c-pv{font-size:11px;color:#C9A84C;font-weight:500}
+.s4c-info{padding:4px 6px}
+.s4c-n{font-size:9px;color:#E2C97E;margin-bottom:2px}
+.s4c-mat{font-size:8px;color:#9A8B7A;margin-bottom:2px}
+.s4c-fab{font-size:8px;color:#5a4a36;margin-bottom:3px;line-height:1.4}
+.s4c-ag{width:100%;padding:4px;border-radius:4px;font-size:8px;font-weight:600;border:none;cursor:pointer;text-align:center}
+.s4c-ag-ok{background:#4a9a6a22;color:#4a9a6a;border:0.5px solid #4a9a6a44}
+.s4c-ag-enc{background:#1a1007;color:#9A8B7A;border:0.5px solid #3a2d20}
+.s4c-ag-on{background:#C9A84C;color:#1C1208}.s4c-dok{background:#4a9a6a;padding:3px 5px;text-align:center;font-size:7px;color:#fff;font-weight:600}.s4c-dno{background:#2a1c0c;padding:3px 5px;text-align:center;font-size:7px;color:#9A8B7A;font-weight:500}.s4c-btns{display:flex;gap:4px;margin-top:3px}.s4c-btns button{flex:1}.s4c-ver{flex:1;padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:8px;cursor:pointer;text-align:center}.s4c-mat{font-size:8px;color:#9A8B7A;margin-bottom:3px}.s4c-expand{padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:7px;cursor:pointer;text-align:center;line-height:1.2;flex:1}
+.s4-prox{background:#140d06;border-radius:6px;padding:8px 10px;font-size:9px;color:#5a4a36;text-align:center;font-style:italic}
+.s4-outfit-btn{width:100%;padding:10px;background:transparent;border:0.5px solid #3a2d20;border-radius:8px;color:#9A8B7A;font-size:9px;cursor:pointer;text-align:center}
+.s4-outfit-tag{background:#C9A84C18;border:0.5px solid #C9A84C33;border-radius:6px;padding:4px 8px;font-size:9px;color:#C9A84C;text-align:center;margin-bottom:4px}
+</style>
+<div class="s4-wrap">
+  <div class="s4-header">
+    <div class="s4-wa-row" onclick="s4IrAsesor()">
+      <div class="s4-wa-icon">&#128172;</div>
+      <div class="s4-wa-info">
+        <div class="s4-wa-t">Ya sabes lo que quieres?</div>
+        <div class="s4-wa-s">Habla con un asesor y te ayudamos de una</div>
+      </div>
+      <div class="s4-wa-arr">&#8250;</div>
+    </div>
+    <div class="s4-explore-row">
+      <div class="s4-explore-txt">
+        <div class="s4-explore-t">O mira aca y arma tu look</div>
+        <div class="s4-explore-s">Agrega lo que quieras y al final te mandamos la cotizacion</div>
+      </div>
+    </div>
+  </div>
+  <div class="s4-divd"><div class="s4-divl"></div><div class="s4-divt">escoge el producto de tu agrado</div><div class="s4-divl"></div></div>
+  <div class="s4-total">
+    <div><div class="s4-tv" id="s4Total">$0</div><div class="s4-ts" id="s4TotalSub">Agrega algo para ver el precio</div></div>
+    <button class="s4-cot s4-cot-off" id="s4CotBtn" onclick="s4Cotizar()">COTIZAR</button>
+  </div>
+  <div id="s4SecTrajes">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">TRAJES</div>
+  <div class="s4-row" id="s4RowTrajes"></div>
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">CHALECOS</div>
+  <div class="s4-row" id="s4RowChalecos"><div class="s4-prox">Muy pronto</div></div>
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">CAMISAS Y BUZOS</div>
+  <div class="s4-row" id="s4RowCamisas"><div class="s4-prox">Muy pronto</div></div>
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">ZAPATOS</div>
+  <div class="s4-row" id="s4RowZapatos"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <div id="s4SecBlazer" style="display:none">
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">BLAZERS</div>
+    <div class="s4-row" id="s4RowBlazer"><div class="s4-prox">Muy pronto</div></div>
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">PANTALONES</div>
+    <div class="s4-row" id="s4RowPantalon"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <div id="s4SecGabanes" style="display:none">
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">GABANES</div>
+    <div class="s4-row" id="s4RowGabanes"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <div id="s4SecCamisas" style="display:none">
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">CAMISAS</div>
+    <div class="s4-row" id="s4RowCamisasCat"><div class="s4-prox">Muy pronto</div></div>
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">BUZOS EN HILO</div>
+    <div class="s4-row" id="s4RowBuzosHilo"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <div id="s4SecCapota" style="display:none">
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">BUZOS DE CAPOTA</div>
+    <div class="s4-row" id="s4RowCapota"><div class="s4-prox">Muy pronto</div></div>
+  <div id="s4SecAccesorios" style="display:none">
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">CORBATAS Y CORBATINES</div>
+    <div class="s4-row" id="s4RowCorbatas"><div class="s4-prox">Muy pronto</div></div>
+    <div class="s4-sep"></div>
+    <div class="s4-sec-t">ACCESORIOS</div>
+    <div class="s4-row" id="s4RowAccesorios"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  </div>
+  <div id="s4OutfitTags"></div>
+  <button class="s4-outfit-btn" onclick="s4AgregarOtro()">+ Quiero armar otro outfit</button>
+</div>
+<script>
+var s4Outfit={items:[],total:0},s4Outfits=[];
+var S4_SHEET_ID='1McCcnwhejGGd4Mteg37RO1Nbuknb7GLetvsYxnwxIv4';
+var S4_SHEET_NAME='VINAGA_Catalogo_Bot';
+var S4_CACHE={},S4_CONFECCION=100000;
+function s4IrAsesor(){var msg='#VINAGA-APP\nHola, quisiera hablar con un asesor VINAGA para que me ayude a elegir.';if(window.state){if(window.state.ocasion)msg+='. Busco algo para: '+window.state.ocasion;if(window.state.talla)msg+='. Mi talla estimada: '+window.state.talla.talla;}window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');}
+function s4ParseGViz(txt){return JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));}
+function s4Render(){var cat=(window.state&&window.state.cat)||'trajes';var secB=document.getElementById('s4SecBlazer');if(secB)secB.style.display=(cat==='blazer')?'block':'none';var secT=document.getElementById('s4SecTrajes');if(secT)secT.style.display=(cat==='blazer'||cat==='gabanes'||cat==='camisas'||cat==='buzos_hilo'||cat==='accesorios'||cat==='buzos_capota'||cat==='accesorios')?'none':'block';var secCam=document.getElementById('s4SecCamisas');if(secCam)secCam.style.display=(cat==='camisas'||cat==='buzos_hilo')?'block':'none';var secCap=document.getElementById('s4SecCapota');if(secCap)secCap.style.display=(cat==='buzos_capota')?'block':'none';var secAcc=document.getElementById('s4SecAccesorios');if(secAcc)secAcc.style.display=(cat==='accesorios')?'block':'none';var secG=document.getElementById('s4SecGabanes');if(secG)secG.style.display=(cat==='gabanes')?'block':'none';var oc=(window.state&&window.state.ocasion)||'hero';if(cat==='accesorios'){S4_CACHE={};};if(S4_CACHE[oc]){s4BuildGrid(S4_CACHE[oc]);return;}var q="SELECT *";var url='https://docs.google.com/spreadsheets/d/'+S4_SHEET_ID+'/gviz/tq?tqx=out:json&sheet='+encodeURIComponent(S4_SHEET_NAME)+'&tq='+encodeURIComponent(q);var row=document.getElementById('s4RowTrajes');if(row)row.innerHTML='<div class="s4-prox">Cargando...</div>';fetch(url).then(function(r){return r.text();}).then(function(txt){var json=s4ParseGViz(txt);var rows=(json.table&&json.table.rows)||[];var data=rows.map(function(r){var v=r.c;var disp=v[5]?v[5].v:1;return{tipo:v[0]?v[0].v:'',color:v[1]?v[1].v:'',ocasion:v[2]?v[2].v:'',url:v[3]?v[3].v:'',precio:v[4]?Number(v[4].v):0,disponible:disp===1||disp===true||disp==='TRUE'||disp==='1'};}).filter(function(d){return d.url;});S4_CACHE[oc]=data;s4BuildGrid(data);}).catch(function(){var r=document.getElementById('s4RowTrajes');if(r)r.innerHTML='<div class="s4-prox">Error cargando</div>';});}
+function s4BuildGrid(data){var oc=(window.state&&window.state.ocasion)||'hero';function f(tipo){var seen={};return data.filter(function(d){if((d.tipo||"").toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc&&d.ocasion!=='hero')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}var trajes=f('traje_lino_liviano').concat(f('traje_soho'));var row=document.getElementById('s4RowTrajes');if(row){row.innerHTML='';trajes.forEach(function(item){row.appendChild(s4MakeCard(item));});if(!trajes.length)row.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var chals=f('CHALECO');var rCh=document.getElementById('s4RowChalecos');if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(item){rCh.appendChild(s4MakeCard(item));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}var camsT=f('CAMISA');var rCmT=document.getElementById('s4RowCamisas');if(rCmT){rCmT.innerHTML='';if(camsT.length)camsT.forEach(function(item){rCmT.appendChild(s4MakeCard(item));});else rCmT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var zapsT=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(f(t));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZT=document.getElementById('s4RowZapatos');if(rZT){rZT.innerHTML='';if(zapsT.length)zapsT.forEach(function(item){rZT.appendChild(s4MakeCard(item));});else rZT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var catB=(window.state&&window.state.cat)||'trajes';var fT=function(tipo){var seen={};return data.filter(function(d){if((d.tipo||'').toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc&&d.ocasion!=='hero')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});};
+if(catB==='accesorios'){var corbs=data.filter(function(d){return(d.tipo||'').toUpperCase()==='KIT_DE_CORBATA';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCor=document.getElementById('s4RowCorbatas');if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
+if(catB==='gabanes'){var gabs=['GABAN_MARINERO','GABAN_TIPO_BLAZER','GABAN_MURCIELAGO','GABAN_ROMEO'].reduce(function(acc,t){return acc.concat(fT(t));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rG=document.getElementById('s4RowGabanes');if(rG){rG.innerHTML='';if(gabs.length)gabs.forEach(function(col){rG.appendChild(s4MakeCard(col));});else rG.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
+if(catB==='zapatos'){var zaps=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(fT(t));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZ=document.getElementById('s4RowZapatos');if(rZ){rZ.innerHTML='';if(zaps.length)zaps.forEach(function(col){rZ.appendChild(s4MakeCard(col));});else rZ.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
+if(catB==='buzos_capota'){var caps=fT('CHAQUETA').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCp=document.getElementById('s4RowCapota');if(rCp){rCp.innerHTML='';if(caps.length)caps.forEach(function(col){rCp.appendChild(s4MakeCard(col));});else rCp.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
+if(catB==='camisas'||catB==='buzos_hilo'){var cams=fT('camisa').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var bzh=fT('BUZO_EN_HILO').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCm=document.getElementById('s4RowCamisasCat');if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(col){rCm.appendChild(s4MakeCard(col));});else rCm.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var rBH=document.getElementById('s4RowBuzosHilo');if(rBH){rBH.innerHTML='';if(bzh.length)bzh.forEach(function(col){rBH.appendChild(s4MakeCard(col));});else rBH.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
+if(catB==='blazer'){var blazers=fT('blazer');var pants=fT('pantalon');var rB=document.getElementById('s4RowBlazer');var rP=document.getElementById('s4RowPantalon');if(rB){rB.innerHTML='';if(blazers.length)blazers.forEach(function(col){rB.appendChild(s4MakeCard(col));});else rB.innerHTML='<div class="s4-prox">Muy pronto</div>';}var gabs=fT('gaban');var rG=document.getElementById('s4RowGabanes');if(rG){rG.innerHTML='';if(gabs.length)gabs.forEach(function(col){rG.appendChild(s4MakeCard(col));});else rG.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+  var isCam=(window.state&&(window.state.cat==='camisas'||window.state.cat==='buzos_hilo'||cat==='accesorios'));
+  var isCap=(window.state&&window.state.cat==='buzos_capota');
+  if(isCam){
+    var cams=fT('camisa');var bzh=fT('buzo_hilo');
+    var rCm=document.getElementById('s4RowCamisasCat');
+    var rBH=document.getElementById('s4RowBuzosHilo');
+    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(col){rCm.appendChild(s4MakeCard(col));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    if(rBH){rBH.innerHTML='';if(bzh.length)bzh.forEach(function(col){rBH.appendChild(s4MakeCard(col));});else rBH.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+  }
+  if(isCap){
+    var caps=fT('buzo_capota');
+    var rCp=document.getElementById('s4RowCapota');
+    if(rCp){rCp.innerHTML='';if(caps.length)caps.forEach(function(col){rCp.appendChild(s4MakeCard(col));});else rCp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+  }
+  }if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}}
+function s4MakeCard(item){
+  var d=document.createElement('div');
+  d.className='s4c';
+  var disp=item.disponible;
+  var precio=disp?item.precio:(item.precio+S4_CONFECCION);
+  var pFmt='$'+precio.toLocaleString('es-CO');
+  var dispH=disp?'<div class="s4c-dok">Disponible</div>':'<div class="s4c-dno">Solo fabricacion</div>';
+  var fab=disp?'':'<div class="s4c-fab">15 dias habiles</div>';
+  var matMap={'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};var mat=matMap[item.tipo]||(item.tipo?item.tipo.replace(/_/g,' '):'');
+  var bCls=disp?'s4c-ag s4c-ag-ok':'s4c-ag s4c-ag-enc';
+  d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'">'+dispH+'<div class="s4c-pre"><div class="s4c-pv">'+pFmt+'</div></div></div><div class="s4c-info"><div class="s4c-n">'+item.color+'</div><div class="s4c-mat">'+mat+'</div>'+fab+'<div class="s4c-btns"><button class="'+bCls+'" data-added="0">+ Agregar</button><button class="s4c-ver">Ver foto</button></div></div>';
+  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();s4Ver(item.url,item.color,mat);};
+  d.querySelector('[data-added]').onclick=function(e){e.stopPropagation();var btn=e.currentTarget;if(btn.getAttribute('data-added')==='1'){btn.setAttribute('data-added','0');btn.className='s4c-ag '+(disp?'s4c-ag-ok':'s4c-ag-enc');btn.textContent='+ Agregar';d.classList.remove('sel');s4RemoveItem(item,precio);}else{btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';d.classList.add('sel');s4AddItem(item,precio);}};
+  return d;
+}
+function s4AddItem(item,precio){s4Outfit.items.push({color:item.color,tipo:item.tipo,disponible:item.disponible,precio:precio,url:item.url});s4Outfit.total+=precio;s4UpdateTotal();}
+function s4RemoveItem(item,precio){for(var i=0;i<s4Outfit.items.length;i++){if(s4Outfit.items[i].color===item.color&&s4Outfit.items[i].tipo===item.tipo){s4Outfit.items.splice(i,1);break;}}s4Outfit.total=Math.max(0,s4Outfit.total-precio);s4UpdateTotal();}
+function s4UpdateTotal(){var tv=document.getElementById('s4Total');var ts=document.getElementById('s4TotalSub');var btn=document.getElementById('s4CotBtn');if(tv)tv.textContent='$'+s4Outfit.total.toLocaleString('es-CO');var n=s4Outfit.items.length;if(ts)ts.textContent=n>0?(n+' '+(n===1?'item':'items')+' en tu outfit'):'Agrega algo para ver el precio';if(btn)btn.className='s4-cot '+(n>0?'s4-cot-on':'s4-cot-off');}
+function s4AgregarOtro(){if(!s4Outfit.items.length)return;s4Outfits.push(JSON.parse(JSON.stringify(s4Outfit)));s4Outfit={items:[],total:0};document.querySelectorAll('.s4c').forEach(function(c){c.classList.remove('sel');var b=c.querySelector('button');if(b){b.setAttribute('data-added','0');b.className=b.className.replace('s4c-ag-on','s4c-ag-ok');b.textContent='+ Agregar';}});s4UpdateTotal();s4UpdateOutfitTags();}
+function s4UpdateOutfitTags(){var div=document.getElementById('s4OutfitTags');if(!div)return;div.innerHTML='';s4Outfits.forEach(function(o,i){var t=document.createElement('div');t.className='s4-outfit-tag';t.textContent='Outfit '+(i+1)+' - '+o.items.map(function(it){return it.color;}).join(', ')+' - $'+o.total.toLocaleString('es-CO');div.appendChild(t);});}
+function s4Cotizar(){if(!s4Outfit.items.length&&!s4Outfits.length)return;var todos=s4Outfits.concat([s4Outfit]).filter(function(o){return o.items.length>0;});var msg='#VINAGA-APP\nRESUMEN ASESORIA VINAGA:\n\n';todos.forEach(function(o,i){msg+='Outfit '+(i+1)+':\n';o.items.forEach(function(it){msg+='- '+it.color+' ('+(it.disponible?'Inmediata':'15 dias')+') $'+it.precio.toLocaleString('es-CO')+'\n';});msg+='Subtotal: $'+o.total.toLocaleString('es-CO')+'\n\n';});if(window.state){if(window.state.ocasion)msg+='Ocasion: '+window.state.ocasion+'\n';if(window.state.talla)msg+='Talla: '+window.state.talla.talla+' Camisa: '+window.state.talla.camisa+'\n';}window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');}
+</script>
+</section>
+
+
+<!-- Total bar (s5 y s6) -->
+<div class="total-bar" id="totalBar" style="display:none">
+  <div>
+    <div class="total-label">Total</div>
+    <div class="total-amount" id="totalAmount">$0</div>
+  </div>
+  <button class="btn-primary" id="btnContinuar">Continuar →</button>
+</div>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/573014073086?text=Hola%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" onclick="track('whatsapp_click',{desde:'float'})">💬 Hablar con asesor</a>
+
+<!-- Exit modal -->
+<div class="modal" id="exitModal">
+  <div class="modal-box">
+    <h3 class="serif">Espera un momento</h3>
+    <p>¿Qué te detuvo? Tu respuesta nos ayuda a mejorar</p>
+    <div class="opt-list">
+      <button class="opt" data-r="precio">Precio muy alto</button>
+      <button class="opt" data-r="tiempo">No tengo tiempo</button>
+      <button class="opt" data-r="talla">Dudas con la talla</button>
+      <button class="opt" data-r="info">Necesito más información</button>
+      <button class="opt" data-r="mirando">Solo miraba</button>
+    </div>
+    <button class="btn-primary" onclick="closeExit()">Continuar asesoría</button>
+  </div>
+</div>
+
+<script>
+console.log('[VINAGA] script loaded');
+
+/* ===== CONFIG ===== */
+const _t1 = 'patTsukb90z9D';
+const _t2 = 'CcTH.b1f01a768be11e8a42329ec621a8cbac7145d360333cf4c6036eef0f4e81c353';
+const _AT = _t1 + _t2;
+const CFG = {
+  AIRTABLE_BASE: 'appNyWPAbcyRbB4E6',
+  AIRTABLE_TABLE: 'tblLMKc886kXYcVAY',
+  AIRTABLE_TOKEN: _AT,
+  SHOPIFY_SHOP: 'vinaga-1612.myshopify.com',
+  SHOPIFY_TOKEN: '09d042105f7414ed33319315960c3e40',
+  WA: '573014073086',
+};
+
+/* ===== STATE ===== */
+const state = {
+  screen: 's0',
+  cat: null,
+  ocasion: null,
+  clima: null,
+  talla: {est:175, pes:75, camisa:'M', hom:1, cin:1, pie:1, fit:'regular'},
+  zapato: {eu:40, us:'US 7.5-8', cm:'26–27', horma:'normal'},
+  tallaSugerida: 'M',
+  trajeBase: null,
+  outfit: {},
+  removed: new Set(),
+  delivery: 'inmediata',
+  productos: [],
+  utm: {},
+};
+
+/* ===== UTM ===== */
+(function(){
+  const p = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{
+    if(p.get(k)) state.utm[k] = p.get(k);
+  });
+})();
+
+/* ===== Analytics: Umami + console ===== */
+function track(ev, data){
+  console.log('%c[VINAGA]','color:#C9A84C;font-weight:bold',ev,data||'');
+  try{
+    if(window.umami && typeof window.umami.track === 'function'){
+      window.umami.track(ev, data);
+    }
+  }catch(e){console.warn('umami error',e)}
+}
+
+/* ===== S1 por categoría ===== */
+const S1_BY_CAT = {
+  trajes: {
+    title:'¿Para qué ocasión lo buscas?', sub:'Cuéntanos y armamos el look ideal para ti',
+    opts:[
+      {v:'grado',    label:'Grado',           sub:'Ceremonia · Fotos memorables', badge:'MÁS PEDIDO', video:'/videos/grado.mp4'},
+      {v:'boda',     label:'Boda',            sub:'Novio · Padrino · Invitado', video:'/videos/boda.mp4'},
+      {v:'trabajo',  label:'Trabajo',         sub:'Profesional · Ejecutivo', video:'/videos/trabajo.mp4'},
+      {v:'evento',   label:'Evento especial', sub:'Gala · Cena · Celebración', video:'/videos/evento.mp4'},
+    ]
+  },
+  blazer: {
+    title:'¿Cuál es el estilo?', sub:'Elige el look',
+    opts:[
+      {v:'formal',  label:'Formal',  sub:'Elegante · Estructurado'},
+      {v:'casual',  label:'Casual',  sub:'Relajado · Versátil'},
+      {v:'trabajo', label:'Trabajo', sub:'Profesional · Ejecutivo'},
+    ]
+  },
+  gabanes: {
+    title:'¿Qué estilo de gabán?', sub:'Elige tu corte',
+    opts:[
+      {v:'cuello_blazer', label:'Cuello blazer', sub:'Clásico · Formal'},
+      {v:'marinero',      label:'Marinero',      sub:'Doble botonadura'},
+      {v:'cuello_alto',   label:'Cuello alto',   sub:'Abrigado · Moderno'},
+    ]
+  },
+};
+function renderS1(){
+  const cfg = S1_BY_CAT[state.cat];
+  if(!cfg) return;
+  document.getElementById('s1Title').textContent = cfg.title;
+  document.getElementById('s1Sub').textContent = cfg.sub;
+  const grid = document.getElementById('s1Grid');
+  grid.innerHTML = cfg.opts.map(o=>`
+    <button class="card" onclick="state.ocasion='${o.v}';nav('s2')">
+      ${o.badge?`<span class="badge">${o.badge}</span>`:''}
+      ${o.video?`<video autoplay loop muted playsinline src="${o.video}"></video>`:''}
+      <span class="card-label">${o.label}</span>
+      <span class="card-sub">${o.sub}</span>
+    </button>
+  `).join('');
+}
+
+/* ===== Nav ===== */
+const screens = ['s0','s1','s2','s3','s4','s5','s6','s-zapatos'];
+const SKIP_S1 = ['blazer','accesorios','camisas','buzos_capota','zapatos'];
+function nav(id){
+  // Zapatos: ruta especial, salta S1/S2/S3 → s-zapatos
+  if(id==='s1' && state.cat==='zapatos'){ return nav('s-zapatos'); }
+  // Skip S1 para categorías sin opciones
+  if(id==='s1' && state.cat==='accesorios'){ return nav('s4'); }
+  if(id==='s1' && SKIP_S1.includes(state.cat)){ return nav('s3'); }
+  // S2 skip (ya eliminada del flujo)
+  // s2 se muestra normalmente para trajes
+  if(id==='s1') renderS1();
+  if(id==='s-zapatos') renderZapatos();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  state.screen = id;
+  updateProgress();
+  document.getElementById('backBtn').classList.toggle('hidden', id==='s0');
+  document.getElementById('totalBar').style.display = (id==='s5'||id==='s6') ? 'flex' : 'none';
+  window.scrollTo(0,0);
+  track('pantalla_vista',{pantalla:id.toUpperCase()});
+  if(id==='s4'){if(typeof s4Render==='function')s4Render();else if(typeof loadProductos==='function')loadProductos();}
+  if(id==='s5') renderArmador();
+  if(id==='s6') renderResumen();
+}
+function updateProgress(){
+  const idx = screens.indexOf(state.screen);
+  document.querySelectorAll('#progress span').forEach((s,i)=>{
+    s.classList.toggle('active', i <= Math.max(0,idx-1));
+  });
+}
+function goBack(){
+  const idx = screens.indexOf(state.screen);
+  console.log('[VINAGA] goBack from',state.screen,'idx',idx);
+  if(idx>0) nav(screens[idx-1]);
+}
+window.goBack = goBack;
+// backBtn onclick manejado por navfix
+
+/* ===== S0: bind handlers a cards estáticas ===== */
+document.querySelectorAll('#s0 .card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    var m=(c.getAttribute('onclick')||'').match(/nav\(['"](.+?)['"]/);
+    if(m) state.cat=m[1];
+    track('categoria_seleccionada',{cat:state.cat});
+    nav('s1');
+  });
+});
+document.querySelectorAll('#s0grid video').forEach(v=>{
+  v.addEventListener('loadeddata',()=>v.classList.add('loaded'));
+  v.addEventListener('error',()=>v.style.display='none');
+});
+document.getElementById('waDirect0').href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent('Hola, quiero asesoría de moda VINAGA')}`;
+document.getElementById('waDirect0').addEventListener('click',()=>track('whatsapp_click',{desde:'s0'}));
+
+/* ===== S1/S2 ===== */
+document.querySelectorAll('#s1 .opt').forEach(o=>{
+  o.onclick = ()=>{state.ocasion = o.dataset.val; nav('s2');};
+});
+document.querySelectorAll('#s2 .opt').forEach(o=>{
+  o.onclick = ()=>{state.clima = o.dataset.val; nav('s3');};
+});
+
+/* ===== S3 Talla — stepper ===== */
+let s3Step = 1;
+function showS3Step(n){
+  s3Step = n;
+  document.getElementById('s3Step1').classList.toggle('active', n===1);
+  document.getElementById('s3Step2').classList.toggle('active', n===2);
+  document.querySelectorAll('#s3Stepper .dot').forEach(d=>{
+    const s = +d.dataset.step;
+    d.classList.toggle('active', s===n);
+    d.classList.toggle('done', s<n);
+  });
+  document.querySelector('#s3Stepper .line').classList.toggle('done', n>1);
+}
+document.getElementById('btnStep2').addEventListener('click',()=>showS3Step(2));
+
+['est','pes','hom','cin','pie'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.addEventListener('input',()=>{
+    state.talla[id] = +el.value;
+    updateTallaUI();
+  });
+});
+document.querySelectorAll('#chipsCamisa .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#chipsCamisa .chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state.talla.camisa = c.dataset.v;
+    updatePanel();
+  });
+});
+document.querySelectorAll('#fitBtns .fit-btn').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#fitBtns .fit-btn').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    state.talla.fit = c.dataset.v;
+    updatePanel();
+  });
+});
+
+const LVL3 = ['Estrecho','Medio','Ancho'];
+const LVL3B = ['Plano','Medio','Pronunciado'];
+const LVL3P = ['Delgado','Medio','Grueso'];
+function updateTallaUI(){
+  document.getElementById('vEst').textContent = state.talla.est+' cm';
+  document.getElementById('vPes').textContent = state.talla.pes+' kg';
+  const vH = document.getElementById('vHom'); if(vH) vH.textContent = LVL3[state.talla.hom]||'Medio';
+  const vC = document.getElementById('vCin'); if(vC) vC.textContent = LVL3B[state.talla.cin]||'Medio';
+  const vP = document.getElementById('vPie'); if(vP) vP.textContent = LVL3P[state.talla.pie]||'Medio';
+  updatePanel();
+}
+function updatePanel(){
+  const imc = state.talla.pes / Math.pow(state.talla.est/100,2);
+  let t='M',pant=32;
+  if(imc<20){t='S';pant=30}
+  else if(imc<24){t='M';pant=32}
+  else if(imc<27){t='L';pant=34}
+  else if(imc<30){t='XL';pant=36}
+  else{t='2XL';pant=38}
+  state.tallaSugerida = t;
+  const fitLabel = state.talla.fit.charAt(0).toUpperCase()+state.talla.fit.slice(1)+' fit';
+  document.getElementById('tallaBig').textContent = t;
+  document.getElementById('mbEst').textContent = state.talla.est;
+  document.getElementById('mbPes').textContent = state.talla.pes;
+  document.getElementById('tallaSub').textContent = `Basado en ${state.talla.est}cm · ${state.talla.pes}kg · Talla camisa ${state.talla.camisa}`;
+  const sug = document.getElementById('sugTalla');
+  if(sug) sug.textContent = `Talla VINAGA: ${t} / Pantalón ${pant} · ${fitLabel}`;
+}
+function calcularTalla(){ updatePanel(); }
+function drawMannequin(){} // stub
+updateTallaUI();
+
+/* ===== S-Zapatos ===== */
+const SHOE_TABLE = [
+  {eu:36, us:'US 4-4.5',    cm:'22–23'},
+  {eu:37, us:'US 5-5.5',    cm:'23.5–24'},
+  {eu:38, us:'US 6-6.5',    cm:'24.5–25'},
+  {eu:39, us:'US 7',        cm:'25.5–26'},
+  {eu:40, us:'US 7.5-8',    cm:'26–27'},
+  {eu:41, us:'US 8.5-9',    cm:'27–27.5'},
+  {eu:42, us:'US 9.5-10',   cm:'28–28.5'},
+  {eu:43, us:'US 10.5-11',  cm:'29–29.5'},
+  {eu:44, us:'US 11-11.5',  cm:'30–30.5'},
+  {eu:45, us:'US 12',       cm:'31–31.5'},
+];
+function renderZapatos(){
+  const ruler = document.getElementById('szRuler');
+  if(!ruler) return;
+  ruler.innerHTML = SHOE_TABLE.map(s=>`
+    <div class="sz-tile${s.eu===state.zapato.eu?' active':''}" data-eu="${s.eu}">
+      <div class="t-eu">${s.eu}</div>
+      <div class="t-us">${s.us}</div>
+      <div class="t-cm">${s.cm} cm</div>
+    </div>
+  `).join('');
+  ruler.querySelectorAll('.sz-tile').forEach(tile=>{
+    tile.addEventListener('click',()=>{
+      const eu = +tile.dataset.eu;
+      const row = SHOE_TABLE.find(r=>r.eu===eu);
+      if(!row) return;
+      state.zapato.eu = eu;
+      state.zapato.us = row.us;
+      state.zapato.cm = row.cm;
+      ruler.querySelectorAll('.sz-tile').forEach(t=>t.classList.remove('active'));
+      tile.classList.add('active');
+      document.getElementById('szEU').textContent = eu;
+      document.getElementById('szUS').textContent = row.us;
+      document.getElementById('szCM').textContent = row.cm+' cm de pie';
+      track('zapato_talla',{eu,us:row.us});
+    });
+  });
+  // Scroll to active
+  const active = ruler.querySelector('.sz-tile.active');
+  if(active) active.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  // Horma
+  document.querySelectorAll('#szHorma .h-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#szHorma .h-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      state.zapato.horma = b.dataset.h;
+    });
+  });
+}
+
+/* ===== Catálogo dummy (mientras llega token Airtable real) ===== */
+const SHOPIFY_CDN = 'https://cdn.shopify.com/s/files/1/0656/1762/5309/files/';
+const DUMMY_PRODUCTOS = [
+  {id:'d1',nombre:'Traje Soho — Negro',color:'Negro',precio:470000,url:SHOPIFY_CDN+'Traje_pano_soho_negro_hero_800x800.png',tipo:'traje_soho',talla:['S','M','L','XL','2XL','3XL']},
+  {id:'d2',nombre:'Traje Soho — Azul Oscuro',color:'Azul Oscuro',precio:470000,url:SHOPIFY_CDN+'traje_pano_soho_azul_oscuro_hero_800x800.png',tipo:'traje_soho',talla:['S','M','L','XL','2XL','3XL']},
+  {id:'d3',nombre:'Traje Soho — Gris Oscuro',color:'Gris Oscuro',precio:470000,url:SHOPIFY_CDN+'traje_pano_soho_gris_oscuro_hero_800x800.png',tipo:'traje_soho',talla:['S','M','L','XL','2XL','3XL']},
+  {id:'d4',nombre:'Traje Soho — Verde Oscuro',color:'Verde Oscuro',precio:470000,url:SHOPIFY_CDN+'traje_pano_soho_verde_oscuro_hero_800x800.png',tipo:'traje_soho',talla:['S','M','L','XL','2XL','3XL']},
+  {id:'d5',nombre:'Traje Soho — Vinotinto',color:'Vinotinto',precio:470000,url:SHOPIFY_CDN+'traje_pano_soho_vinotinto_hero_1e79ba42-070c-45ea-89ae-74610f420864_800x800.png',tipo:'traje_soho',talla:['S','M','L','XL','2XL','3XL']},
+  // Complementos placeholder (reutilizan imágenes para armador)
+  {id:'c1',nombre:'Camisa Blanca Premium',color:'Blanco',precio:160000,url:SHOPIFY_CDN+'Traje_pano_soho_negro_hero_800x800.png',tipo:'camisa',talla:['S','M','L','XL']},
+  {id:'c2',nombre:'Camisa Azul Cielo',color:'Azul Celeste',precio:160000,url:SHOPIFY_CDN+'traje_pano_soho_azul_oscuro_hero_800x800.png',tipo:'camisa',talla:['S','M','L','XL']},
+  {id:'c3',nombre:'Camisa Negra',color:'Negro',precio:160000,url:SHOPIFY_CDN+'traje_pano_soho_gris_oscuro_hero_800x800.png',tipo:'camisa',talla:['S','M','L','XL']},
+  {id:'ch1',nombre:'Chaleco Negro Soho',color:'Negro',precio:220000,url:SHOPIFY_CDN+'Traje_pano_soho_negro_hero_800x800.png',tipo:'chaleco',talla:['M','L','XL']},
+  {id:'ch2',nombre:'Chaleco Gris Oscuro',color:'Gris Oscuro',precio:220000,url:SHOPIFY_CDN+'traje_pano_soho_gris_oscuro_hero_800x800.png',tipo:'chaleco',talla:['M','L','XL']},
+  {id:'z1',nombre:'Zapato Oxford Negro',color:'Negro',precio:310000,url:SHOPIFY_CDN+'Traje_pano_soho_negro_hero_800x800.png',tipo:'zapato',talla:['40','41','42','43']},
+  {id:'z2',nombre:'Zapato Derby Café',color:'Café',precio:310000,url:SHOPIFY_CDN+'traje_pano_soho_verde_oscuro_hero_800x800.png',tipo:'zapato',talla:['40','41','42','43']},
+  {id:'a1',nombre:'Corbata Dorada',color:'Dorado',precio:75000,url:SHOPIFY_CDN+'traje_pano_soho_vinotinto_hero_1e79ba42-070c-45ea-89ae-74610f420864_800x800.png',tipo:'accesorio',talla:['U']},
+  {id:'a2',nombre:'Corbata Negra Seda',color:'Negro',precio:75000,url:SHOPIFY_CDN+'Traje_pano_soho_negro_hero_800x800.png',tipo:'accesorio',talla:['U']},
+  {id:'a3',nombre:'Pañuelo de Bolsillo',color:'Blanco',precio:35000,url:SHOPIFY_CDN+'traje_pano_soho_azul_oscuro_hero_800x800.png',tipo:'accesorio',talla:['U']},
+];
+
+async function loadProductos(){
+  if(state.productos.length) return renderColores();
+  const cont = document.getElementById('colorSections');
+  // Si el token sigue siendo placeholder, usa dummy directo
+  if(!CFG.AIRTABLE_TOKEN){
+    console.log('[vinaga] Usando catálogo dummy (token Airtable pendiente)');
+    state.productos = DUMMY_PRODUCTOS;
+    return renderColores();
+  }
+  try{
+    const url = `https://api.airtable.com/v0/${CFG.AIRTABLE_BASE}/${CFG.AIRTABLE_TABLE}?pageSize=100`;
+    let all=[], offset='';
+    do{
+      const r = await fetch(url+(offset?`&offset=${offset}`:''),{
+        headers:{Authorization:`Bearer ${CFG.AIRTABLE_TOKEN}`}
+      });
+      if(!r.ok) throw new Error('airtable');
+      const j = await r.json();
+      all = all.concat(j.records||[]);
+      offset = j.offset||'';
+    }while(offset && all.length<200);
+    const flat = v=>Array.isArray(v)?(v[0]||''):(v||'');
+    state.productos = all.map(r=>({
+      id:r.id,
+      nombre:flat(r.fields['Nombre del producto']),
+      color:flat(r.fields['Color']),
+      precio:+r.fields['Precio']||0,
+      desc:flat(r.fields['Descripción']),
+      disponible:r.fields['Disponible'],
+      talla:r.fields['Talla']||[],
+      sku:flat(r.fields['SKU']),
+      url:flat(r.fields['url_foto']),
+      tipo:flat(r.fields['tipo']),
+    }));
+    if(!state.productos.length) throw new Error('empty');
+    renderColores();
+  }catch(e){
+    console.warn('[vinaga] Airtable falló, usando dummy:',e.message);
+    state.productos = DUMMY_PRODUCTOS;
+    renderColores();
+  }
+}
+function renderColores(){
+  // Solo trajes (excluye complementos)
+  const trajes = state.productos.filter(p=>/traje/i.test(p.tipo||'')||/traje/i.test(p.nombre||''));
+  const base = trajes.length ? trajes : state.productos;
+  const isOscuro = c=>/negro|oscur|vinotint|marino|café|cafe|chocolat/i.test(c||'');
+  const isClaro  = c=>/claro|celeste|beige|blanco|crema|hueso|arena/i.test(c||'');
+  const byColor = (fn)=> base.filter(p=>fn(p.color));
+  const oscurosArr = byColor(isOscuro);
+  const clarosArr  = byColor(isClaro);
+  const vivosArr   = base.filter(p=>!isOscuro(p.color)&&!isClaro(p.color));
+  const sections = [
+    {t:'Oscuros',bd:'Recomendado',items:oscurosArr},
+    {t:'Claros',items:clarosArr},
+    {t:'Vivos',items:vivosArr},
+  ].filter(s=>s.items.length>0);
+  // Fallback: si todo vacío, muestra todos juntos
+  if(!sections.length) sections.push({t:'Catálogo',items:base});
+  const cont = document.getElementById('colorSections');
+  cont.innerHTML = sections.map(s=>`
+    <div class="color-section">
+      <div class="section-head">
+        <h3 class="serif">${s.t}</h3>
+        ${s.bd?`<span class="badge" style="position:static">${s.bd}</span>`:''}
+      </div>
+      <div class="h-scroll">
+        ${s.items.length?s.items.map(p=>`
+          <div class="prod" data-id="${p.id}">
+            <img src="${p.url}" alt="${p.nombre}" loading="eager" onerror="this.style.background='#201d19'">
+            <div class="prod-info">
+              <div class="prod-name">${p.nombre}</div>
+              <div class="prod-price">$${p.precio.toLocaleString('es-CO')}</div>
+            </div>
+          </div>
+        `).join(''):'<div class="empty">Sin productos</div>'}
+      </div>
+    </div>
+  `).join('');
+  cont.querySelectorAll('.prod').forEach(el=>{
+    el.onclick = ()=>{
+      cont.querySelectorAll('.prod').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      state.trajeBase = state.productos.find(p=>p.id===el.dataset.id);
+      state.outfit = {traje: state.trajeBase};
+      track('producto_seleccionado',{tipo:'traje',id:state.trajeBase.id});
+      setTimeout(()=>nav('s5'),400);
+    };
+  });
+}
+
+/* ===== S5 Armador ===== */
+function renderArmador(){
+  const t = state.trajeBase;
+  if(!t){document.getElementById('heroSel').innerHTML='<div class="empty">Selecciona primero un traje</div>';return}
+  document.getElementById('heroSel').innerHTML = `
+    <div class="hero-selected">
+      <img src="${t.url}" onerror="this.style.background='#201d19'">
+      <div>
+        <div class="h-name">${t.nombre}</div>
+        <div class="h-price">$${t.precio.toLocaleString('es-CO')}</div>
+      </div>
+    </div>`;
+  // Categorías complementarias: filtro por nombre/tipo
+  const txt = p => (p.tipo+' '+p.nombre).toLowerCase();
+  const cats = [
+    {k:'camisa',t:'Camisas',filter:p=>/camisa/.test(txt(p))},
+    {k:'chaleco',t:'Chalecos',filter:p=>/chaleco/.test(txt(p))},
+    {k:'zapatos',t:'Zapatos',filter:p=>/zapato|calzado|mocas|oxford/.test(txt(p))},
+    {k:'accesorios',t:'Corbatas y accesorios',filter:p=>/corbata|accesor|pañuel|panuel|moñ|mon\b/.test(txt(p))},
+  ];
+  // Fallback: si nada matchea, mostramos "Otros trajes" para que el flujo no se trabe
+  const arm = document.getElementById('armador');
+  let rows = cats.map(c=>({...c,items:state.productos.filter(c.filter).filter(p=>p.id!==t.id)})).filter(c=>c.items.length>0);
+  if(!rows.length){
+    rows = [{k:'otros',t:'Otros trajes sugeridos',items:state.productos.filter(p=>p.id!==t.id).slice(0,12)}];
+  }
+  arm.innerHTML = rows.map(c=>{
+    const items = c.items;
+    return `
+    <div class="color-section">
+      <div class="section-head"><h3 class="serif">${c.t}</h3></div>
+      <div class="h-scroll" data-cat="${c.k}">
+        ${items.map(p=>`
+          <div class="prod" data-id="${p.id}">
+            <img src="${p.url}" loading="eager" onerror="this.style.background='#201d19'">
+            <div class="prod-info">
+              <div class="prod-name">${p.nombre}</div>
+              <div class="prod-price">$${p.precio.toLocaleString('es-CO')}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  arm.querySelectorAll('.h-scroll').forEach(row=>{
+    const cat = row.dataset.cat;
+    row.querySelectorAll('.prod').forEach(el=>{
+      el.onclick = ()=>{
+        const prod = state.productos.find(p=>p.id===el.dataset.id);
+        if(state.outfit[cat] && state.outfit[cat].id===prod.id){
+          delete state.outfit[cat];
+          el.classList.remove('selected');
+        } else {
+          row.querySelectorAll('.prod').forEach(x=>x.classList.remove('selected'));
+          el.classList.add('selected');
+          state.outfit[cat] = prod;
+          track('producto_seleccionado',{tipo:cat,id:prod.id});
+        }
+        updateTotal();
+      };
+    });
+  });
+  updateTotal();
+}
+function updateTotal(){
+  let total = 0;
+  Object.entries(state.outfit).forEach(([k,p])=>{
+    if(p && !state.removed.has(k)) total += p.precio;
+  });
+  if(state.delivery==='medida') total += 100000;
+  document.getElementById('totalAmount').textContent = '$'+total.toLocaleString('es-CO');
+}
+document.getElementById('btnContinuar').onclick = ()=>{
+  if(state.screen==='s5') nav('s6');
+};
+
+/* ===== S6 Resumen ===== */
+function renderResumen(){
+  state.removed.clear();
+  const list = document.getElementById('resumeList');
+  const items = Object.entries(state.outfit).filter(([k,p])=>p);
+  if(!items.length){list.innerHTML='<div class="empty">Sin ítems</div>';return}
+  list.innerHTML = items.map(([k,p])=>`
+    <div class="resume-item" data-k="${k}">
+      <img src="${p.url}" onerror="this.style.background='#201d19'">
+      <div style="flex:1">
+        <div class="r-cat">${k}</div>
+        <div class="r-name">${p.nombre}</div>
+        <div class="r-price">$${p.precio.toLocaleString('es-CO')}</div>
+      </div>
+    </div>
+  `).join('');
+  list.querySelectorAll('.resume-item').forEach(el=>{
+    el.onclick = ()=>{
+      const k = el.dataset.k;
+      if(state.removed.has(k)){state.removed.delete(k);el.classList.remove('removed')}
+      else{state.removed.add(k);el.classList.add('removed')}
+      updateTotal();
+    };
+  });
+  updateTotal();
+}
+document.querySelectorAll('.delivery-opt').forEach(o=>{
+  o.onclick = ()=>{
+    document.querySelectorAll('.delivery-opt').forEach(x=>x.classList.remove('active'));
+    o.classList.add('active');
+    state.delivery = o.dataset.d;
+    updateTotal();
+  };
+});
+function buildResumenText(){
+  const items = Object.entries(state.outfit).filter(([k,p])=>p && !state.removed.has(k));
+  let total = items.reduce((s,[,p])=>s+p.precio,0);
+  if(state.delivery==='medida') total += 100000;
+  let txt = '*Mi outfit VINAGA*\n\n';
+  items.forEach(([k,p])=>{txt += `• ${p.nombre} — $${p.precio.toLocaleString('es-CO')}\n`});
+  txt += `\nEntrega: ${state.delivery==='medida'?'Hecho a medida':'Inmediata'}`;
+  txt += `\nTalla: ${state.tallaSugerida} · ${state.talla.fit}`;
+  txt += `\nOcasión: ${state.ocasion} · Clima: ${state.clima}`;
+  txt += `\n*Total: $${total.toLocaleString('es-CO')}*`;
+  if(Object.keys(state.utm).length) txt += `\n\n_${Object.entries(state.utm).map(([k,v])=>k+'='+v).join(' ')}_`;
+  return txt;
+}
+document.getElementById('btnOutfit').onclick = ()=>{
+  track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent});
+  const url = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
+  window.open(url,'_blank');
+};
+document.getElementById('btnWa').onclick = e=>{
+  track('whatsapp_click',{desde:'s6'});
+  e.currentTarget.href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
+};
+
+/* ===== Exit intent ===== */
+let exitShown = false;
+document.addEventListener('mouseleave',e=>{
+  if(e.clientY<10 && !exitShown && state.screen!=='s0'){
+    exitShown=true;
+    document.getElementById('exitModal').classList.add('show');
+    track('exit_intent',{pantalla:state.screen});
+  }
+});
+document.querySelectorAll('#exitModal .opt').forEach(o=>{
+  o.onclick = ()=>{
+    track('exit_razon',{razon:o.dataset.r});
+    closeExit();
+  };
+});
+function closeExit(){document.getElementById('exitModal').classList.remove('show')}
+
+/* Expose para debugging */
+window.VINAGA = {state, nav, goBack, track, loadProductos, renderColores, renderArmador, renderResumen, buildResumenText, drawMannequin, CFG};
+window.state = state;
+window.goScreen = nav;
+window.nav = function(cat){
+  var cats = ['trajes','blazer','gabanes','accesorios','camisas','zapatos','buzos_capota'];
+  if(cats.includes(cat)){ state.cat=cat; nav('s1'); }
+  else { nav(cat); }
+};
+
+/* Init */
+updateProgress();
+track('pantalla_vista',{pantalla:'S0'});
+console.log('%c[VINAGA] app inicializada — v3','color:#C9A84C;font-weight:bold;font-size:14px');
+console.log('[VINAGA] Debug disponible en window.VINAGA');
+
+/* Defensive bindings (fallback si onclick inline no dispara) */
+document.querySelectorAll('#s0 .card').forEach(function(btn){
+  btn.addEventListener('click', function(e){
+    var m = (btn.getAttribute('onclick')||'').match(/nav\(['"](.+?)['"]\)/);
+    if(!m) return;
+    state.cat = m[1];
+    nav('s1');
+  });
+});
+// backBtn manejado por nav fix
+</script>
+
+<script>
+// s3Continuar definida arriba
+</script>
+<section class="screen" id="s6">
+<style>.s6-wrap{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:24px 16px}.s6-card{background:#140d06;border:0.5px solid #3a2d20;border-radius:14px;padding:24px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.s6-titulo{font-family:Georgia,serif;font-size:26px;color:#C9A84C;text-align:center;letter-spacing:2px}.s6-sub{font-size:10px;color:#9A8B7A;text-align:center;letter-spacing:1.5px;margin-top:-6px}.s6-div{height:0.5px;background:#2a1c0c}.s6-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.s6-key{font-size:10px;color:#9A8B7A;letter-spacing:.5px}.s6-val{font-size:13px;color:#E2C97E;font-weight:500}.s6-nota{background:#1a1007;border-left:2px solid #C9A84C44;padding:10px 12px;border-radius:0 8px 8px 0;font-size:10px;color:#9A8B7A;line-height:1.6}.s6-nota b{color:#C9A84C;font-weight:400;display:block;margin-bottom:2px}.s6-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#25D366;color:#fff;font-family:Jost,sans-serif;font-size:13px;font-weight:600;border:none;border-radius:9px;cursor:pointer;letter-spacing:.5px;text-decoration:none}.s6-wa svg{width:18px;height:18px;fill:#fff;flex-shrink:0}.s6-back{width:100%;padding:11px;background:transparent;border:0.5px solid #3a2d20;border-radius:9px;color:#9A8B7A;font-family:Jost,sans-serif;font-size:12px;cursor:pointer}.s6-tiempo{font-size:9px;color:#5a4a36;text-align:center}</style>
+<div class="s6-wrap"><div class="s6-card">
+  <div class="s6-titulo">Tu seleccion</div>
+  <div class="s6-sub">RESUMEN PARA EL ASESOR</div>
+  <div class="s6-div"></div>
+  <div class="s6-row"><span class="s6-key">CATEGORIA</span><span class="s6-val" id="s6Cat">-</span></div>
+  <div class="s6-row"><span class="s6-key">COLOR</span><span class="s6-val" id="s6Color">-</span></div>
+  <div class="s6-row"><span class="s6-key">TELA</span><span class="s6-val" id="s6Tela">-</span></div>
+  <div class="s6-row"><span class="s6-key">TALLA</span><span class="s6-val" id="s6Talla">-</span></div>
+  <div class="s6-row"><span class="s6-key">AJUSTE</span><span class="s6-val" id="s6Fit">-</span></div>
+  <div class="s6-row"><span class="s6-key">CAMISA</span><span class="s6-val" id="s6Cam">-</span></div>
+  <div class="s6-row"><span class="s6-key">ZAPATO</span><span class="s6-val" id="s6Zap">-</span></div>
+  <div class="s6-div"></div>
+  <div class="s6-nota"><b>Que pasa ahora?</b>Nuestro asesor recibe este resumen y te contacta para confirmar tu talla.</div>
+  <a id="s6BtnWa" class="s6-wa" href="javascript:void(0)" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Contactar asesor VINAGA</a>
+  <button class="s6-back" onclick="showScreen('s4')">Volver</button>
+  <div class="s6-tiempo" id="s6Tiempo"></div>
+</div></div>
+</section>
+
+<script>
+function s6Mostrar(){
+  var st=window.state||{};
+  var cats={trajes:'Trajes',blazer:'Blazer',gabanes:'Gabanes',buzos_hilo:'Buzos en hilo',camisas:'Camisas',zapatos:'Zapatos',buzos_capota:'Buzos capota'};
+  var fits={slim:'Cenido',regular:'Normal',holgado:'Amplio'};
+  var cat=cats[st.cat]||'-';
+  var talla=st.talla||{};
+  var color=st.color||{};
+  var zap=st.zapato||{};
+  document.getElementById('s6Cat').textContent=cat;
+  document.getElementById('s6Color').textContent=color.color||'-';
+  document.getElementById('s6Tela').textContent=color.tela||'-';
+  document.getElementById('s6Talla').textContent=talla.talla||'-';
+  document.getElementById('s6Fit').textContent=fits[talla.fit]||talla.fit||'-';
+  document.getElementById('s6Cam').textContent=talla.camisa?'Camisa '+talla.camisa:'-';
+  document.getElementById('s6Zap').textContent=zap.eu?'EU '+zap.eu:'-';
+  if(window._appStart){var t=Math.floor((Date.now()-window._appStart)/1000);document.getElementById('s6Tiempo').textContent='Tiempo: '+Math.floor(t/60)+'m '+(t%60)+'s';}
+  var msg='Hola VINAGA! Acabe mi asesoria:%0A%0A- Categoria: '+cat+'%0A'+(color.color?'- Color: '+color.color+'%0A':'')+(color.tela?'- Tela: '+color.tela+'%0A':'')+'- Talla: '+(talla.talla||'-')+'%0A- Ajuste: '+(fits[talla.fit]||'-')+'%0A- Camisa: '+(talla.camisa||'-')+'%0A'+(zap.eu?'- Zapato EU: '+zap.eu+'%0A':'')+'%0ASin ocasión especial';
+  document.getElementById('s6BtnWa').href='https://wa.me/573014073086?text='+msg;
+  if(typeof trackWhatsApp==='function')trackWhatsApp({cat:st.cat||'',talla:talla.talla||''});
+}
+</script>
+
+<script>
+/* ===== VINAGA NAV FIX  NO BORRAR ===== */
+(function(){
+  var cfg=document.getElementById('vcfg');
+  if(cfg) window._AT=cfg.dataset.t1+cfg.dataset.t2;
+
+  var S1_CATS={
+    trajes:{title:'Cul es la ocasin?',sub:'Cuéntanos y armamos el look ideal para ti',opts:[
+      {v:'grado',label:'Grado',sub:'Ceremonia  Fotos memorables',badge:'MS PEDIDO',video:'/videos/grado.mp4'},
+      {v:'boda',label:'Boda',sub:'Novio  Padrino  Invitado',video:'/videos/boda.mp4'},
+      {v:'trabajo',label:'Trabajo',sub:'Profesional  Ejecutivo',video:'/videos/trabajo.mp4'},
+      {v:'evento',label:'Evento especial',sub:'Gala  Cena  Celebracin',video:'/videos/evento.mp4'}
+    ]},
+    blazer:{title:'Cul es el estilo?',sub:'Elegimos el corte',opts:[
+      {v:'formal',label:'Formal',sub:'Elegante  Estructurado',video:'/videos/formal.mp4'},
+      {v:'casual',label:'Casual',sub:'Moderno  Relajado',video:'/videos/casual.mp4'},
+      {v:'oficina',label:'Oficina',sub:'Profesional  Ejecutivo',video:'/videos/oficina.mp4'}
+    ]},
+    gabanes:{title:'Qu estilo de gabn?',sub:'Elegimos el modelo',opts:[
+      {v:'cuello_blazer',label:'Cuello blazer',sub:'Clsico  Refinado',video:'/videos/cuello_blazer.mp4'},
+      {v:'marinero',label:'Marinero',sub:'Doble botonadura',video:'/videos/marinero.mp4'},
+      {v:'cuello_alto',label:'Cuello alto',sub:'Moderno  Abrigado',video:'/videos/cuello_alto.mp4'}
+    ]}
+  };
+  var SKIP_S1=['buzos_hilo','camisas','buzos_capota'];
+
+  function showScreen(id){if(id==='s4'&&typeof s4Render==='function')s4Render();if(id==='s6'&&typeof s6Mostrar==='function')setTimeout(s6Mostrar,50);
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    var el=document.getElementById(id);
+    if(el) el.classList.add('active');
+    var bk=document.getElementById('backBtn');
+    if(bk) bk.classList.toggle('hidden',id==='s0');
+    window.scrollTo(0,0);
+  }
+
+  function renderS1Fix(cat){if(!window.state)window.state={};window.state.cat=cat;
+    if(cat==='zapatos'){if(!window.state)window.state={};window.state.cat='zapatos';if(typeof renderZapatos==='function')renderZapatos();showScreen('s-zapatos');return;}
+    if(cat==='accesorios'){showScreen('s4');return;}if(cat==='blazer'){showScreen('s3');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
+    var cfg2=S1_CATS[cat];
+    if(!cfg2){showScreen('s3');return;}
+    var titleEl=document.getElementById('s1Title');
+    var subEl=document.getElementById('s1Sub');
+    var grid=document.getElementById('s1Grid');
+    if(titleEl) titleEl.textContent=cfg2.title;
+    if(subEl) subEl.textContent=cfg2.sub;
+    if(grid){
+      grid.innerHTML='';
+      cfg2.opts.forEach(function(opt){
+        var btn=document.createElement('button');
+        btn.className='card';
+        btn.innerHTML=
+          (opt.badge?'<span class="badge">'+opt.badge+'</span>':'')+
+          '<video autoplay loop muted playsinline src="'+opt.video+'"></video>'+
+          '<span class="card-label">'+opt.label+'</span>'+
+          '<span class="card-sub">'+opt.sub+'</span>';
+        btn.querySelector('video').style.pointerEvents='none';
+        btn.addEventListener('click',function(){
+          if(window.state) window.state.ocasion=opt.v;
+          if(typeof nav==='function'){nav((window.state&&window.state.cat==='gabanes')?'s3':'s2');}else{showScreen((window.state&&window.state.cat==='gabanes')?'s3':'s2');}
+        });
+        grid.appendChild(btn);
+      });
+    }
+    
+      // Cards extra: casual + explorar (solo para trajes)
+      if(cat==='trajes'){
+      var cCard=document.createElement('div');
+      cCard.className='card';
+      cCard.innerHTML='<video autoplay muted loop playsinline src="/videos/casual.mp4" style="pointer-events:none"></video><div class="card-label">Casual</div><div class="card-sub">Traje informal con tenis</div>';
+      cCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='casual';showScreen('s2');};
+      grid.appendChild(cCard);
+      var eCard=document.createElement('div');
+      eCard.className='card';
+      eCard.innerHTML='<video autoplay muted loop playsinline src="/videos/explorar.mp4" style="pointer-events:none"></video><div class="card-label">Para uso diario</div><div class="card-sub">Sin ocasión especial</div>';
+      eCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='hero';showScreen('s2');};
+      grid.appendChild(eCard);
+      }
+    showScreen('s1');
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('.card video').forEach(function(v){v.style.pointerEvents='none';});
+    document.querySelectorAll('#s0 .card').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var m=(btn.getAttribute('onclick')||'').match(/nav\(['"](.*?)['"]\)/);
+        if(!m) return;
+        var cat=m[1];
+        if(window.state) window.state.cat=cat; else window.state={cat:cat};
+        renderS1Fix(cat);
+      });
+    });
+    var bkBtn=document.getElementById('backBtn');
+    if(bkBtn){
+      bkBtn.onclick=function(){
+  var cur=document.querySelector('.screen.active');
+  if(!cur)return;
+  var id=cur.id;
+  var cat=(window.state&&window.state.cat)||'';
+  var skipS1=['blazer','camisas','buzos_hilo','buzos_capota','accesorios'];
+  var dest;
+  if(id==='s4') dest='s3';
+  else if(id==='s3') dest=(skipS1.indexOf(cat)>=0)?'s0':(cat==='gabanes')?'s1':'s2';
+  else if(id==='s2') dest='s1';
+  else if(id==='s1') dest='s0';
+  else if(id==='s-zapatos') dest='s0';
+  else if(id==='s6') dest='s4';
+  else dest='s0';
+  if(dest==='s1' && cat==='gabanes'){renderS1Fix('gabanes');return;}
+  showScreen(dest);
+};
+    }
+  });
+})();
+/* ===== FIN VINAGA NAV FIX ===== */
+</script>
+
+
+
+
+<script>
+function s1SelOcasion(el,ocasion){
+  if(!window.state) window.state={};
+  window.state.ocasion=ocasion;
+  showScreen('s2');
+}</script>
+
+<script>
+function s4Ver(url,color,mat){
+  var o=document.createElement('div');
+  o.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.93);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px';
+  var inner='<div style="position:relative;max-width:380px;width:100%">';
+  inner+='<button style="position:absolute;top:-14px;right:-14px;width:32px;height:32px;border-radius:50%;background:#C9A84C;border:none;color:#1C1208;font-size:20px;font-weight:700;cursor:pointer;z-index:1">X</button>';
+  inner+='<img src="'+url+'" style="width:100%;max-height:78vh;object-fit:contain;border-radius:8px;display:block">';
+  inner+='<div style="text-align:center;margin-top:10px"><div style="font-family:Georgia,serif;font-size:18px;color:#C9A84C">'+color+'</div><div style="font-size:12px;color:#9A8B7A;margin-top:3px">'+mat+'</div></div>';
+  inner+='</div>';
+  o.innerHTML=inner;
+  o.querySelector('button').onclick=function(){document.body.removeChild(o);};
+  o.onclick=function(e){if(e.target===o)document.body.removeChild(o);};
+  document.body.appendChild(o);
+}
+</script>
+</body>
+</html>
