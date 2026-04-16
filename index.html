@@ -888,7 +888,8 @@ if(catB==='blazer'){var blazers=fT('blazer');var pants=fT('pantalon');var rB=doc
     var rAcc=document.getElementById('s4RowAccesorios');
     if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}
     if(rAcc){rAcc.innerHTML='';if(accs.length)accs.forEach(function(col){rAcc.appendChild(s4MakeCard(col));});else rAcc.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-  }if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}}
+  }if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}if(catB==='accesorios'){var corbs=data.filter(function(d){return d.tipo==='KIT_DE_CORBATA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCor=document.getElementById('s4RowCorbatas');if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
+}
 function s4MakeCard(item){
   var d=document.createElement('div');
   d.className='s4c';
