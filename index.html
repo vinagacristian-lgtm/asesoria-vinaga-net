@@ -1598,7 +1598,7 @@ function s6Mostrar(){
 
   function renderS1Fix(cat){if(!window.state)window.state={};window.state.cat=cat;
     if(cat==='zapatos'){if(!window.state)window.state={};window.state.cat='zapatos';if(typeof renderZapatos==='function')renderZapatos();showScreen('s-zapatos');return;}
-    if(cat==='blazer'){showScreen('s3');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
+    if(cat==='blazer'){showScreen('s3');return;}if(cat==='accesorios'){showScreen('s4');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
     var cfg2=S1_CATS[cat];
     if(!cfg2){showScreen('s3');return;}
     var titleEl=document.getElementById('s1Title');
@@ -1661,7 +1661,7 @@ function s6Mostrar(){
   var cat=(window.state&&window.state.cat)||'';
   var skipS1=['blazer','camisas','buzos_hilo','buzos_capota','accesorios'];
   var dest;
-  if(id==='s4') dest=(cat==='zapatos')?'s-zapatos':'s3';
+  if(id==='s4') dest=(cat==='zapatos')?'s-zapatos':(cat==='accesorios')?'s0':'s3';
   else if(id==='s3') dest=(skipS1.indexOf(cat)>=0)?'s0':(cat==='gabanes')?'s1':'s2';
   else if(id==='s2') dest='s1';
   else if(id==='s1') dest='s0';
