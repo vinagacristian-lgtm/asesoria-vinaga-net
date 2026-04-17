@@ -862,7 +862,7 @@ var s4Outfit={items:[],total:0},s4Outfits=[];
 var S4_SHEET_ID='1McCcnwhejGGd4Mteg37RO1Nbuknb7GLetvsYxnwxIv4';
 var S4_SHEET_NAME='VINAGA_Catalogo_Bot';
 var S4_CACHE={},S4_CONFECCION=100000;
-function s4IrAsesor(){var msg='#VINAGA-APP\nHola, quisiera hablar con un asesor VINAGA para que me ayude a elegir.';if(window.state){if(window.state.ocasion)msg+='. Busco algo para: '+window.state.ocasion;if(window.state.talla)msg+='. Mi talla estimada: '+window.state.talla.talla;}window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');}
+function s4IrAsesor(){ vinagaAbrirWA('completo'); }
 function s4ParseGViz(txt){return JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));}
 function s4Render(){var cat=(window.state&&window.state.cat)||'trajes';var secB=document.getElementById('s4SecBlazer');if(secB)secB.style.display=(cat==='blazer')?'block':'none';var secT=document.getElementById('s4SecTrajes');if(secT)secT.style.display=(cat==='blazer'||cat==='gabanes'||cat==='camisas'||cat==='buzos_hilo'||cat==='accesorios'||cat==='buzos_capota'||cat==='zapatos')?'none':'block';var secZap=document.getElementById('s4SecZapatos');if(secZap)secZap.style.display=(cat==='zapatos')?'block':'none';var secCam=document.getElementById('s4SecCamisas');if(secCam)secCam.style.display=(cat==='camisas'||cat==='buzos_hilo')?'block':'none';var secCap=document.getElementById('s4SecCapota');if(secCap)secCap.style.display=(cat==='buzos_capota')?'block':'none';var secAcc=document.getElementById('s4SecAccesorios');if(secAcc)secAcc.style.display=(cat==='accesorios')?'block':'none';var secG=document.getElementById('s4SecGabanes');if(secG)secG.style.display=(cat==='gabanes')?'block':'none';var oc=(window.state&&window.state.ocasion)||'hero';S4_CACHE={};var q="SELECT *";var url='https://docs.google.com/spreadsheets/d/'+S4_SHEET_ID+'/gviz/tq?tqx=out:json&sheet='+encodeURIComponent(S4_SHEET_NAME)+'&tq='+encodeURIComponent(q);var row=document.getElementById('s4RowTrajes');if(row)row.innerHTML='<div class="s4-prox">Cargando...</div>';fetch(url).then(function(r){return r.text();}).then(function(txt){var json=s4ParseGViz(txt);var rows=(json.table&&json.table.rows)||[];var data=rows.map(function(r){var v=r.c;var disp=v[5]?v[5].v:1;return{tipo:v[0]?v[0].v:'',color:v[1]?v[1].v:'',ocasion:v[2]?v[2].v:'',url:v[3]?v[3].v:'',precio:v[4]?Number(v[4].v):0,disponible:disp===1||disp===true||disp==='TRUE'||disp==='1'};}).filter(function(d){return d.url;});S4_CACHE[oc]=data;s4BuildGrid(data,oc);}).catch(function(){var r=document.getElementById('s4RowTrajes');if(r)r.innerHTML='<div class="s4-prox">Error cargando</div>';});}
 function s4BuildGrid(data,oc){oc=oc||(window.state&&window.state.ocasion)||'hero';function f(tipo){var seen={};return data.filter(function(d){if((d.tipo||"").toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc)return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}var trajes=f('traje_lino_liviano').concat(f('traje_soho'));var row=document.getElementById('s4RowTrajes');if(row){row.innerHTML='';trajes.forEach(function(item){row.appendChild(s4MakeCard(item));});if(!trajes.length)row.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var chals=data.filter(function(d){return d.tipo==='CHALECO'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCh=document.getElementById('s4RowChalecos');if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(item){rCh.appendChild(s4MakeCard(item));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}var camsT=data.filter(function(d){return d.tipo==='CAMISA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCmT=document.getElementById('s4RowCamisas');if(rCmT){rCmT.innerHTML='';if(camsT.length)camsT.forEach(function(item){rCmT.appendChild(s4MakeCard(item));});else rCmT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var zapsT=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(data.filter(function(d){return d.tipo===t&&d.ocasion==='hero';}));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZT=document.getElementById('s4RowZapatos');if(rZT){rZT.innerHTML='';if(zapsT.length)zapsT.forEach(function(item){rZT.appendChild(s4MakeCard(item));});else rZT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var catB=(window.state&&window.state.cat)||'trajes';var fT=function(tipo){var seen={};return data.filter(function(d){if((d.tipo||'').toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc&&d.ocasion!=='hero')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});};
@@ -914,7 +914,7 @@ function s4RemoveItem(item,precio){for(var i=0;i<s4Outfit.items.length;i++){if(s
 function s4UpdateTotal(){var tv=document.getElementById('s4Total');var ts=document.getElementById('s4TotalSub');var btn=document.getElementById('s4CotBtn');if(tv)tv.textContent='$'+s4Outfit.total.toLocaleString('es-CO');var n=s4Outfit.items.length;if(ts)ts.textContent=n>0?(n+' '+(n===1?'item':'items')+' en tu outfit'):'Agrega algo para ver el precio';if(btn)btn.className='s4-cot '+(n>0?'s4-cot-on':'s4-cot-off');}
 function s4AgregarOtro(){if(!s4Outfit.items.length)return;s4Outfits.push(JSON.parse(JSON.stringify(s4Outfit)));s4Outfit={items:[],total:0};document.querySelectorAll('.s4c').forEach(function(c){c.classList.remove('sel');var b=c.querySelector('button');if(b){b.setAttribute('data-added','0');b.className=b.className.replace('s4c-ag-on','s4c-ag-ok');b.textContent='+ Agregar';}});s4UpdateTotal();s4UpdateOutfitTags();}
 function s4UpdateOutfitTags(){var div=document.getElementById('s4OutfitTags');if(!div)return;div.innerHTML='';s4Outfits.forEach(function(o,i){var t=document.createElement('div');t.className='s4-outfit-tag';t.textContent='Outfit '+(i+1)+' - '+o.items.map(function(it){return it.color;}).join(', ')+' - $'+o.total.toLocaleString('es-CO');div.appendChild(t);});}
-function s4Cotizar(){if(!s4Outfit.items.length&&!s4Outfits.length)return;var todos=s4Outfits.concat([s4Outfit]).filter(function(o){return o.items.length>0;});var msg='#VINAGA-APP\nRESUMEN ASESORIA VINAGA:\n\n';todos.forEach(function(o,i){msg+='Outfit '+(i+1)+':\n';o.items.forEach(function(it){var mMap={'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};var mat=mMap[it.tipo]||(it.tipo?it.tipo.replace(/_/g,' '):'');msg+='- ['+mat+'] '+it.color+' ('+(it.disponible?'Inmediata':'15 dias')+') $'+it.precio.toLocaleString('es-CO')+'\n';});msg+='Subtotal: $'+o.total.toLocaleString('es-CO')+'\n\n';});if(window.state){if(window.state.ocasion)msg+='Ocasion: '+window.state.ocasion+'\n';if(window.state.talla)msg+='Talla: '+window.state.talla.talla+' Camisa: '+window.state.talla.camisa+'\n';}window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');}
+function s4Cotizar(){ if(!s4Outfit.items.length&&!s4Outfits.length)return; vinagaAbrirWA('completo'); }
 </script>
 </section>
 
@@ -929,7 +929,7 @@ function s4Cotizar(){if(!s4Outfit.items.length&&!s4Outfits.length)return;var tod
 </div>
 
 <!-- Floating WhatsApp -->
-<a class="wa-float" href="https://wa.me/573014073086?text=Hola%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" onclick="track('whatsapp_click',{desde:'float'})">💬 Hablar con asesor</a>
+<a class="wa-float" href="javascript:void(0)" onclick="vinagaAbrirWA('flotante')">💬 Hablar con asesor</a>
 
 <!-- Exit modal -->
 <div class="modal" id="exitModal">
@@ -987,6 +987,82 @@ const state = {
     if(p.get(k)) state.utm[k] = p.get(k);
   });
 })();
+
+// ============================================
+// VINAGA - Mensaje WhatsApp unificado (Tarea 1)
+// ============================================
+function vinagaAbrirWA(tipoSalida, motivoAbandono){
+  var lineas = [];
+  lineas.push('#VINAGA-APP');
+
+  var utmSource = sessionStorage.getItem('utm_source');
+  var utmMedium = sessionStorage.getItem('utm_medium');
+  var utmCampaign = sessionStorage.getItem('utm_campaign');
+  var utmContent = sessionStorage.getItem('utm_content');
+  if(utmSource) lineas.push('utm_source=' + utmSource);
+  if(utmMedium) lineas.push('utm_medium=' + utmMedium);
+  if(utmCampaign) lineas.push('utm_campaign=' + utmCampaign);
+  if(utmContent) lineas.push('utm_content=' + utmContent);
+  lineas.push('');
+
+  if(tipoSalida === 'inicio'){
+    lineas.push('Cliente prefiere asesoria directa');
+    lineas.push('(no completo el quiz de la app)');
+  } else if(tipoSalida === 'flotante'){
+    lineas.push('Cliente toco boton flotante Hablar con asesor');
+    vinagaAgregarDatosSiExisten(lineas);
+  } else if(tipoSalida === 'abandono'){
+    lineas.push('RESUMEN PARCIAL (cliente intento salir):');
+    vinagaAgregarDatosSiExisten(lineas);
+    lineas.push('');
+    lineas.push('Motivo de salida: ' + (motivoAbandono || 'no especificado'));
+  } else {
+    lineas.push('RESUMEN ASESORIA:');
+    vinagaAgregarDatosSiExisten(lineas);
+    vinagaAgregarProductosSiExisten(lineas);
+  }
+
+  var mensaje = lineas.join('\n');
+  var url = 'https://wa.me/573014073086?text=' + encodeURIComponent(mensaje);
+  console.log('[VINAGA] WA mensaje:', mensaje);
+
+  if(typeof track === 'function') track('whatsapp_click', {desde: tipoSalida});
+
+  window.open(url, '_blank');
+}
+
+function vinagaAgregarDatosSiExisten(lineas){
+  var st = window.state || {};
+  if(st.cat) lineas.push('Categoria: ' + st.cat);
+  if(st.ocasion) lineas.push('Ocasion: ' + st.ocasion);
+  if(st.clima) lineas.push('Clima: ' + st.clima);
+  if(st.talla && st.talla.talla) lineas.push('Talla traje: ' + st.talla.talla);
+  if(st.talla && st.talla.camisa) lineas.push('Talla camisa: ' + st.talla.camisa);
+  if(st.zapato && st.zapato.eu) lineas.push('Talla zapato: EU ' + st.zapato.eu);
+  if(st.screen) lineas.push('Ultima pantalla: ' + st.screen);
+}
+
+function vinagaAgregarProductosSiExisten(lineas){
+  if(typeof s4Outfit === 'undefined' && typeof s4Outfits === 'undefined') return;
+  var todos = (typeof s4Outfits !== 'undefined' ? s4Outfits : []).concat(
+    (typeof s4Outfit !== 'undefined' ? [s4Outfit] : [])
+  ).filter(function(o){ return o && o.items && o.items.length > 0; });
+  if(todos.length === 0) return;
+  var mMap = {'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};
+  lineas.push('');
+  lineas.push('Productos seleccionados:');
+  var subtotalTotal = 0;
+  todos.forEach(function(o, i){
+    if(todos.length > 1) lineas.push('Outfit ' + (i+1) + ':');
+    o.items.forEach(function(it){
+      var mat = mMap[it.tipo] || (it.tipo ? it.tipo.replace(/_/g,' ') : '');
+      lineas.push('- [' + mat + '] ' + it.color + ' $' + it.precio.toLocaleString('es-CO'));
+      subtotalTotal += it.precio;
+    });
+  });
+  lineas.push('');
+  lineas.push('Subtotal: $' + subtotalTotal.toLocaleString('es-CO'));
+}
 
 /* ===== Analytics: Umami + console ===== */
 function track(ev, data){
@@ -1093,8 +1169,7 @@ document.querySelectorAll('#s0grid video').forEach(v=>{
   v.addEventListener('loadeddata',()=>v.classList.add('loaded'));
   v.addEventListener('error',()=>v.style.display='none');
 });
-document.getElementById('waDirect0').href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent('Hola, quiero asesoría de moda VINAGA')}`;
-document.getElementById('waDirect0').addEventListener('click',()=>track('whatsapp_click',{desde:'s0'}));
+document.getElementById('waDirect0').addEventListener('click', function(e){ e.preventDefault(); vinagaAbrirWA('inicio'); });
 
 /* ===== S1/S2 ===== */
 document.querySelectorAll('#s1 .opt').forEach(o=>{
@@ -1465,13 +1540,9 @@ function buildResumenText(){
 }
 document.getElementById('btnOutfit').onclick = ()=>{
   track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent});
-  const url = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
-  window.open(url,'_blank');
+  vinagaAbrirWA('completo');
 };
-document.getElementById('btnWa').onclick = e=>{
-  track('whatsapp_click',{desde:'s6'});
-  e.currentTarget.href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
-};
+document.getElementById('btnWa').onclick = function(e){ e.preventDefault(); vinagaAbrirWA('completo'); };
 
 /* ===== Exit intent ===== */
 let exitShown = false;
@@ -1482,10 +1553,12 @@ document.addEventListener('mouseleave',e=>{
     track('exit_intent',{pantalla:state.screen});
   }
 });
+var _motivoMap = {precio:'precio_alto', tiempo:'sin_tiempo', talla:'dudas_talla', info:'mas_info', mirando:'solo_miraba'};
 document.querySelectorAll('#exitModal .opt').forEach(o=>{
   o.onclick = ()=>{
     track('exit_razon',{razon:o.dataset.r});
     closeExit();
+    vinagaAbrirWA('abandono', _motivoMap[o.dataset.r] || o.dataset.r);
   };
 });
 function closeExit(){document.getElementById('exitModal').classList.remove('show')}
@@ -1560,7 +1633,8 @@ function s6Mostrar(){
   document.getElementById('s6Zap').textContent=zap.eu?'EU '+zap.eu:'-';
   if(window._appStart){var t=Math.floor((Date.now()-window._appStart)/1000);document.getElementById('s6Tiempo').textContent='Tiempo: '+Math.floor(t/60)+'m '+(t%60)+'s';}
   var msg='Hola VINAGA! Acabe mi asesoria:%0A%0A- Categoria: '+cat+'%0A'+(color.color?'- Color: '+color.color+'%0A':'')+(color.tela?'- Tela: '+color.tela+'%0A':'')+'- Talla: '+(talla.talla||'-')+'%0A- Ajuste: '+(fits[talla.fit]||'-')+'%0A- Camisa: '+(talla.camisa||'-')+'%0A'+(zap.eu?'- Zapato EU: '+zap.eu+'%0A':'')+'%0ASin ocasión especial';
-  document.getElementById('s6BtnWa').href='https://wa.me/573014073086?text='+msg;
+  document.getElementById('s6BtnWa').href='javascript:void(0)';
+  document.getElementById('s6BtnWa').onclick=function(e){ e.preventDefault(); vinagaAbrirWA('completo'); };
   if(typeof trackWhatsApp==='function')trackWhatsApp({cat:st.cat||'',talla:talla.talla||''});
 }
 </script>
