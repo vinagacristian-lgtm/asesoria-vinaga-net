@@ -518,6 +518,7 @@ input[type=range]::-webkit-slider-thumb{
 function s2Elegir(clima){
   if(!window.state) window.state={};
   window.state.clima=clima;
+  if(typeof track==='function') track('clima_seleccionado',{clima:clima, button_name:'s2_clima_'+clima, location:'s2'});
   var sc=document.querySelectorAll('.screen');
   for(var i=0;i<sc.length;i++) sc[i].classList.remove('active');
   var s3=document.getElementById('s3');
@@ -609,8 +610,10 @@ function s3SetCam(el,v){
   if(!window.state) window.state={};
   window.state.talla=window.state.talla||{};
   window.state.talla.camisa=v;
+  if(typeof track==='function') track('camisa_talla_seleccionada',{talla:v, button_name:'s3_camisa_'+v, location:'s3'});
 }
 function s3Continuar(){
+  if(typeof track==='function') track('s3_continuar',{button_name:'s3_continuar', location:'s3'});
   s3Actualizar();
   if(typeof s4Render==='function') s4Render();
   var sc=document.querySelectorAll('.screen');
@@ -697,6 +700,7 @@ if(document.readyState!=='loading') s3Actualizar();
   })();
   
 function zapContinuar(){
+  if(typeof track==='function') track('s_zapatos_continuar',{button_name:'s_zapatos_continuar', location:'s-zapatos'});
   if(!window.state)window.state={};
   window.state.cat='zapatos';
   window.state.zapato={
@@ -905,8 +909,8 @@ function s4MakeCard(item){
   var matMap={'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};var mat=matMap[item.tipo]||(item.tipo?item.tipo.replace(/_/g,' '):'');
   var bCls=disp?'s4c-ag s4c-ag-ok':'s4c-ag s4c-ag-enc';
   d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'">'+dispH+'<div class="s4c-pre"><div class="s4c-pv">'+pFmt+'</div></div></div><div class="s4c-info"><div class="s4c-n">'+item.color+'</div><div class="s4c-mat">'+mat+'</div>'+fab+'<div class="s4c-btns"><button class="'+bCls+'" data-added="0">+ Agregar</button><button class="s4c-ver">Ver foto</button></div></div>';
-  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();s4Ver(item.url,item.color,mat);};
-  d.querySelector('[data-added]').onclick=function(e){e.stopPropagation();var btn=e.currentTarget;if(btn.getAttribute('data-added')==='1'){btn.setAttribute('data-added','0');btn.className='s4c-ag '+(disp?'s4c-ag-ok':'s4c-ag-enc');btn.textContent='+ Agregar';d.classList.remove('sel');s4RemoveItem(item,precio);}else{btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';d.classList.add('sel');s4AddItem(item,precio);}};
+  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();if(typeof track==='function')track('s4_ver_foto',{tipo:item.tipo,color:item.color,button_name:'s4_ver_foto',location:'s4'});s4Ver(item.url,item.color,mat);};
+  d.querySelector('[data-added]').onclick=function(e){e.stopPropagation();var btn=e.currentTarget;if(btn.getAttribute('data-added')==='1'){btn.setAttribute('data-added','0');btn.className='s4c-ag '+(disp?'s4c-ag-ok':'s4c-ag-enc');btn.textContent='+ Agregar';d.classList.remove('sel');s4RemoveItem(item,precio);}else{btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';d.classList.add('sel');if(typeof track==='function')track('s4_agregar_producto',{tipo:item.tipo,color:item.color,button_name:'s4_agregar_'+item.tipo,location:'s4'});s4AddItem(item,precio);}};
   return d;
 }
 function s4AddItem(item,precio){s4Outfit.items.push({color:item.color,tipo:item.tipo,disponible:item.disponible,precio:precio,url:item.url});s4Outfit.total+=precio;s4UpdateTotal();}
@@ -1026,7 +1030,7 @@ function vinagaAbrirWA(tipoSalida, motivoAbandono){
   var url = 'https://wa.me/573014073086?text=' + encodeURIComponent(mensaje);
   console.log('[VINAGA] WA mensaje:', mensaje);
 
-  if(typeof track === 'function') track('whatsapp_click', {desde: tipoSalida});
+  if(typeof track === 'function') track('whatsapp_click', {desde: tipoSalida, button_name:'wa_'+tipoSalida, location:tipoSalida});
 
   window.open(url, '_blank');
 }
@@ -1161,7 +1165,7 @@ document.querySelectorAll('#s0 .card').forEach(c=>{
   c.addEventListener('click',()=>{
     var m=(c.getAttribute('onclick')||'').match(/nav\(['"](.+?)['"]/);
     if(m) state.cat=m[1];
-    track('categoria_seleccionada',{cat:state.cat});
+    track('categoria_seleccionada',{cat:state.cat, button_name:'s0_cat_'+state.cat, location:'s0'});
     nav('s1');
   });
 });
@@ -1287,7 +1291,7 @@ function renderZapatos(){
       document.getElementById('szEU').textContent = eu;
       document.getElementById('szUS').textContent = row.us;
       document.getElementById('szCM').textContent = row.cm+' cm de pie';
-      track('zapato_talla',{eu,us:row.us});
+      track('zapato_talla',{eu,us:row.us, button_name:'s_zapatos_'+eu, location:'s-zapatos'});
     });
   });
   // Scroll to active
@@ -1488,7 +1492,7 @@ function updateTotal(){
   document.getElementById('totalAmount').textContent = '$'+total.toLocaleString('es-CO');
 }
 document.getElementById('btnContinuar').onclick = ()=>{
-  if(state.screen==='s5') nav('s6');
+  if(state.screen==='s5'){ track('s5_continuar',{button_name:'s5_continuar',location:'s5'}); nav('s6'); }
 };
 
 /* ===== S6 Resumen ===== */
@@ -1539,7 +1543,7 @@ function buildResumenText(){
   return txt;
 }
 document.getElementById('btnOutfit').onclick = ()=>{
-  track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent});
+  track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent, button_name:'s6_contactar_asesor', location:'s6'});
   vinagaAbrirWA('completo');
 };
 document.getElementById('btnWa').onclick = function(e){ e.preventDefault(); vinagaAbrirWA('completo'); };
@@ -1556,7 +1560,7 @@ document.addEventListener('mouseleave',e=>{
 var _motivoMap = {precio:'precio_alto', tiempo:'sin_tiempo', talla:'dudas_talla', info:'mas_info', mirando:'solo_miraba'};
 document.querySelectorAll('#exitModal .opt').forEach(o=>{
   o.onclick = ()=>{
-    track('exit_razon',{razon:o.dataset.r});
+    track('exit_razon',{razon:o.dataset.r, button_name:'modal_abandono_'+(_motivoMap[o.dataset.r]||o.dataset.r), location:'modal_abandono'});
     closeExit();
     vinagaAbrirWA('abandono', _motivoMap[o.dataset.r] || o.dataset.r);
   };
@@ -1610,7 +1614,7 @@ function s3Continuar(){if(typeof s4Render==='function')s4Render();if(typeof s3Ac
   <div class="s6-div"></div>
   <div class="s6-nota"><b>Que pasa ahora?</b>Nuestro asesor recibe este resumen y te contacta para confirmar tu talla.</div>
   <a id="s6BtnWa" class="s6-wa" href="javascript:void(0)" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Contactar asesor VINAGA</a>
-  <button class="s6-back" onclick="showScreen('s4')">Volver</button>
+  <button class="s6-back" onclick="if(typeof track==='function')track('back_s6',{button_name:'back_s6',location:'s6'});showScreen('s4')">Volver</button>
   <div class="s6-tiempo" id="s6Tiempo"></div>
 </div></div>
 </section>
@@ -1746,6 +1750,7 @@ function s6Mostrar(){
   else if(id==='s-zapatos') dest='s0';
   else if(id==='s6') dest='s4';
   else dest='s0';
+  if(typeof track==='function') track('back_button',{desde:id, hacia:dest, button_name:'back_'+id, location:id});
   if(dest==='s1' && cat==='gabanes'){renderS1Fix('gabanes');return;}
   showScreen(dest);
 };
