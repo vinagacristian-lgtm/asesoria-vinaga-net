@@ -7,6 +7,98 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- VINAGA: Fix in-app browser Facebook/Instagram (Bloque 2) -->
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isFBInApp = /FBAN|FBAV|FB_IAB|FBIOS|FBANDROID/.test(ua);
+  var isIGInApp = /Instagram/.test(ua);
+  if(!isFBInApp && !isIGInApp) return;
+
+  var source = isFBInApp ? 'Facebook' : 'Instagram';
+
+  function mostrarBanner(){
+    var banner = document.createElement('div');
+    banner.id = 'vinaga-inapp-banner';
+
+    var texto = document.createElement('span');
+    texto.textContent = '\uD83C\uDF10 Para mejor experiencia, abre en tu navegador';
+
+    var link = document.createElement('a');
+    link.id = 'vinaga-inapp-open';
+    link.href = '#';
+    link.textContent = 'Abrir ahora \u2192';
+    link.style.cssText = 'color:#fff;text-decoration:underline;margin-left:auto;white-space:nowrap;font-weight:600';
+
+    var closeBtn = document.createElement('span');
+    closeBtn.id = 'vinaga-inapp-close';
+    closeBtn.textContent = '\u2715';
+    closeBtn.style.cssText = 'color:#888;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0';
+
+    banner.style.cssText = [
+      'position:fixed','top:0','left:0','right:0',
+      'z-index:99999',
+      'background:#1a1a1a',
+      'color:#C9A84C',
+      'font-family:Arial,sans-serif',
+      'font-size:13px',
+      'padding:10px 16px',
+      'display:flex',
+      'align-items:center',
+      'gap:12px',
+      'box-shadow:0 2px 8px rgba(0,0,0,0.4)'
+    ].join(';');
+
+    banner.appendChild(texto);
+    banner.appendChild(link);
+    banner.appendChild(closeBtn);
+
+    // Abrir URL actual en navegador externo
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var url = window.location.href;
+      // Trick para forzar apertura externa en iOS
+      var intentUrl = url.replace(/^https?/, 'googlechrome');
+      var fallback = url;
+      try {
+        // Android: intent URL
+        if(/Android/.test(ua)){
+          intentUrl = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
+        }
+        window.location.href = intentUrl;
+        setTimeout(function(){ window.location.href = fallback; }, 1500);
+      } catch(err){
+        window.location.href = fallback;
+      }
+      if(typeof track === 'function') track('inapp_abrir_externo', {source: source, button_name: 'inapp_abrir_externo', location: 'banner_inapp'});
+    });
+
+    // Cerrar banner
+    closeBtn.addEventListener('click', function(){
+      banner.style.display = 'none';
+      if(typeof track === 'function') track('inapp_banner_cerrado', {source: source, button_name: 'inapp_cerrar', location: 'banner_inapp'});
+    });
+
+    // Insertar al inicio del body (o document si body aún no existe)
+    if(document.body) {
+      document.body.insertBefore(banner, document.body.firstChild);
+    } else {
+      document.addEventListener('DOMContentLoaded', function(){
+        document.body.insertBefore(banner, document.body.firstChild);
+      });
+    }
+
+    if(typeof track === 'function') track('inapp_browser_detectado', {source: source, ua: ua.substring(0,80), button_name: 'inapp_detectado', location: 'banner_inapp'});
+  }
+
+  // Ejecutar inmediatamente si DOM listo, si no esperar
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', mostrarBanner);
+  } else {
+    mostrarBanner();
+  }
+})();
+</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="VINAGA_ANALYTICS"></script>
 <style>
 :root{
