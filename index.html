@@ -558,9 +558,6 @@ input[type=range]::-webkit-slider-thumb{
 <section class="screen" id="s1">
   <div style="padding:16px 16px 8px;text-align:center"><div style="display:inline-block;padding:12px 24px;border:0.5px solid #C9A84C44;border-radius:30px;font-family:Georgia,serif;font-size:18px;color:#C9A84C;letter-spacing:1px;background:#C9A84C0a">¿Qué color de traje buscas?</div><div style="font-size:11px;color:#9A8B7A;margin-top:8px;letter-spacing:.5px">Elige el color y armamos el look ideal para ti</div></div>
   <div class="grid2" id="s1Grid"></div>
-  <div id="s1BtnWrap" style="padding:12px 16px 24px;display:none">
-    <button class="s3-continuar" id="s1ContinuarBtn">CONTINUAR</button>
-  </div>
 </section>
 
 <!-- S2 -->
@@ -1889,12 +1886,8 @@ function s6Mostrar(){
     var titleEl=document.getElementById('s1Title');
     var subEl=document.getElementById('s1Sub');
     var grid=document.getElementById('s1Grid');
-    var wrap=document.getElementById('s1BtnWrap');
-    var btn=document.getElementById('s1ContinuarBtn');
     if(titleEl) titleEl.textContent=cfg2.title;
     if(subEl) subEl.textContent=cfg2.sub;
-    if(wrap) wrap.style.display='none';
-    if(btn) { btn.onclick=null; }
     if(grid){
       grid.innerHTML='';
       cfg2.opts.forEach(function(opt){
@@ -1906,14 +1899,9 @@ function s6Mostrar(){
           '<span class="card-sub">'+opt.sub+'</span>';
         card.addEventListener('click',function(){
           if(window.state) window.state.color=opt.label;
-          grid.querySelectorAll('.card').forEach(function(c){c.style.outline='none';});
-          card.style.outline='2px solid #C9A84C';
-          if(wrap) wrap.style.display='block';
-          if(btn) btn.onclick=function(){
-            if(typeof track==='function') track('s1_continuar',{button_name:'s1_continuar',color:opt.label,location:'s1'});
-            if(typeof s4Render==='function') s4Render();
-            showScreen('s4');
-          };
+          if(typeof track==='function') track('s1_color_click',{button_name:'s1_color_'+opt.label,color:opt.label,location:'s1'});
+          if(typeof s4Render==='function') s4Render();
+          showScreen('s4');
         });
         grid.appendChild(card);
       });
