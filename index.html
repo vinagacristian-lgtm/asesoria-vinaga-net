@@ -192,14 +192,14 @@ padding:3px 10px;white-space:nowrap;margin-right:8px}
 
 /* Floating WhatsApp */
 .wa-float{
-  position:fixed;bottom:20px;right:20px;z-index:90;pointer-events:auto;
-  background:linear-gradient(135deg,#1A1208,#2C2010);
-  border:1.5px solid var(--gold);
-  color:var(--gold);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
-  padding:12px 16px;border-radius:30px;
-  box-shadow:0 4px 20px rgba(0,0,0,.6),0 0 20px rgba(201,168,76,.2);
-  text-decoration:none;letter-spacing:.5px;
-  display:flex;align-items:center;gap:6px;
+  position:fixed;bottom:20px;right:16px;z-index:90;pointer-events:auto;
+  background:#25D366;
+  border:none;
+  color:#fff;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;
+  padding:14px 22px;border-radius:30px;
+  box-shadow:0 4px 20px rgba(37,211,102,.4),0 2px 8px rgba(0,0,0,.4);
+  text-decoration:none;letter-spacing:.3px;
+  display:flex;align-items:center;gap:8px;
 }
 .wa-float:active{transform:scale(.95)}
 .card{
@@ -830,9 +830,9 @@ function zapContinuar(){
 .s4-sec-t{font-size:9px;color:#C9A84C;font-weight:500;letter-spacing:.5px;margin-bottom:5px}
 .s4-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .s4-row::-webkit-scrollbar{display:none}
-.s4c{flex-shrink:0;width:150px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
+.s4c{flex-shrink:0;width:170px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
 .s4c.sel{border-color:#C9A84C}
-.s4c-img{width:150px;height:190px;position:relative;background:#140d06}
+.s4c-img{width:170px;height:215px;position:relative;background:#140d06}
 .s4c-img img{width:100%;height:100%;object-fit:contain;display:block;padding:4px;background:#140d06}
 .s4c-disp-ok{position:absolute;top:0;left:0;right:0;background:#4a9a6a;padding:3px 5px;text-align:center}
 .s4c-disp-no{position:absolute;top:0;left:0;right:0;background:#2a1c0c;padding:3px 5px}
@@ -853,23 +853,6 @@ function zapContinuar(){
 .s4-outfit-tag{background:#C9A84C18;border:0.5px solid #C9A84C33;border-radius:6px;padding:4px 8px;font-size:9px;color:#C9A84C;text-align:center;margin-bottom:4px}
 </style>
 <div class="s4-wrap">
-  <div class="s4-header">
-    <div class="s4-wa-row" onclick="s4IrAsesor()">
-      <div class="s4-wa-icon">&#128172;</div>
-      <div class="s4-wa-info">
-        <div class="s4-wa-t">Ya sabes lo que quieres?</div>
-        <div class="s4-wa-s">Habla con un asesor y te ayudamos de una</div>
-      </div>
-      <div class="s4-wa-arr">&#8250;</div>
-    </div>
-    <div class="s4-explore-row">
-      <div class="s4-explore-txt">
-        <div class="s4-explore-t">O mira aca y arma tu look</div>
-        <div class="s4-explore-s">Agrega lo que quieras y al final te mandamos la cotizacion</div>
-      </div>
-    </div>
-  </div>
-  <div style="background:#140d06;border-left:3px solid #C9A84C;color:#E2C97E;font-family:sans-serif;font-size:13px;padding:12px 16px;border-radius:8px;margin-bottom:16px;line-height:1.5">🎉 ¡Tu selección está lista! Basada en tus respuestas, elegimos estos productos para ti. Agrégalos al carrito y paga fácil, o cuéntale a nuestro asesor qué necesitas.</div>
   <div class="s4-divd"><div class="s4-divl"></div><div class="s4-divt">escoge el producto de tu agrado</div><div class="s4-divl"></div></div>
   <div class="s4-total">
     <div><div class="s4-tv" id="s4Total">$0</div><div class="s4-ts" id="s4TotalSub">Agrega algo para ver el precio</div></div>
