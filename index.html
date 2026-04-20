@@ -1690,7 +1690,7 @@ document.querySelectorAll('#s0 .card').forEach(function(btn){
 </script>
 
 <script>
-function s3Continuar(){if(typeof s4Render==='function')s4Render();if(typeof s3Actualizar==='function')s3Actualizar();var sc=document.querySelectorAll('.screen');for(var i=0;i<sc.length;i++)sc[i].classList.remove('active');var s=document.getElementById('s4');if(s){s.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);if(typeof trackScreen==='function')trackScreen('s4');}}
+function s3Continuar(){if(typeof s3Actualizar==='function')s3Actualizar();if(window.state&&window.state.cat==='trajes'){renderS1Fix('trajes');return;}if(typeof s4Render==='function')s4Render();var sc=document.querySelectorAll('.screen');for(var i=0;i<sc.length;i++)sc[i].classList.remove('active');var s=document.getElementById('s4');if(s){s.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);if(typeof trackScreen==='function')trackScreen('s4');}}
 </script>
 <section class="screen" id="s6">
 <style>.s6-wrap{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:24px 16px}.s6-card{background:#140d06;border:0.5px solid #3a2d20;border-radius:14px;padding:24px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.s6-titulo{font-family:Georgia,serif;font-size:26px;color:#C9A84C;text-align:center;letter-spacing:2px}.s6-sub{font-size:10px;color:#9A8B7A;text-align:center;letter-spacing:1.5px;margin-top:-6px}.s6-div{height:0.5px;background:#2a1c0c}.s6-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.s6-key{font-size:10px;color:#9A8B7A;letter-spacing:.5px}.s6-val{font-size:13px;color:#E2C97E;font-weight:500}.s6-nota{background:#1a1007;border-left:2px solid #C9A84C44;padding:10px 12px;border-radius:0 8px 8px 0;font-size:10px;color:#9A8B7A;line-height:1.6}.s6-nota b{color:#C9A84C;font-weight:400;display:block;margin-bottom:2px}.s6-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#25D366;color:#fff;font-family:Jost,sans-serif;font-size:13px;font-weight:600;border:none;border-radius:9px;cursor:pointer;letter-spacing:.5px;text-decoration:none}.s6-wa svg{width:18px;height:18px;fill:#fff;flex-shrink:0}.s6-back{width:100%;padding:11px;background:transparent;border:0.5px solid #3a2d20;border-radius:9px;color:#9A8B7A;font-family:Jost,sans-serif;font-size:12px;cursor:pointer}.s6-tiempo{font-size:9px;color:#5a4a36;text-align:center}</style>
@@ -1780,7 +1780,7 @@ function s6Mostrar(){
 
   function renderS1Fix(cat){if(!window.state)window.state={};window.state.cat=cat;
     if(cat==='zapatos'){if(!window.state)window.state={};window.state.cat='zapatos';if(typeof renderZapatos==='function')renderZapatos();showScreen('s-zapatos');return;}
-    if(cat==='blazer'){showScreen('s3');return;}if(cat==='accesorios'){showScreen('s4');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
+    if(cat==='blazer'||cat==='trajes'){showScreen('s3');return;}if(cat==='accesorios'){showScreen('s4');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
     var cfg2=S1_CATS[cat];
     if(!cfg2){showScreen('s3');return;}
     var titleEl=document.getElementById('s1Title');
@@ -1802,7 +1802,7 @@ function s6Mostrar(){
         btn.addEventListener('click',function(){
           if(window.state) window.state.ocasion=opt.v;
           if(window.state&&window.state.cat==='trajes') window.state.color=opt.label;
-          if(typeof nav==='function'){nav((window.state&&(window.state.cat==='gabanes'||window.state.cat==='trajes'))?'s3':'s2');}else{showScreen((window.state&&(window.state.cat==='gabanes'||window.state.cat==='trajes'))?'s3':'s2');}
+          if(typeof nav==='function'){nav((window.state&&window.state.cat==='gabanes')?'s3':(window.state&&window.state.cat==='trajes')?'s4':'s2');}else{showScreen((window.state&&window.state.cat==='gabanes')?'s3':(window.state&&window.state.cat==='trajes')?'s4':'s2');}
         });
         grid.appendChild(btn);
       });
@@ -1832,15 +1832,15 @@ function s6Mostrar(){
   var cat=(window.state&&window.state.cat)||'';
   var skipS1=['blazer','camisas','buzos_hilo','buzos_capota','accesorios'];
   var dest;
-  if(id==='s4') dest=(cat==='zapatos')?'s-zapatos':(cat==='accesorios')?'s0':'s3';
-  else if(id==='s3') dest=(skipS1.indexOf(cat)>=0)?'s0':(cat==='gabanes'||cat==='trajes')?'s1':'s2';
+  if(id==='s4') dest=(cat==='zapatos')?'s-zapatos':(cat==='accesorios')?'s0':(cat==='trajes')?'s1':'s3';
+  else if(id==='s3') dest=(skipS1.indexOf(cat)>=0||cat==='trajes')?'s0':(cat==='gabanes')?'s1':'s2';
   else if(id==='s2') dest='s1';
-  else if(id==='s1') dest='s0';
+  else if(id==='s1') dest=(cat==='trajes')?'s3':'s0';
   else if(id==='s-zapatos') dest='s0';
   else if(id==='s6') dest='s4';
   else dest='s0';
   if(typeof track==='function') track('back_button',{desde:id, hacia:dest, button_name:'back_'+id, location:id});
-  if(dest==='s1' && cat==='gabanes'){renderS1Fix('gabanes');return;}
+  if(dest==='s1' && (cat==='gabanes'||cat==='trajes')){renderS1Fix(cat);return;}
   showScreen(dest);
 };
     }
