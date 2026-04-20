@@ -1744,11 +1744,17 @@ function s6Mostrar(){
   if(cfg) window._AT=cfg.dataset.t1+cfg.dataset.t2;
 
   var S1_CATS={
-    trajes:{title:'Cul es la ocasin?',sub:'Cuéntanos y armamos el look ideal para ti',opts:[
-      {v:'grado',label:'Grado',sub:'Ceremonia  Fotos memorables',badge:'MS PEDIDO',video:'/videos/grado.mp4'},
-      {v:'boda',label:'Boda',sub:'Novio  Padrino  Invitado',video:'/videos/boda.mp4'},
-      {v:'ejecutivo',label:'Trabajo',sub:'Profesional  Ejecutivo',video:'/videos/trabajo.mp4'},
-      {v:'ejecutivo',label:'Evento especial',sub:'Gala  Cena  Celebracin',video:'/videos/evento.mp4'}
+    trajes:{title:'¿Qué color de traje buscas?',sub:'Elige el color y armamos el look ideal para ti',opts:[
+      {v:'hero',label:'Negro',           sub:'Clásico · Elegante',        video:'/videos/traje_negro.mp4'},
+      {v:'hero',label:'Azul Oscuro',     sub:'Ejecutivo · Formal',        video:'/videos/traje_azul_oscuro.mp4'},
+      {v:'hero',label:'Gris Oscuro',     sub:'Versátil · Sofisticado',    video:'/videos/traje_gris_oscuro.mp4'},
+      {v:'hero',label:'Azul Cobalto',    sub:'Moderno · Dinámico',        video:'/videos/traje_azul_cobalto.mp4'},
+      {v:'hero',label:'Azul Celeste',    sub:'Fresco · Juvenil',          video:'/videos/traje_azul_celeste.mp4'},
+      {v:'hero',label:'Vinotinto',       sub:'Elegante · Distintivo',     video:'/videos/traje_vinotinto.mp4'},
+      {v:'hero',label:'Verde Oscuro',    sub:'Original · Sofisticado',    video:'/videos/traje_verde_oscuro.mp4'},
+      {v:'hero',label:'Verde Oliva',     sub:'Natural · Moderno',         video:'/videos/traje_verde_oliva.mp4'},
+      {v:'hero',label:'Verde Esmeralda', sub:'Audaz · Elegante',          video:'/videos/traje_verde_esmeralda.mp4'},
+      {v:'hero',label:'Beige',           sub:'Casual · Moderno',          video:'/videos/traje_beige.mp4'}
     ]},
     blazer:{title:'Cul es el estilo?',sub:'Elegimos el corte',opts:[
       {v:'formal',label:'Formal',sub:'Elegante  Estructurado',video:'/videos/formal.mp4'},
@@ -1801,19 +1807,7 @@ function s6Mostrar(){
       });
     }
     
-      // Cards extra: casual + explorar (solo para trajes)
-      if(cat==='trajes'){
-      var cCard=document.createElement('div');
-      cCard.className='card';
-      cCard.innerHTML='<video autoplay muted loop playsinline src="/videos/casual.mp4" style="pointer-events:none"></video><div class="card-label">Casual</div><div class="card-sub">Traje informal con tenis</div>';
-      cCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='casual';showScreen('s2');};
-      grid.appendChild(cCard);
-      var eCard=document.createElement('div');
-      eCard.className='card';
-      eCard.innerHTML='<video autoplay muted loop playsinline src="/videos/explorar.mp4" style="pointer-events:none"></video><div class="card-label">Para uso diario</div><div class="card-sub">Sin ocasión especial</div>';
-      eCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='hero';showScreen('s2');};
-      grid.appendChild(eCard);
-      }
+      // Cards extra eliminadas: S1 ahora muestra colores de traje
     showScreen('s1');
   }
 
