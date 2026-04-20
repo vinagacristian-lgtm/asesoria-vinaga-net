@@ -880,20 +880,14 @@ function zapContinuar(){
   <div class="s4-sec-t" id="s4TitleColor">TRAJE</div>
   <div class="s4-row" id="s4RowTrajes"></div>
   <div class="s4-sep"></div>
-  <div class="s4-sec-t">CHALECO</div>
+  <div class="s4-sec-t">CHALECOS</div>
   <div class="s4-row" id="s4RowChalecos"></div>
   <div class="s4-sep"></div>
-  <div class="s4-sec-t">GRADO</div>
-  <div class="s4-row" id="s4RowGrado"></div>
+  <div class="s4-sec-t">CAMISAS Y BUZOS</div>
+  <div class="s4-row" id="s4RowCamisas"></div>
   <div class="s4-sep"></div>
-  <div class="s4-sec-t">BODA</div>
-  <div class="s4-row" id="s4RowBoda"></div>
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t">CASUAL</div>
-  <div class="s4-row" id="s4RowCasual"></div>
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t">EJECUTIVO</div>
-  <div class="s4-row" id="s4RowEjecutivo"></div>
+  <div class="s4-sec-t">ZAPATOS</div>
+  <div class="s4-row" id="s4RowZapatos"></div>
   </div>
   <div id="s4SecBlazer" style="display:none">
     <div class="s4-sep"></div>
@@ -964,28 +958,45 @@ function s4BuildGrid(data,oc){oc=oc||(window.state&&window.state.ocasion)||'hero
   // ── TRAJES: catálogo filtrado por color seleccionado en S1 ──
   var catBEarly=(window.state&&window.state.cat)||'trajes';
   if(catBEarly==='trajes'){
-    var colorSel=(window.state&&window.state.color)||'';
+    // Mapeo label S1 → clave color Sheet
+    var colorMap={
+      'Negro':'negro','Azul Oscuro':'azul_oscuro','Gris Oscuro':'gris_oscuro',
+      'Azul Cobalto':'azul_cobalto','Azul Celeste':'azul_celeste','Vinotinto':'vinotinto',
+      'Verde Oscuro':'verde_oscuro','Verde Oliva':'verde_oliva','Verde Esmeralda':'verde_esmeralda',
+      'Beige':'beige'
+    };
+    var labelSel=(window.state&&window.state.color)||'';
+    var colorKey=colorMap[labelSel]||(labelSel.toLowerCase().replace(/ /g,'_'));
     var titleEl=document.getElementById('s4TitleColor');
-    if(titleEl) titleEl.textContent='TRAJE '+colorSel.toUpperCase();
-    var ocGroups=[
-      {id:'s4RowTrajes',   oc:'hero'},
-      {id:'s4RowChalecos', oc:'chaleco'},
-      {id:'s4RowGrado',    oc:'grado'},
-      {id:'s4RowBoda',     oc:'boda'},
-      {id:'s4RowCasual',   oc:'casual'},
-      {id:'s4RowEjecutivo',oc:'ejecutivo'}
-    ];
-    ocGroups.forEach(function(g){
-      var r=document.getElementById(g.id);
-      if(!r) return;
-      var items=data.filter(function(d){
-        return (d.tipo==='traje_lino_liviano'||d.tipo==='traje_soho')
-          && d.color===colorSel && d.ocasion===g.oc;
+    if(titleEl) titleEl.textContent='TRAJE '+labelSel.toUpperCase();
+    // ── Fila principal: todas las fotos del traje en orden (scroll horizontal) ──
+    var ocOrden=['hero','chaleco','grado','boda','casual','ejecutivo'];
+    var rowTrajes=document.getElementById('s4RowTrajes');
+    if(rowTrajes){
+      rowTrajes.innerHTML='';
+      var trajesFotos=data.filter(function(d){
+        return (d.tipo==='traje_lino_liviano'||d.tipo==='traje_soho') && d.color===colorKey;
       });
-      r.innerHTML='';
-      if(items.length) items.forEach(function(item){r.appendChild(s4MakeCard(item));});
-      else r.innerHTML='<div class="s4-prox">Próximamente</div>';
-    });
+      // Ordenar por ocOrden
+      var sorted=[];
+      ocOrden.forEach(function(o){
+        trajesFotos.filter(function(d){return d.ocasion===o;}).forEach(function(d){sorted.push(d);});
+      });
+      if(sorted.length) sorted.forEach(function(item){rowTrajes.appendChild(s4MakeCard(item));});
+      else rowTrajes.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    // ── Chalecos ──
+    var chals=data.filter(function(d){return d.tipo==='CHALECO'&&d.ocasion==='hero';});
+    var rCh=document.getElementById('s4RowChalecos');
+    if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(i){rCh.appendChild(s4MakeCard(i));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    // ── Camisas y Buzos ──
+    var cams=data.filter(function(d){return (d.tipo==='CAMISA'||d.tipo==='BUZO_EN_HILO')&&d.ocasion==='hero';});
+    var rCm=document.getElementById('s4RowCamisas');
+    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(i){rCm.appendChild(s4MakeCard(i));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    // ── Zapatos ──
+    var zaps=data.filter(function(d){return (d.tipo==='ZAPATO'||d.tipo==='ZAPATO_ITALIANO'||d.tipo==='TENIS_BILBAO')&&d.ocasion==='hero';});
+    var rZp=document.getElementById('s4RowZapatos');
+    if(rZp){rZp.innerHTML='';if(zaps.length)zaps.forEach(function(i){rZp.appendChild(s4MakeCard(i));});else rZp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
     return;
   }
   // ── FIN TRAJES ──
