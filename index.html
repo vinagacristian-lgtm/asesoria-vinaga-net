@@ -833,6 +833,15 @@ function zapContinuar(){
 .s4c{flex-shrink:0;width:170px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
 .s4c.sel{border-color:#C9A84C}
 .s4c-img{width:170px;height:215px;position:relative;background:#140d06}
+.s4c-big{width:200px}
+.s4c-big .s4c-img{width:200px;height:255px}
+.s4c-sm{width:90px}
+.s4c-sm .s4c-img{width:90px;height:115px}
+.s4c-sm .s4c-pv{font-size:9px}
+.s4c-sm .s4c-n{font-size:8px}
+.s4c-sm .s4c-mat{font-size:7px}
+.s4c-sm .s4c-ag{font-size:7px;padding:3px}
+.s4c-sm .s4c-ver{font-size:7px;padding:3px}
 .s4c-img img{width:100%;height:100%;object-fit:contain;display:block;padding:4px;background:#140d06}
 .s4c-disp-ok{position:absolute;top:0;left:0;right:0;background:#4a9a6a;padding:3px 5px;text-align:center}
 .s4c-disp-no{position:absolute;top:0;left:0;right:0;background:#2a1c0c;padding:3px 5px}
@@ -965,21 +974,21 @@ function s4BuildGrid(data,oc){oc=oc||(window.state&&window.state.ocasion)||'hero
       ocOrden.forEach(function(o){
         trajesFotos.filter(function(d){return d.ocasion===o;}).forEach(function(d){sorted.push(d);});
       });
-      if(sorted.length) sorted.forEach(function(item){rowTrajes.appendChild(s4MakeCard(item));});
+      if(sorted.length) sorted.forEach(function(item){rowTrajes.appendChild(s4MakeCard(item,'s4c-big'));});
       else rowTrajes.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
     }
     // ── Chalecos ──
     var chals=data.filter(function(d){return d.tipo==='CHALECO'&&d.ocasion==='hero';});
     var rCh=document.getElementById('s4RowChalecos');
-    if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(i){rCh.appendChild(s4MakeCard(i));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(i){rCh.appendChild(s4MakeCard(i,'s4c-sm'));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}
     // ── Camisas y Buzos ──
     var cams=data.filter(function(d){return (d.tipo==='CAMISA'||d.tipo==='BUZO_EN_HILO')&&d.ocasion==='hero';});
     var rCm=document.getElementById('s4RowCamisas');
-    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(i){rCm.appendChild(s4MakeCard(i));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(i){rCm.appendChild(s4MakeCard(i,'s4c-sm'));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
     // ── Zapatos ──
     var zaps=data.filter(function(d){return (d.tipo==='ZAPATO'||d.tipo==='ZAPATO_ITALIANO'||d.tipo==='TENIS_BILBAO')&&d.ocasion==='hero';});
     var rZp=document.getElementById('s4RowZapatos');
-    if(rZp){rZp.innerHTML='';if(zaps.length)zaps.forEach(function(i){rZp.appendChild(s4MakeCard(i));});else rZp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
+    if(rZp){rZp.innerHTML='';if(zaps.length)zaps.forEach(function(i){rZp.appendChild(s4MakeCard(i,'s4c-sm'));});else rZp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
     return;
   }
   // ── FIN TRAJES ──
@@ -1012,9 +1021,9 @@ if(catB==='blazer'){var blazers=fT('blazer');var pants=fT('pantalon');var rB=doc
     if(rAcc){rAcc.innerHTML='';if(accs.length)accs.forEach(function(col){rAcc.appendChild(s4MakeCard(col));});else rAcc.innerHTML='<div class="s4-prox">Muy pronto</div>';}
   }if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}if(catB==='accesorios'){var corbs=data.filter(function(d){return d.tipo==='KIT_DE_CORBATA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCor=document.getElementById('s4RowCorbatas');if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}var bzhAcc=data.filter(function(d){return d.tipo==='BUZO_EN_HILO'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rBHA=document.getElementById('s4RowBuzosHiloAcc');if(rBHA){rBHA.innerHTML='';if(bzhAcc.length)bzhAcc.forEach(function(col){rBHA.appendChild(s4MakeCard(col));});else rBHA.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
 }
-function s4MakeCard(item){
+function s4MakeCard(item,xCls){
   var d=document.createElement('div');
-  d.className='s4c';
+  d.className='s4c'+(xCls?' '+xCls:'');
   var disp=item.disponible;
   var precio=disp?item.precio:(item.precio+S4_CONFECCION);
   var pFmt='$'+precio.toLocaleString('es-CO');
