@@ -1,0 +1,23 @@
+# Assets pesados — viven en el VPS, no en el repo
+videos/
+fotos/
+
+# Backups históricos del index.html (37 archivos, ~3MB)
+# El historial real vive en git, ya no necesitamos estos
+index.backup.*.html
+index.html.bak*
+index.html.v2_oficial_*
+index.v3_oficial_*.html
+index_backup_*.html
+index_v3_blindada_*.html
+
+# Archivo PHP heredado que no funciona (nginx sin PHP)
+up.php
+
+# SO / editores
+.DS_Store
+*.swp
+*~
+
+# Logs
+*.log

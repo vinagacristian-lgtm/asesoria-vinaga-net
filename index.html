@@ -3,102 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VINAGA · Asesoría de Moda</title>
+<title>VINAGA · Asesoría de Moda Masculina</title>
+<meta name="description" content="Asesoría personalizada de moda masculina. Trajes lino, gabanes, buzos, camisas, zapatos y accesorios. Elige tu look y cotiza al instante.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://asesoria.vinaga.net/">
+<!-- Open Graph (WhatsApp, Facebook, Instagram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VINAGA">
+<meta property="og:title" content="VINAGA · Asesoría de Moda Masculina">
+<meta property="og:description" content="Asesoría personalizada de moda masculina. Trajes lino, gabanes, buzos, camisas, zapatos y accesorios. Elige tu look y cotiza al instante.">
+<meta property="og:url" content="https://asesoria.vinaga.net/">
+<meta property="og:image" content="https://asesoria.vinaga.net/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VINAGA · Asesoría de Moda Masculina">
+<meta name="twitter:description" content="Asesoría personalizada de moda masculina. Elige tu look y cotiza al instante.">
+<meta name="twitter:image" content="https://asesoria.vinaga.net/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<!-- VINAGA: Fix in-app browser Facebook/Instagram (Bloque 2) -->
-<script>
-(function(){
-  var ua = navigator.userAgent || '';
-  var isFBInApp = /FBAN|FBAV|FB_IAB|FBIOS|FBANDROID/.test(ua);
-  var isIGInApp = /Instagram/.test(ua);
-  if(!isFBInApp && !isIGInApp) return;
-
-  var source = isFBInApp ? 'Facebook' : 'Instagram';
-
-  function mostrarBanner(){
-    var banner = document.createElement('div');
-    banner.id = 'vinaga-inapp-banner';
-
-    var texto = document.createElement('span');
-    texto.textContent = '\uD83C\uDF10 Para mejor experiencia, abre en tu navegador';
-
-    var link = document.createElement('a');
-    link.id = 'vinaga-inapp-open';
-    link.href = '#';
-    link.textContent = 'Abrir ahora \u2192';
-    link.style.cssText = 'color:#fff;text-decoration:underline;margin-left:auto;white-space:nowrap;font-weight:600';
-
-    var closeBtn = document.createElement('span');
-    closeBtn.id = 'vinaga-inapp-close';
-    closeBtn.textContent = '\u2715';
-    closeBtn.style.cssText = 'color:#888;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0';
-
-    banner.style.cssText = [
-      'position:fixed','top:0','left:0','right:0',
-      'z-index:99999',
-      'background:#1a1a1a',
-      'color:#C9A84C',
-      'font-family:Arial,sans-serif',
-      'font-size:13px',
-      'padding:10px 16px',
-      'display:flex',
-      'align-items:center',
-      'gap:12px',
-      'box-shadow:0 2px 8px rgba(0,0,0,0.4)'
-    ].join(';');
-
-    banner.appendChild(texto);
-    banner.appendChild(link);
-    banner.appendChild(closeBtn);
-
-    // Abrir URL actual en navegador externo
-    link.addEventListener('click', function(e){
-      e.preventDefault();
-      var url = window.location.href;
-      // Trick para forzar apertura externa en iOS
-      var intentUrl = url.replace(/^https?/, 'googlechrome');
-      var fallback = url;
-      try {
-        // Android: intent URL
-        if(/Android/.test(ua)){
-          intentUrl = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
-        }
-        window.location.href = intentUrl;
-        setTimeout(function(){ window.location.href = fallback; }, 1500);
-      } catch(err){
-        window.location.href = fallback;
-      }
-      if(typeof track === 'function') track('inapp_abrir_externo', {source: source, button_name: 'inapp_abrir_externo', location: 'banner_inapp'});
-    });
-
-    // Cerrar banner
-    closeBtn.addEventListener('click', function(){
-      banner.style.display = 'none';
-      if(typeof track === 'function') track('inapp_banner_cerrado', {source: source, button_name: 'inapp_cerrar', location: 'banner_inapp'});
-    });
-
-    // Insertar al inicio del body (o document si body aún no existe)
-    if(document.body) {
-      document.body.insertBefore(banner, document.body.firstChild);
-    } else {
-      document.addEventListener('DOMContentLoaded', function(){
-        document.body.insertBefore(banner, document.body.firstChild);
-      });
-    }
-
-    if(typeof track === 'function') track('inapp_browser_detectado', {source: source, ua: ua.substring(0,80), button_name: 'inapp_detectado', location: 'banner_inapp'});
-  }
-
-  // Ejecutar inmediatamente si DOM listo, si no esperar
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', mostrarBanner);
-  } else {
-    mostrarBanner();
-  }
-})();
-</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="VINAGA_ANALYTICS"></script>
 <style>
 :root{
@@ -192,14 +118,14 @@ padding:3px 10px;white-space:nowrap;margin-right:8px}
 
 /* Floating WhatsApp */
 .wa-float{
-  position:fixed;bottom:20px;right:16px;z-index:90;pointer-events:auto;
-  background:#25D366;
-  border:none;
-  color:#fff;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;
-  padding:14px 22px;border-radius:30px;
-  box-shadow:0 4px 20px rgba(37,211,102,.4),0 2px 8px rgba(0,0,0,.4);
-  text-decoration:none;letter-spacing:.3px;
-  display:flex;align-items:center;gap:8px;
+  position:fixed;bottom:20px;right:20px;z-index:90;pointer-events:auto;
+  background:linear-gradient(135deg,#1A1208,#2C2010);
+  border:1.5px solid var(--gold);
+  color:var(--gold);font-family:'Jost',sans-serif;font-size:12px;font-weight:500;
+  padding:12px 16px;border-radius:30px;
+  box-shadow:0 4px 20px rgba(0,0,0,.6),0 0 20px rgba(201,168,76,.2);
+  text-decoration:none;letter-spacing:.5px;
+  display:flex;align-items:center;gap:6px;
 }
 .wa-float:active{transform:scale(.95)}
 .card{
@@ -456,11 +382,13 @@ input[type=range]::-webkit-slider-thumb{
 
 .loader{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 .empty{color:var(--muted);font-size:12px;padding:20px;text-align:center}
-.s0-social-proof{text-align:center;font-size:12px;color:#9a8860;letter-spacing:.5px;margin:0 0 16px;padding:8px 0;border-top:.5px solid #3d3020;border-bottom:.5px solid #3d3020;}
 </style>
 <meta id="vcfg" data-t1="patTsukb90z9D" data-t2="CcTH.b1f01a768be11e8a42329ec621a8cbac7145d360333cf4c6036eef0f4e81c353">  <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5LT4WKSFE2"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5LT4WKSFE2');</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5LT4WKSFE2');
+  // localStorage: restaurar sesión
+  (function(){try{var saved=localStorage.getItem('vinaga_state');if(saved){var s=JSON.parse(saved);if(s&&s.cat){window._restoredState=s;}}}catch(e){}})();
+  </script>
   <!-- Meta Pixel -->
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','433829739358488');fbq('track','PageView');</script>
   <!-- Tracking -->
@@ -492,7 +420,7 @@ input[type=range]::-webkit-slider-thumb{
 
 
 <header class="topbar">
-  <div class="logo">VINAGA</div>
+  <div class="logo" onclick="document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var s0=document.getElementById('s0');if(s0)s0.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.add('hidden');window.scrollTo(0,0);history.pushState({},'','/');" style="cursor:pointer">VINAGA</div>
   <span class="envios-badge">📦 Enviamos a todo el país</span>
   <button class="back hidden" id="backBtn" type="button">← Volver</button>
 </header>
@@ -509,7 +437,6 @@ input[type=range]::-webkit-slider-thumb{
 <section class="screen active" id="s0">
 <h1 class="title serif">Asesoría gratuita</h1>
 <p class="subtitle">Selecciona el catálogo · desliza para ver todos ↓</p>
-<p class="s0-social-proof">✦ Asesoría gratis · Sin registro · Te responden hoy</p>
 
 <div class="grid2">
 
@@ -529,14 +456,14 @@ input[type=range]::-webkit-slider-thumb{
     <span class="card-label">Gabanes</span>
   </button>
 
-  <button class="card" onclick="window.nav('accesorios')">
-    <video autoplay loop muted playsinline src="/videos/accesorios.mp4"></video>
-    <span class="card-label">Accesorios</span>
+  <button class="card" onclick="window.nav('buzos_hilo')">
+    <video autoplay loop muted playsinline src="/videos/buzos_hilo.mp4"></video>
+    <span class="card-label">Buzos en hilo</span>
   </button>
 
   <button class="card" onclick="window.nav('camisas')">
     <video autoplay loop muted playsinline src="/videos/camisas.mp4"></video>
-    <span class="card-label">Camisas y Buzos</span>
+    <span class="card-label">Camisas</span>
   </button>
 
   <button class="card" onclick="window.nav('zapatos')">
@@ -549,6 +476,11 @@ input[type=range]::-webkit-slider-thumb{
     <span class="card-label">Buzos de capota</span>
   </button>
 
+  <button class="card" onclick="window.nav('accesorios')">
+    <video autoplay loop muted playsinline src="/videos/accesorios.mp4"></video>
+    <span class="card-label">Accesorios</span>
+  </button>
+
 </div>
 
 <a class="wa-link" id="waDirect0" href="#">Prefiero hablar por WhatsApp →</a>
@@ -556,159 +488,760 @@ input[type=range]::-webkit-slider-thumb{
 
 <!-- S1 -->
 <section class="screen" id="s1">
-  <div style="padding:16px 16px 8px;text-align:center"><div style="display:inline-block;padding:12px 24px;border:0.5px solid #C9A84C44;border-radius:30px;font-family:Georgia,serif;font-size:18px;color:#C9A84C;letter-spacing:1px;background:#C9A84C0a">¿Qué color de traje buscas?</div><div style="font-size:11px;color:#9A8B7A;margin-top:8px;letter-spacing:.5px">Elige el color y armamos el look ideal para ti</div></div>
+  <div style="padding:16px 16px 8px;text-align:center"><div style="display:inline-block;padding:12px 24px;border:0.5px solid #C9A84C44;border-radius:30px;font-family:Georgia,serif;font-size:18px;color:#C9A84C;letter-spacing:1px;background:#C9A84C0a">¿Para qué ocasión lo buscas?</div><div style="font-size:11px;color:#9A8B7A;margin-top:8px;letter-spacing:.5px">Cuéntanos y armamos el look ideal para ti</div></div>
   <div class="grid2" id="s1Grid"></div>
 </section>
 
-<!-- S2 -->
-<section class="screen" id="s2">
-<style>
-.s2-wrap{padding:20px 20px 24px;display:flex;flex-direction:column;justify-content:flex-start}
-.s2-intro{font-size:13px;color:#E2C97E;text-align:center;margin-bottom:20px;line-height:1.6}
-.s2-titulo{font-family:Georgia,serif;font-size:26px;color:#C9A84C;text-align:center;letter-spacing:1px;margin-bottom:10px;margin-top:8px}
-.s2-card{display:flex;align-items:center;gap:0;border-radius:12px;overflow:hidden;border:1.5px solid #2a1c0c;margin-bottom:12px;cursor:pointer;transition:all .2s;background:#140d06}
-.s2-card:active{opacity:.85}
-.s2-card.hot{border-color:#5a2a10}
-.s2-card.med{border-color:#1a3a5e}
-.s2-card.cold{border-color:#1a2a3a}
-.s2-icon{width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px}
-.hot .s2-icon{background:#2a1008}
-.med .s2-icon{background:#0a1a2a}
-.cold .s2-icon{background:#0a1220}
-.s2-info{padding:10px 12px;flex:1}
-.s2-clima{font-size:15px;color:#E2C97E;font-weight:500;margin-bottom:4px}
-.s2-ciudades{font-size:11px;color:#9A8B7A;margin-bottom:4px}
-.s2-tela{font-size:10px;color:#C9A84C;background:#C9A84C18;border:0.5px solid #C9A84C33;padding:3px 8px;border-radius:4px;display:inline-block}
-</style>
-<div class="s2-wrap">
-  <div class="s2-titulo">¿Para qué clima es el traje?</div>
-  <div class="s2-intro">Selecciona tu ciudad o el clima donde lo vas a usar. Con esto te recomendamos la tela perfecta y los colores que mejor te van a funcionar.</div>
-  <div class="s2-card hot" onclick="s2Elegir('calido')">
-    <div class="s2-icon">&#9728;</div>
-    <div class="s2-info">
-      <div class="s2-clima">Clima calido</div>
-      <div class="s2-ciudades">Medellin, Cali, Barranquilla, Cartagena</div>
-      <div class="s2-tela">Recomendado: Lino Liviano</div>
-    </div>
-  </div>
-  <div class="s2-card med" onclick="s2Elegir('templado')">
-    <div class="s2-icon">&#9729;</div>
-    <div class="s2-info">
-      <div class="s2-clima">Clima templado</div>
-      <div class="s2-ciudades">Bucaramanga, Pereira, Manizales, Armenia</div>
-      <div class="s2-tela">Ambas telas funcionan</div>
-    </div>
-  </div>
-  <div class="s2-card cold" onclick="s2Elegir('frio')">
-    <div class="s2-icon">&#9925;</div>
-    <div class="s2-info">
-      <div class="s2-clima">Clima frio</div>
-      <div class="s2-ciudades">Bogota, Tunja, Pasto, Zipaquira</div>
-      <div class="s2-tela">Recomendado: Pano Soho</div>
-    </div>
-  </div>
-</div>
 <script>
-function s2Elegir(clima){
-  if(!window.state) window.state={};
-  window.state.clima=clima;
-  if(typeof track==='function') track('clima_seleccionado',{clima:clima, button_name:'s2_clima_'+clima, location:'s2'});
-  var sc=document.querySelectorAll('.screen');
-  for(var i=0;i<sc.length;i++) sc[i].classList.remove('active');
-  var s3=document.getElementById('s3');
-  if(s3){s3.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);}
-  if(typeof trackScreen==='function') trackScreen('s3');
+var S4_SOHO_LOADED=false;
+var S4_DATA=[
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/DHpfWcW5/negro-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/7NJ5r6JY/negro-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/bRbWYr8z/negro-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/pBd3Mqx2/negro-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/7dW0TWFL/negro-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/hJdJwr5v/negro-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/tT5NMWDT/negro-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'negro',ocasion:'portada_principal',label:'Negro',detalle:'portada_principal',precio:420000,url:'https://ibb.co/0y2VF1CM',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/bR8kTPzL/azuloscuro-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/rRG0KhTd/azuloscuro-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/x83NNwpJ/azuloscuro-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/nM9yqy01/azuloscuro-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/j9q73Nqc/azuloscuro-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/9HFyffLX/azuloscuro-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/m5S3DZGj/azuloscuro-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_oscuro',ocasion:'portada_principal',label:'portada_principal',detalle:'portada_principal',precio:420000,url:'https://ibb.co/DHF2fh1w',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/C5HszBrz/azulceleste-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/whj9Ts4K/azulceleste-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/zWrVNyvB/azulceleste-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/kg3hntmj/azulceleste-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/35qrpHBB/azulceleste-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/KxNYr8N0/azulceleste-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/1GCTxJ3q/azulceleste-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_celeste',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/MkyqyGFM/azulceleste-08-portada-principal.jpg',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/MxzB981N/vinotinto-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/N6SmDM0g/vinotinto-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/hJVk112t/vinotinto-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/HTGr6jxr/vinotinto-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/kgwj0YJL/vinotinto-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/kgfpDHhP/vinotinto-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/vxYJssrL/vinotinto-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'vino_tinto',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/KpnGYfc2/vinotinto-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/tTJk0Lzf/cobalto-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/Zz9nvQ78/cobalto-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/bMgyx8rZ/cobalto-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/HTV7WxzX/cobalto-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/srnCZ8p/cobalto-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/ZRpxK1gF/cobalto-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/DmsRZ1s/cobalto-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'azul_cobalto',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/9HGW5mNT/cobalto-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/B539m2TX/beige-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/x8CqdPpt/beige-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/W4tQHcRQ/beige-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/LXQnHn1X/beige-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/Gvqjg1BB/beige-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/tP1sSpfx/beige-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/fdcSvfVg/beige-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'beige',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/RTzqNdd8/beige-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/x8jCkPF0/grisoscuro-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/w2rVBxh/grisoscuro-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/VYGWQSBz/grisoscuro-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/CK85zPC9/grisoscuro-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/p62kBpTT/grisoscuro-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/RT26cmMk/grisoscuro-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/p6KSCS4j/grisoscuro-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_oscuro',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/4hh0nfv/grisoscuro-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/9mH039Zk/grisperla-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/7dRwpnn4/grisperla-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/8L1SR37L/grisperla-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/4cgvzRw/grisperla-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/6RZzhvPG/grisperla-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/KpH0g6cr/grisperla-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/C5mfCTSQ/grisperla-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'gris_perla',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/jk3C1xg4/grisperla-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/WNSw2Zts/verdeesmeralda-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/395M95nm/verdeesmeralda-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/qLrLDgrL/verdeesmeralda-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/hJq7v4Ks/verdeesmeralda-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/0pKtKzZC/verdeesmeralda-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/r25JnGFr/verdeesmeralda-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/4RzkP4t7/verdeesmeralda-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_esmeralda',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/20TxZmXg/verdeesmeralda-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/v64cP9CK/verdeoliva-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/Z70bhjs/verdeoliva-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/TxkrJVmK/verdeoliva-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/Mx59LNgN/verdeoliva-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/d4W7709F/verdeoliva-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/Y4YNTzkD/verdeoliva-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/Kx6tx8Vj/verdeoliva-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oliva',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/DHJrDJVH/verdeoliva-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon',label:'Solo traje',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/fd9gr4T5/verdeoscuro-01-blazer-pantalon-camisa.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon_camisa',label:'Traje + Camisa',detalle:'Blazer + Pantalón + Camisa',precio:530000,url:'https://i.ibb.co/sdkYrPBG/verdeoscuro-02-blazer-pantalon-camisa-abierta.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon_chaleco',label:'Traje + Chaleco',detalle:'Blazer + Pantalón + Chaleco',precio:500000,url:'https://i.ibb.co/nsZyh1Bw/verdeoscuro-03-blazer-pantalon-chaleco.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon_buzo',label:'Look Grado',detalle:'Blazer + Pantalón + Buzo',precio:530000,url:'https://i.ibb.co/21rMMWqM/verdeoscuro-04-blazer-pantalon-buzo-cuello.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon_zapatos',label:'Look Ejecutivo',detalle:'Blazer + Pantalón + Zapatos',precio:670000,url:'https://i.ibb.co/TDpgVphH/verdeoscuro-05-blazer-pantalon-zapatos.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'look_completo',label:'Look completo',detalle:'Blazer + Pantalón + Camisa + Zapatos',precio:840000,url:'https://i.ibb.co/SD9bYj2Z/verdeoscuro-06-look-completo-accesorios.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'blazer_pantalon_tenis',label:'Traje Casual',detalle:'Blazer + Pantalón + Tenis',precio:530000,url:'https://i.ibb.co/yF9HCPs7/verdeoscuro-07-blazer-pantalon-tenis-mao.png',disponible:true,material:'lino liviano'},
+{tipo:'traje',color:'verde_oscuro',ocasion:'portada_principal',label:'Portada Principal',detalle:'Blazer + Pantalón',precio:420000,url:'https://i.ibb.co/pBj6QByZ/verdeoscuro-08-portada-principal.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'negro',ocasion:'chaleco_formal',label:'Chaleco Negro',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/bMK97fqd/Chaleco-Negro-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'azul_oscuro',ocasion:'chaleco_formal',label:'Chaleco Azul Oscuro',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/VYtzgSbB/Chaleco-Azul-Oscuro-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'azul_marino',ocasion:'chaleco_formal',label:'Chaleco Azul Marino',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/v4w3dhNc/Chaleco-Azul-Marino-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'gris_oscuro',ocasion:'chaleco_formal',label:'Chaleco Gris Oscuro',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/XrHRq7dg/Chaleco-Gris-Oscuro-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'vinotinto',ocasion:'chaleco_formal',label:'Chaleco Vino Tinto',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/08qSKBG/Chaleco-Vino-Tinto-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'verde_oscuro',ocasion:'chaleco_formal',label:'Chaleco Verde Oscuro',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/r23J8YCv/Chaleco-Verde-Oscuro-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'gris_perla',ocasion:'chaleco_formal',label:'Chaleco Gris Perla',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/S4b93Rh8/Chaleco-Gris-Perla-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'beige',ocasion:'chaleco_formal',label:'Chaleco Beige',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/r29G2LRN/Chaleco-Beige-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'azul_celeste',ocasion:'chaleco_formal',label:'Chaleco Azul Celeste',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/CLvLdLy/Chaleco-Azul-Celeste-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'verde_oliva',ocasion:'chaleco_formal',label:'Chaleco Verde Oliva',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/pt3rtg9/Chaleco-Verde-Oliva-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'verde_esmeralda',ocasion:'chaleco_formal',label:'Chaleco Verde Esmeralda',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/WvCrXFrr/Chaleco-Verde-Esmeralda-01.png',disponible:true,material:'lino liviano'},
+{tipo:'chaleco',color:'gris_humo',ocasion:'chaleco_formal',label:'Chaleco Gris Humo',detalle:'Chaleco formal',precio:80000,url:'https://i.ibb.co/bgFttfVB/Chaleco-Gris-Humo-01.png',disponible:true,material:'lino liviano'},
+{tipo:'buzo_hilo',color:'negro',ocasion:'',label:'Buzo Hilo Negro',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/WvDsJVMJ/buzo-hilo-negro-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'azul_oscuro',ocasion:'',label:'Buzo Hilo Azul Oscuro',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/kgDbkKTW/buzo-hilo-azul-oscuro-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'vinotinto',ocasion:'',label:'Buzo Hilo Vino Tinto',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/tMqYWMdZ/buzo-hilo-vino-tinto-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'gris_claro',ocasion:'',label:'Buzo Hilo Gris Claro',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/DHNzW7wy/buzo-hilo-gris-claro-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'gris_oscuro',ocasion:'',label:'Buzo Hilo Gris Oscuro',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/k283vt0d/buzo-hilo-gris-oscuro-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'beige',ocasion:'',label:'Buzo Hilo Beige',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/0jpBVDyT/buzo-hilo-beige-01.png',disponible:true,material:'hilo'},
+{tipo:'buzo_hilo',color:'blanco',ocasion:'',label:'Buzo Hilo Blanco',detalle:'Buzo cuello medio en hilo',precio:110000,url:'https://i.ibb.co/YBCkw43M/buzo-hilo-blanco-01.png',disponible:true,material:'hilo'},
+{tipo:'traje_combinado',color:'beige_azul_oscuro',ocasion:'combinado',label:'Blazer Beige + Pantalón Azul Oscuro',detalle:'Blazer Beige + Pantalón Azul Oscuro',precio:420000,url:'https://i.ibb.co/ynZxGFpt/combinado-01-blazer-beige-pantalon-azul-oscuro.png',disponible:true,material:'lino liviano'},
+{tipo:'traje_combinado',color:'vino_tinto_negro',ocasion:'combinado',label:'Blazer Vino Tinto + Pantalón Negro',detalle:'Blazer Vino Tinto + Pantalón Negro',precio:420000,url:'https://i.ibb.co/GQzmd5FK/combinado-02-blazer-vino-tinto-pantalon-negro.png',disponible:true,material:'lino liviano'},
+{tipo:'traje_combinado',color:'gris_claro_negro',ocasion:'combinado',label:'Blazer Gris Claro + Pantalón Negro',detalle:'Blazer Gris Claro + Pantalón Negro',precio:420000,url:'https://i.ibb.co/7xMWmxk2/combinado-03-blazer-gris-claro-pantalon-negro.png',disponible:true,material:'lino liviano'},
+{tipo:'traje_combinado',color:'camel_negro',ocasion:'combinado',label:'Blazer Camel + Pantalón Negro',detalle:'Blazer Camel + Pantalón Negro',precio:420000,url:'https://i.ibb.co/kgRMKM7H/combinado-04-blazer-camel-pantalon-negro.png',disponible:true,material:'lino liviano'},
+{tipo:'traje_combinado',color:'azul_celeste_navy',ocasion:'combinado',label:'Blazer Azul Celeste + Pantalón Navy',detalle:'Blazer Azul Celeste + Pantalón Navy',precio:420000,url:'https://i.ibb.co/v71L3hK/combinado-05-blazer-azul-celeste-pantalon-navy.png',disponible:true,material:'lino liviano'},
+{tipo:'traje_combinado',color:'negro_gris_claro',ocasion:'combinado',label:'Blazer Negro + Pantalón Gris Claro',detalle:'Blazer Negro + Pantalón Gris Claro',precio:420000,url:'https://i.ibb.co/Sw3M1v60/combinado-06-blazer-negro-pantalon-gris-claro.png',disponible:true,material:'lino liviano'},
+{tipo:'camisa',color:'azul_oscuro',ocasion:'',label:'Camisa Azul Oscuro',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/b5vXbHVX/camisa-02-azul-oscuro.png',disponible:true,material:'algodón'},
+{tipo:'camisa',color:'azul_celeste',ocasion:'',label:'Camisa Azul Celeste',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/67BVrJwP/camisa-01-azul-celeste.png',disponible:true,material:'algodón'},
+{tipo:'camisa',color:'lila',ocasion:'',label:'Camisa Lila',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/bRGrJCLs/camisa-03-lila.png',disponible:true,material:'algodón'},
+{tipo:'camisa',color:'palo_de_rosa',ocasion:'',label:'Camisa Palo de Rosa',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/PGjZXwSz/camisa-04-palo-de-rosa.png',disponible:true,material:'algodón'},
+{tipo:'camisa',color:'vinotinto',ocasion:'',label:'Camisa Vino Tinto',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/TMtQCcZg/camisa-05-vino-tinto.png',disponible:true,material:'algodón'},
+{tipo:'camisa',color:'blanco',ocasion:'',label:'Camisa Blanca',detalle:'Camisa slim fit manga larga',precio:110000,url:'https://i.ibb.co/RGj4MsGB/camisa-06-blanca.png',disponible:true,material:'algodón'},
+{tipo:'kit_corbata',color:'azul_rayas_blancas',ocasion:'',label:'Kit Corbata Azul Rayas Blancas',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/7tY3yFsZ/kit-corbata-01-azul-rayas-blancas.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'azul_marino_puntos',ocasion:'',label:'Kit Corbata Azul Marino Puntos',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/7dR09fzk/kit-corbata-02-azul-marino-puntos.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'rosado_salmon',ocasion:'',label:'Kit Corbata Rosado Salmón',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/67fqcwVM/kit-corbata-03-rosado-salmon.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'negro_liso',ocasion:'',label:'Kit Corbata Negro Liso',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/1Y9BFNHp/kit-corbata-04-negro-liso.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'negro_patron_circulos',ocasion:'',label:'Kit Corbata Negro Patrón Círculos',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/FkhJQTPR/kit-corbata-05-negro-patron-circulos.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'escoces_cafe_beige',ocasion:'',label:'Kit Corbata Escocés Café Beige',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/spHKfXJp/kit-corbata-06-escoces-cafe-beige.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'azul_oscuro_rombos',ocasion:'',label:'Kit Corbata Azul Oscuro Rombos',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/v9LbfNz/kit-corbata-07-azul-oscuro-rombos.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'beige_flores',ocasion:'',label:'Kit Corbata Beige Flores',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/TDcxNyjG/kit-corbata-08-beige-flores.png',disponible:true,material:'seda'},
+{tipo:'kit_corbata',color:'azul_rayas_finas',ocasion:'',label:'Kit Corbata Azul Rayas Finas',detalle:'Kit corbata + pañuelo + gemelos + pasador',precio:110000,url:'https://i.ibb.co/qPzLc7K/kit-corbata-09-azul-rayas-finas.png',disponible:true,material:'seda'},
+{tipo:'zapato',color:'negro',ocasion:'',label:'Hebilla Grabados Negro',detalle:'Zapato hebilla con grabados',precio:250000,url:'https://i.ibb.co/r20ppWFz/1-HEBILLA-GRABADOS.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'miel',ocasion:'',label:'Hebilla Miel',detalle:'Zapato hebilla color miel',precio:250000,url:'https://i.ibb.co/TZpcgQd/1-HEBILLA-MIEL.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'camel',ocasion:'',label:'Botas Chelsea Camel',detalle:'Botas Chelsea color camel',precio:270000,url:'https://i.ibb.co/Ng0QSBf8/BOTAS-CHELSEA-CAMEL.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'negro',ocasion:'',label:'Chelsea Negra',detalle:'Botas Chelsea negras',precio:270000,url:'https://i.ibb.co/5Z7QN3D/CHELSEA-NEGRA.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'azul_miel',ocasion:'',label:'Chiripiado Azul Miel',detalle:'Zapato chiripiado azul y miel',precio:250000,url:'https://i.ibb.co/wFqN4jLy/CHIRIPIADO-AZULMIEL.png',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'vinotinto',ocasion:'',label:'Chiripiado Vino Tinto',detalle:'Zapato chiripiado vino tinto',precio:250000,url:'https://i.ibb.co/20KhQmhS/CHIRIPIEADO-VINOTINTO.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'camel',ocasion:'',label:'Giuseppe Camel',detalle:'Zapato Giuseppe color camel',precio:250000,url:'https://i.ibb.co/1YMmjpyW/GIUSEPPE-CAMEL.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'negro',ocasion:'',label:'Giuseppe Negro',detalle:'Zapato Giuseppe negro',precio:250000,url:'https://i.ibb.co/Txcf95QZ/GIUSEPPE-NEGRO.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'negro',ocasion:'',label:'Italia Negro',detalle:'Zapato Italia negro',precio:250000,url:'https://i.ibb.co/C5rVvkcr/ITALIA-NEGRO.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'vinotinto',ocasion:'',label:'Italia Vino Tinto',detalle:'Zapato Italia vino tinto',precio:250000,url:'https://i.ibb.co/49wmL7Z/ITALIA-VINOTINTO.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'negro',ocasion:'',label:'Liso Puntos Negro',detalle:'Zapato liso con puntos negro',precio:250000,url:'https://i.ibb.co/Hv6SFHh/LISO-PUNTOS-NEGRO.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'camel',ocasion:'',label:'Tarantini Camel',detalle:'Zapato Tarantini color camel',precio:250000,url:'https://i.ibb.co/pcmRvQJ/TARANTINI-CAMEL.jpg',disponible:true,material:'cuero'},
+{tipo:'zapato',color:'blanco',ocasion:'',label:'Tenis Bilbao Blanco',detalle:'Tenis Bilbao blanco',precio:250000,url:'https://i.ibb.co/TBsn4rJS/TENIS-BILBAO-BLANCO.jpg',disponible:true,material:'cuero'},
+{tipo:'gaban_tipo_blazer',color:'negro',ocasion:'principal',label:'Gabán Tipo Blazer Negro',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/5xfLbV6G/gaban-tipo-blazer-negro-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'negro',ocasion:'frente',label:'Gabán Tipo Blazer Negro Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/0RPzdmQP/gaban-tipo-blazer-negro-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'negro',ocasion:'casual',label:'Gabán Tipo Blazer Negro Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/8DFxwBFk/gaban-tipo-blazer-negro-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'azul_oscuro',ocasion:'principal',label:'Gabán Tipo Blazer Azul Oscuro',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/4R9tr1Nt/gaban-tipo-blazer-azul-oscuro-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'azul_oscuro',ocasion:'frente',label:'Gabán Tipo Blazer Azul Oscuro Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/TB0K8mKq/gaban-tipo-blazer-azul-oscuro-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'azul_oscuro',ocasion:'casual',label:'Gabán Tipo Blazer Azul Oscuro Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/ZpKFPxGx/gaban-tipo-blazer-azul-oscuro-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'camel',ocasion:'principal',label:'Gabán Tipo Blazer Camel',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/7dqrrnLs/gaban-tipo-blazer-camel-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'camel',ocasion:'frente',label:'Gabán Tipo Blazer Camel Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/V0MD0cMs/gaban-tipo-blazer-camel-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'camel',ocasion:'casual',label:'Gabán Tipo Blazer Camel Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/XfnrtLtY/gaban-tipo-blazer-camel-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'vinotinto',ocasion:'principal',label:'Gabán Tipo Blazer Vino Tinto',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/g0pByzN/gaban-tipo-blazer-vino-tinto-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'vinotinto',ocasion:'frente',label:'Gabán Tipo Blazer Vino Tinto Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/KcbFGyzP/gaban-tipo-blazer-vino-tinto-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'vinotinto',ocasion:'casual',label:'Gabán Tipo Blazer Vino Tinto Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/8QGmjVt/gaban-tipo-blazer-vino-tinto-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'gris_perla',ocasion:'principal',label:'Gabán Tipo Blazer Gris Perla',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/3mcPtnQ1/gaban-tipo-blazer-gris-perla-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'gris_perla',ocasion:'frente',label:'Gabán Tipo Blazer Gris Perla Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/SwyZwxqq/gaban-tipo-blazer-gris-perla-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'gris_perla',ocasion:'casual',label:'Gabán Tipo Blazer Gris Perla Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/hJvXQv7v/gaban-tipo-blazer-gris-perla-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'verde_oscuro',ocasion:'principal',label:'Gabán Tipo Blazer Verde Oscuro',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/zTmQ3dvd/gaban-tipo-blazer-verde-oscuro-toma-01-principal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'verde_oscuro',ocasion:'frente',label:'Gabán Tipo Blazer Verde Oscuro Frente',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/0RD17Khh/gaban-tipo-blazer-verde-oscuro-toma-02-frente.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_blazer',color:'verde_oscuro',ocasion:'casual',label:'Gabán Tipo Blazer Verde Oscuro Casual',detalle:'Gabán en paño tipo blazer',precio:420000,url:'https://i.ibb.co/BXJ8chd/gaban-tipo-blazer-verde-oscuro-toma-03-casual.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'negro',ocasion:'movimiento',label:'Gabán Tipo Marinero Negro Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/cqT8Zvx/gaban-marinero-negro-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'negro',ocasion:'frontal',label:'Gabán Tipo Marinero Negro Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/wN34Sqt0/gaban-marinero-negro-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'negro',ocasion:'45_grados',label:'Gabán Tipo Marinero Negro 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/XrqDRJpt/gaban-marinero-negro-toma-03-45-grados.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'azul_oscuro',ocasion:'movimiento',label:'Gabán Tipo Marinero Azul Oscuro Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/60vL9bL3/gaban-marinero-azul-oscuro-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'azul_oscuro',ocasion:'frontal',label:'Gabán Tipo Marinero Azul Oscuro Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/Qvgys4Gr/gaban-marinero-azul-oscuro-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'azul_oscuro',ocasion:'45_grados',label:'Gabán Tipo Marinero Azul Oscuro 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/jPk9J8Bh/gaban-marinero-azul-oscuro-toma-03-45-grados.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'camel',ocasion:'movimiento',label:'Gabán Tipo Marinero Camel Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/sJ1d3q0V/gaban-marinero-camel-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'camel',ocasion:'frontal',label:'Gabán Tipo Marinero Camel Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/ynWdPxXd/gaban-marinero-camel-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'camel',ocasion:'45_grados',label:'Gabán Tipo Marinero Camel 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/nM3NST70/gaban-marinero-camel-toma-03-45-grados.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'vinotinto',ocasion:'movimiento',label:'Gabán Tipo Marinero Vino Tinto Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/r2yzdBVD/gaban-marinero-vino-tinto-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'vinotinto',ocasion:'frontal',label:'Gabán Tipo Marinero Vino Tinto Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/hxc0ZkBb/gaban-marinero-vino-tinto-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'vinotinto',ocasion:'45_grados',label:'Gabán Tipo Marinero Vino Tinto 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/gZVQYt4w/gaban-marinero-vino-tinto-toma-03-45-grados.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'gris_perla',ocasion:'movimiento',label:'Gabán Tipo Marinero Gris Perla Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/hxwNWG80/gaban-marinero-gris-perla-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'gris_perla',ocasion:'frontal',label:'Gabán Tipo Marinero Gris Perla Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/5XY3sVmR/gaban-marinero-gris-perla-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'gris_perla',ocasion:'45_grados',label:'Gabán Tipo Marinero Gris Perla 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/JRT5VZDP/gaban-marinero-gris-perla-toma-03-45-grados.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'verde_oscuro',ocasion:'movimiento',label:'Gabán Tipo Marinero Verde Oscuro Movimiento',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/rR7m9m7j/gaban-marinero-verde-oscuro-toma-01-movimiento.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'verde_oscuro',ocasion:'frontal',label:'Gabán Tipo Marinero Verde Oscuro Frontal',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/tM67QjDh/gaban-marinero-verde-oscuro-toma-02-frontal.png',disponible:true,material:'paño'},
+{tipo:'gaban_tipo_marinero',color:'verde_oscuro',ocasion:'45_grados',label:'Gabán Tipo Marinero Verde Oscuro 45 Grados',detalle:'Gabán cruzado corto en paño',precio:420000,url:'https://i.ibb.co/0jzPDb03/gaban-marinero-verde-oscuro-toma-03-45-grados.png',disponible:true,material:'paño'}
+];
+
+</script>
+
+<!-- S2 — Selector de color -->
+<section class="screen" id="s2">
+<div style="padding:24px 16px 8px;text-align:center">
+  <div class="s4-sec-t">ELIGE EL COLOR</div>
+</div>
+<div id="s2Grid" class="grid2" style="padding-bottom:40px"></div>
+<script>
+var S2_VIDEOS={
+  negro:'/videos/traje_negro.mp4',
+  azul_oscuro:'/videos/traje_azul_oscuro.mp4',
+  azul_celeste:'/videos/traje_azul_celeste.mp4',
+  vino_tinto:'/videos/traje_vinotinto.mp4',
+  azul_cobalto:'/videos/traje_azul_cobalto.mp4',
+  beige:'/videos/traje_beige.mp4',
+  gris_oscuro:'/videos/traje_gris_oscuro.mp4',
+  verde_esmeralda:'/videos/traje_verde_esmeralda.mp4',
+  verde_oliva:'/videos/traje_verde_oliva.mp4',
+  verde_oscuro:'/videos/traje_verde_oscuro.mp4'
+};
+function vinagoIr(screenId){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById(screenId);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  var bk=document.getElementById('backBtn');
+  if(bk)bk.classList.toggle('hidden',screenId==='s0');
 }
+function s2ColorCard(item){
+  var d=document.createElement('button');
+  d.className='card';
+  var label=item.label&&item.label!=='portada_principal'&&item.label!=='Portada Principal'
+    ?item.label
+    :item.color.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+  var vid=S2_VIDEOS[item.color];
+  var media=vid
+    ?'<video autoplay loop muted playsinline src="'+vid+'" style="pointer-events:none"></video>'
+    :'<img src="'+item.url+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+  d.innerHTML=media+'<span class="card-label">'+label+'</span>';
+  d.onclick=function(){
+    if(!window.state) window.state={};
+    window.state.color=item.color;
+    if(typeof gtag==='function') gtag('event','select_item',{item_list_name:'colores',items:[{item_id:item.color,item_name:label,item_category:(window.state.cat||'trajes')}]});
+    vinagoIr('s3');
+    setTimeout(function(){s3RenderCatalogo();},50);
+  };
+  return d;
+}
+function s2RenderColores(){
+  var grid=document.getElementById('s2Grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  S4_DATA.filter(function(d){return d.tipo==='traje'&&d.ocasion==='portada_principal';})
+    .forEach(function(item){grid.appendChild(s2ColorCard(item));});
+}
+(function(){
+  var sec=document.getElementById('s2');
+  if(!sec) return;
+  var obs=new MutationObserver(function(){
+    if(!sec.classList.contains('active')) return;
+    var cat=(window.state&&window.state.cat)||'trajes';
+    if(cat==='trajes') s2RenderColores();
+  });
+  obs.observe(sec,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </section>
 
-<!-- S3 Talla -->
+<!-- S3 — Catálogo completo -->
 <section class="screen" id="s3">
-<style>
-.s3-wrap{padding:20px 16px;display:flex;flex-direction:column;gap:12px}
-.s3-hint{font-size:11px;color:#9A8B7A;text-align:center;line-height:1.6}
-.s3-sl-lbl{display:flex;justify-content:space-between;font-size:11px;color:#9A8B7A;margin-bottom:4px}
-.s3-sl-val{color:#C9A84C;font-weight:500}
-.s3-slider{width:100%;height:4px;background:#2a1c0c;border-radius:2px;outline:none;-webkit-appearance:none;cursor:pointer}
-.s3-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#C9A84C;border:2px solid #1C1208;cursor:pointer}
-.s3-talla-box{background:#0e0906;border-radius:12px;padding:14px;text-align:center}
-.s3-talla-letra{font-family:Georgia,serif;font-size:64px;color:#C9A84C;line-height:1}
-.s3-talla-lbl{font-size:9px;color:#5a4a36;letter-spacing:2px;margin-top:2px}
-.s3-camisa-q{font-size:13px;color:#E2C97E;font-weight:500;text-align:center;line-height:1.4}
-.s3-camisa-sub{font-size:10px;color:#9A8B7A;text-align:center;margin-top:2px}
-.s3-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.s3-cam{padding:8px 12px;border:0.5px solid #2a1c0c;border-radius:14px;font-size:11px;color:#9A8B7A;cursor:pointer;transition:all .15s;font-family:Jost,sans-serif}
-.s3-cam.on{background:#C9A84C;color:#1C1208;border-color:#C9A84C;font-weight:600}
-.s3-aviso{background:#1a1007;border-left:2px solid #C9A84C44;padding:8px 10px;border-radius:0 6px 6px 0;font-size:10px;color:#9A8B7A;line-height:1.5}
-.s3-continuar{width:100%;padding:16px;background:#C9A84C;color:#1C1208;font-family:Jost,sans-serif;font-size:14px;font-weight:700;border:none;border-radius:10px;cursor:pointer;letter-spacing:.5px}
-</style>
-<div class="s3-wrap">
-  <div class="s3-hint">Mueve los controles para calcular tu talla estimada</div>
-  <div>
-    <div class="s3-sl-lbl"><span>Estatura</span><span class="s3-sl-val" id="s3EstVal">175 cm</span></div>
-    <input type="range" class="s3-slider" id="s3Est" min="155" max="210" value="175" oninput="s3Actualizar()">
-  </div>
-  <div>
-    <div class="s3-sl-lbl"><span>Peso</span><span class="s3-sl-val" id="s3PesVal">75 kg</span></div>
-    <input type="range" class="s3-slider" id="s3Pes" min="50" max="130" value="75" oninput="s3Actualizar()">
-  </div>
-  <div class="s3-talla-box">
-    <div class="s3-talla-letra" id="s3TallaLetra">M</div>
-    <div class="s3-talla-lbl">TALLA ESTIMADA DEL TRAJE</div>
-  </div>
-  <div class="s3-camisa-q">¿Qué talla de camisa usas normalmente?</div>
-  <div class="s3-camisa-sub">Esto nos ayuda a afinar el ajuste del cuello y mangas</div>
-  <div class="s3-chips">
-    <div class="s3-cam" onclick="s3SetCam(this,'XS')">XS</div>
-    <div class="s3-cam" onclick="s3SetCam(this,'S')">S</div>
-    <div class="s3-cam on" onclick="s3SetCam(this,'M')">M</div>
-    <div class="s3-cam" onclick="s3SetCam(this,'L')">L</div>
-    <div class="s3-cam" onclick="s3SetCam(this,'XL')">XL</div>
-    <div class="s3-cam" onclick="s3SetCam(this,'2XL')">2XL</div>
-    <div class="s3-cam" onclick="s3SetCam(this,'3XL')">3XL</div>
-  </div>
-  <div class="s3-aviso">Nuestro asesor confirma tu talla exacta antes del pedido — no te preocupes si no estás seguro.</div>
-  <button class="s3-continuar" onclick="s3Continuar()">CONTINUAR</button>
+<div style="padding:14px 16px 0">
+  <button id="s3Back" style="background:transparent;border:1px solid #C9A84C55;color:#C9A84C;padding:9px 20px;border-radius:24px;font-size:13px;cursor:pointer;font-family:Jost,sans-serif;letter-spacing:.5px">← Volver colores</button>
 </div>
 <script>
-var s3Cam='M';
-var s3TallaMap=[
-  [0,63,155,164,'XS'],[0,63,165,174,'S'],
-  [64,80,155,164,'S'],[64,80,165,174,'M'],[64,80,175,184,'M'],
-  [81,95,165,174,'M'],[81,95,175,184,'L'],[81,95,185,210,'L'],
-  [96,115,165,174,'L'],[96,115,175,184,'L'],[96,115,185,210,'XL'],
-  [116,130,165,210,'XL']
-];
-function s3CalcTalla(est,pes){
-  for(var i=0;i<s3TallaMap.length;i++){
-    var r=s3TallaMap[i];
-    if(pes>=r[0]&&pes<=r[1]&&est>=r[2]&&est<=r[3]) return r[4];
+document.getElementById('s3Back').onclick=function(){
+  var cat=(window.state&&window.state.cat)||'trajes';
+  if(cat==='blazer'){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    var s0=document.getElementById('s0');if(s0)s0.classList.add('active');
+    window.scrollTo(0,0);history.pushState({},'','/');
+  } else if(cat==='gabanes'){
+    if(typeof showScreen==='function'){showScreen('s1');}
+    else{document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var s1=document.getElementById('s1');if(s1)s1.classList.add('active');}
+  } else if(cat==='buzos_hilo'||cat==='buzos_capota'||cat==='camisas'||cat==='zapatos'||cat==='accesorios'){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    var s0bz=document.getElementById('s0');if(s0bz)s0bz.classList.add('active');
+    window.scrollTo(0,0);history.pushState({},'','/');
+  } else {
+    vinagoIr('s2');
+    setTimeout(function(){s2RenderColores();},50);
   }
-  if(pes>115) return 'XL';
-  if(est>190) return 'XL';
-  return 'M';
+};
+// Actualizar texto del botón según categoría cuando S3 se activa
+(function(){
+  var sec=document.getElementById('s3');
+  var btn=document.getElementById('s3Back');
+  if(!sec||!btn) return;
+  new MutationObserver(function(){
+    if(sec.classList.contains('active')){
+      var cat=(window.state&&window.state.cat)||'trajes';
+      if(cat==='blazer') btn.textContent='← Volver al catálogo general';
+      else if(cat==='gabanes') btn.textContent='← Volver estilos';
+      else if(cat==='buzos_hilo'||cat==='buzos_capota'||cat==='camisas'||cat==='zapatos'||cat==='accesorios') btn.textContent='← Volver al catálogo general';
+      else btn.textContent='← Volver colores';
+    }
+  }).observe(sec,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<div class="s4-wrap" style="padding-bottom:20px">
+  <!-- TRAJES LINO -->
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t" id="s3TitleLino">TRAJES LINO</div>
+  <div id="s3RowLino" style="display:flex;flex-wrap:wrap;gap:6px"><div class="s4-prox">Cargando...</div></div>
+  <!-- TRAJES LINO LIVIANO -->
+  <div id="s3SohoSection">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">TRAJES LINO LIVIANO</div>
+  <div class="s4-row" id="s3RowSoho"><div class="s4-prox">Cargando...</div></div>
+  </div>
+  <!-- CHALECOS -->
+  <div id="s3SecChalecos">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">CHALECOS</div>
+  <div class="s4-row" id="s3RowChalecos"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <!-- CAMISAS Y BUZOS -->
+  <div id="s3SecCamisas">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">CAMISAS Y BUZOS</div>
+  <div class="s4-row" id="s3RowCamisas"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <!-- ZAPATOS -->
+  <div id="s3SecZapatos">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">ZAPATOS</div>
+  <div class="s4-row" id="s3RowZapatos"><div class="s4-prox">Muy pronto</div></div>
+  </div>
+  <!-- KITS CORBATA -->
+  <div id="s3SecCorbata">
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t">KITS CORBATA Y ACCESORIOS</div>
+  <div class="s4-row" id="s3RowCorbata"><div class="s4-prox">Cargando...</div></div>
+  </div>
+  <!-- CONTADOR CARRITO + BOTÓN VER RESUMEN -->
+  <div id="s3CartBar" style="position:sticky;bottom:16px;margin-top:20px;background:#C9A84C;border-radius:20px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.5)" onclick="s3Continuar()">
+    <div>
+      <div id="s3CartCount" style="font-size:11px;color:#1C1208;font-weight:600;letter-spacing:.5px">0 items seleccionados</div>
+      <div id="s3CartTotal" style="font-size:18px;color:#1C1208;font-weight:800">$0</div>
+    </div>
+    <div style="font-size:13px;color:#1C1208;font-weight:700">Ver resumen →</div>
+  </div>
+  <div id="s3EmptyHint" style="text-align:center;margin-top:8px;font-size:11px;color:#5a4a36;letter-spacing:.3px">← Agrega items para continuar</div>
+</div>
+<script>
+function s3Continuar(){
+  var _total=(typeof s4Outfit!=='undefined'?s4Outfit.total:0);
+  if(typeof gtag==='function') gtag('event','begin_checkout',{currency:'COP',value:_total,items_count:(typeof s4Outfit!=='undefined'?s4Outfit.items.length:0),categoria:(window.state&&window.state.cat)||'trajes'});
+  if(typeof fbq==='function') fbq('track','InitiateCheckout',{value:_total,currency:'COP'});
+  if(typeof s4Render==='function') s4Render();
+  var sc=document.querySelectorAll('.screen');
+  for(var i=0;i<sc.length;i++) sc[i].classList.remove('active');
+  var s=document.getElementById('s4');
+  if(s){s.classList.add('active');var bk=document.getElementById('backBtn');if(bk)bk.classList.remove('hidden');window.scrollTo(0,0);}
+  if(typeof trackScreen==='function') trackScreen('s4');
 }
-function s3Actualizar(){
-  var est=parseInt(document.getElementById('s3Est').value);
-  var pes=parseInt(document.getElementById('s3Pes').value);
-  document.getElementById('s3EstVal').textContent=est+' cm';
-  document.getElementById('s3PesVal').textContent=pes+' kg';
-  var t=s3CalcTalla(est,pes);
-  document.getElementById('s3TallaLetra').textContent=t;
-  if(!window.state) window.state={};
-  window.state.talla={talla:t,fit:'regular',camisa:s3Cam,est:est,pes:pes};
+function s3Card(item){
+  var d=document.createElement('div');
+  d.className='s4c';
+  var precio=item.precio||0;
+  var pFmt='$'+precio.toLocaleString('es-CO');
+  var nombre=item.label||item.color;
+  var sub=item.detalle||item.material||'';
+
+  // TRAJE COMBINADO: dos opciones de precio
+  if(item.tipo==='traje_combinado'){
+    var p1=260000, p2=420000, p3=530000;
+    var pF1='$'+p1.toLocaleString('es-CO');
+    var pF2='$'+p2.toLocaleString('es-CO');
+    var pF3='$'+p3.toLocaleString('es-CO');
+    d.innerHTML=
+      '<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'"><div class="s4c-dok">Disponible</div></div>'+
+      '<div class="s4c-info">'+
+        '<div class="s4c-n">'+nombre+'</div>'+
+        '<div class="s4c-mat">'+sub+'</div>'+
+        '<div style="margin-top:8px;display:flex;flex-direction:column;gap:5px">'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;border-radius:10px;padding:7px 10px">'+
+            '<div><div style="font-size:11px;color:#888;letter-spacing:.3px;margin-bottom:1px">Solo Blazer</div><div style="font-size:13px;font-weight:700;color:#C9A84C">'+pF1+'</div></div>'+
+            '<button class="s4c-ag s4c-ag-ok" data-opt="blazer" data-added="0">+ Agregar</button>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;border-radius:10px;padding:7px 10px">'+
+            '<div><div style="font-size:11px;color:#888;letter-spacing:.3px;margin-bottom:1px">Blazer + Pantalón</div><div style="font-size:13px;font-weight:700;color:#C9A84C">'+pF2+'</div></div>'+
+            '<button class="s4c-ag s4c-ag-ok" data-opt="combo" data-added="0">+ Agregar</button>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;border-radius:10px;padding:7px 10px">'+
+            '<div><div style="font-size:11px;color:#888;letter-spacing:.3px;margin-bottom:1px">Blazer + Pantalón + Camisa</div><div style="font-size:13px;font-weight:700;color:#C9A84C">'+pF3+'</div></div>'+
+            '<button class="s4c-ag s4c-ag-ok" data-opt="full" data-added="0">+ Agregar</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="s4c-btns" style="margin-top:6px"><button class="s4c-ver">Ver foto</button></div>'+
+      '</div>';
+    d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();if(typeof s4Ver==='function')s4Ver(item.url,nombre,sub);};
+    var btnB=d.querySelector('[data-opt="blazer"]');
+    btnB.onclick=function(e){
+      e.stopPropagation();
+      if(btnB.getAttribute('data-added')==='1'){
+        btnB.setAttribute('data-added','0');btnB.className='s4c-ag s4c-ag-ok';btnB.textContent='+ Agregar';
+        if(typeof s4RemoveItem==='function')s4RemoveItem(Object.assign({},item,{label:'Solo Blazer — '+nombre,precio:p1}),p1);
+      }else{
+        btnB.setAttribute('data-added','1');btnB.className='s4c-ag s4c-ag-on';btnB.textContent='Agregado';
+        if(typeof s4AddItem==='function')s4AddItem(Object.assign({},item,{label:'Solo Blazer — '+nombre,precio:p1}),p1);
+      }
+    };
+    var btnC=d.querySelector('[data-opt="combo"]');
+    btnC.onclick=function(e){
+      e.stopPropagation();
+      if(btnC.getAttribute('data-added')==='1'){
+        btnC.setAttribute('data-added','0');btnC.className='s4c-ag s4c-ag-ok';btnC.textContent='+ Agregar';
+        if(typeof s4RemoveItem==='function')s4RemoveItem(Object.assign({},item,{label:'Blazer + Pantalón — '+nombre,precio:p2}),p2);
+      }else{
+        btnC.setAttribute('data-added','1');btnC.className='s4c-ag s4c-ag-on';btnC.textContent='Agregado';
+        if(typeof s4AddItem==='function')s4AddItem(Object.assign({},item,{label:'Blazer + Pantalón — '+nombre,precio:p2}),p2);
+      }
+    };
+    var btnF=d.querySelector('[data-opt="full"]');
+    btnF.onclick=function(e){
+      e.stopPropagation();
+      if(btnF.getAttribute('data-added')==='1'){
+        btnF.setAttribute('data-added','0');btnF.className='s4c-ag s4c-ag-ok';btnF.textContent='+ Agregar';
+        if(typeof s4RemoveItem==='function')s4RemoveItem(Object.assign({},item,{label:'Blazer + Pantalón + Camisa — '+nombre,precio:p3}),p3);
+      }else{
+        btnF.setAttribute('data-added','1');btnF.className='s4c-ag s4c-ag-on';btnF.textContent='Agregado';
+        if(typeof s4AddItem==='function')s4AddItem(Object.assign({},item,{label:'Blazer + Pantalón + Camisa — '+nombre,precio:p3}),p3);
+      }
+    };
+    return d;
+  }
+
+  // Card normal para otros tipos
+  d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'"><div class="s4c-dok">Disponible</div><div class="s4c-pre"><div class="s4c-pv">'+pFmt+'</div></div></div><div class="s4c-info"><div class="s4c-n">'+nombre+'</div><div class="s4c-mat">'+sub+'</div><div class="s4c-btns"><button class="s4c-ag s4c-ag-ok" data-added="0">+ Agregar</button><button class="s4c-ver">Ver foto</button></div></div>';
+  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();if(typeof s4Ver==='function')s4Ver(item.url,nombre,sub);};
+  d.querySelector('[data-added]').onclick=function(e){
+    e.stopPropagation();
+    var btn=e.currentTarget;
+    if(btn.getAttribute('data-added')==='1'){
+      btn.setAttribute('data-added','0');btn.className='s4c-ag s4c-ag-ok';btn.textContent='+ Agregar';
+      d.classList.remove('sel');
+      if(typeof s4RemoveItem==='function')s4RemoveItem(item,precio);
+    }else{
+      btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';
+      d.classList.add('sel');
+      if(typeof s4AddItem==='function')s4AddItem(item,precio);
+    }
+  };
+  return d;
 }
-function s3SetCam(el,v){
-  document.querySelectorAll('.s3-cam').forEach(function(b){b.classList.remove('on');});
-  el.classList.add('on'); s3Cam=v;
-  if(!window.state) window.state={};
-  window.state.talla=window.state.talla||{};
-  window.state.talla.camisa=v;
-  if(typeof track==='function') track('camisa_talla_seleccionada',{talla:v, button_name:'s3_camisa_'+v, location:'s3'});
+function s3RenderCatalogo(){
+  var colorSel=(window.state&&window.state.color)||null;
+  var cat=(window.state&&window.state.cat)||'trajes';
+  var data=(typeof S4_DATA!=='undefined'?S4_DATA:[]);
+  // Ocultar/mostrar secciones según categoría
+  var _sec={soho:'s3SohoSection',chalecos:'s3SecChalecos',camisas:'s3SecCamisas',zapatos:'s3SecZapatos',corbata:'s3SecCorbata'};
+  function _show(ids){Object.keys(_sec).forEach(function(k){var el=document.getElementById(_sec[k]);if(el)el.style.display=ids.indexOf(k)>=0?'':'none';});}
+  if(cat==='trajes') _show(['chalecos','camisas','zapatos','corbata']);
+  else if(cat==='blazer') _show(['soho','chalecos','camisas','corbata']);
+  else if(cat==='gabanes') _show(['chalecos','camisas','corbata']);
+  else if(cat==='buzos_hilo'||cat==='buzos_capota') _show(['soho','chalecos','camisas','corbata']);
+  else if(cat==='camisas') _show(['soho','chalecos','corbata']);
+  else if(cat==='zapatos') _show(['soho','chalecos','camisas','corbata']);
+  else if(cat==='accesorios') _show([]);
+  else _show([]);
+
+  // BLAZER Y COMBINADOS — flujo propio
+  if(cat==='blazer'){
+    var rL=document.getElementById('s3RowLino');
+    var tL=document.getElementById('s3TitleLino');
+    if(tL) tL.textContent='TRAJES COMBINADOS';
+    if(rL){
+      rL.innerHTML='';
+      var combinados=data.filter(function(d){return d.tipo==='traje_combinado';});
+      if(combinados.length) combinados.forEach(function(item){rL.appendChild(s3Card(item));});
+      else rL.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    // Mostrar sección LINO LIVIANO
+    var secSohoB=document.getElementById('s3SohoSection');
+    if(secSohoB) secSohoB.style.display='';
+    // TRAJES LINO LIVIANO
+    var rSB=document.getElementById('s3RowSoho');
+    if(rSB){
+      rSB.innerHTML='';
+      var linoB=data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='blazer_pantalon';});
+      if(linoB.length) linoB.forEach(function(item){rSB.appendChild(s3Card(item));});
+      else rSB.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // CHALECOS
+    var rChB=document.getElementById('s3RowChalecos');
+    if(rChB){
+      rChB.innerHTML='';
+      var chalecosB=data.filter(function(d){return d.tipo==='chaleco';});
+      if(chalecosB.length) chalecosB.forEach(function(item){rChB.appendChild(s3Card(item));});
+      else rChB.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // CAMISAS Y BUZOS
+    var rCamB=document.getElementById('s3RowCamisas');
+    if(rCamB){
+      rCamB.innerHTML='';
+      var camisasB=data.filter(function(d){return d.tipo==='camisa'||d.tipo==='buzo_hilo';});
+      if(camisasB.length) camisasB.forEach(function(item){rCamB.appendChild(s3Card(item));});
+      else rCamB.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rZB=document.getElementById('s3RowZapatos');
+    if(rZB) rZB.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    return;
+  }
+
+  // ZAPATOS — flujo propio
+  if(cat==='zapatos'){
+    var rLZ=document.getElementById('s3RowLino');
+    var tLZ=document.getElementById('s3TitleLino');
+    if(tLZ) tLZ.textContent='ZAPATOS';
+    if(rLZ){
+      rLZ.innerHTML='';
+      var zapatos=data.filter(function(d){return d.tipo==='zapato';});
+      if(zapatos.length) zapatos.forEach(function(item){rLZ.appendChild(s3Card(item));});
+      else rLZ.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    var secSohoZ=document.getElementById('s3SohoSection');
+    if(secSohoZ) secSohoZ.style.display='';
+    var rSZ=document.getElementById('s3RowSoho');
+    if(rSZ){
+      rSZ.innerHTML='';
+      var linoZ=data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='blazer_pantalon';});
+      if(linoZ.length) linoZ.forEach(function(item){rSZ.appendChild(s3Card(item));});
+      else rSZ.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rChZ=document.getElementById('s3RowChalecos');
+    if(rChZ){
+      rChZ.innerHTML='';
+      var chalecosZ=data.filter(function(d){return d.tipo==='chaleco';});
+      if(chalecosZ.length) chalecosZ.forEach(function(item){rChZ.appendChild(s3Card(item));});
+      else rChZ.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rCamZ=document.getElementById('s3RowCamisas');
+    if(rCamZ){
+      rCamZ.innerHTML='';
+      var camisasZ=data.filter(function(d){return d.tipo==='camisa';});
+      if(camisasZ.length) camisasZ.forEach(function(item){rCamZ.appendChild(s3Card(item));});
+      else rCamZ.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rZZ=document.getElementById('s3RowZapatos');
+    if(rZZ) rZZ.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    return;
+  }
+
+  // ACCESORIOS — flujo propio
+  if(cat==='accesorios'){
+    var rLA=document.getElementById('s3RowLino');
+    var tLA=document.getElementById('s3TitleLino');
+    if(tLA) tLA.textContent='KITS CORBATA Y ACCESORIOS';
+    if(rLA){
+      rLA.innerHTML='';
+      var kits=data.filter(function(d){return d.tipo==='kit_corbata';});
+      if(kits.length) kits.forEach(function(item){rLA.appendChild(s3Card(item));});
+      else rLA.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    return;
+  }
+
+  // CAMISAS — flujo propio
+  if(cat==='camisas'){
+    var rLCam=document.getElementById('s3RowLino');
+    var tLCam=document.getElementById('s3TitleLino');
+    if(tLCam) tLCam.textContent='CAMISAS';
+    if(rLCam){
+      rLCam.innerHTML='';
+      var camisasCat=data.filter(function(d){return d.tipo==='camisa';});
+      if(camisasCat.length) camisasCat.forEach(function(item){rLCam.appendChild(s3Card(item));});
+      else rLCam.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    var secSohoCam=document.getElementById('s3SohoSection');
+    if(secSohoCam) secSohoCam.style.display='';
+    var rSCam=document.getElementById('s3RowSoho');
+    if(rSCam){
+      rSCam.innerHTML='';
+      var linoCam=data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='blazer_pantalon';});
+      if(linoCam.length) linoCam.forEach(function(item){rSCam.appendChild(s3Card(item));});
+      else rSCam.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rChCam=document.getElementById('s3RowChalecos');
+    if(rChCam){
+      rChCam.innerHTML='';
+      var chalecosCam=data.filter(function(d){return d.tipo==='chaleco';});
+      if(chalecosCam.length) chalecosCam.forEach(function(item){rChCam.appendChild(s3Card(item));});
+      else rChCam.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rBzCam=document.getElementById('s3RowCamisas');
+    if(rBzCam){
+      rBzCam.innerHTML='';
+      var bzosCam=data.filter(function(d){return d.tipo==='buzo_hilo';});
+      if(bzosCam.length) bzosCam.forEach(function(item){rBzCam.appendChild(s3Card(item));});
+      else rBzCam.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rZCam=document.getElementById('s3RowZapatos');
+    if(rZCam) rZCam.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    return;
+  }
+
+  // BUZOS — flujo propio
+  if(cat==='buzos_hilo'||cat==='buzos_capota'){
+    var tipoBuzo=cat==='buzos_capota'?'buzo_capota':'buzo_hilo';
+    var labelBuzo=cat==='buzos_capota'?'BUZOS CAPOTA':'BUZOS EN HILO';
+    var rLBz=document.getElementById('s3RowLino');
+    var tLBz=document.getElementById('s3TitleLino');
+    if(tLBz) tLBz.textContent=labelBuzo;
+    if(rLBz){
+      rLBz.innerHTML='';
+      var buzos=data.filter(function(d){return d.tipo===tipoBuzo;});
+      if(buzos.length) buzos.forEach(function(item){rLBz.appendChild(s3Card(item));});
+      else rLBz.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    // TRAJES LINO LIVIANO
+    var secSohoBz=document.getElementById('s3SohoSection');
+    if(secSohoBz) secSohoBz.style.display='';
+    var rSBz=document.getElementById('s3RowSoho');
+    if(rSBz){
+      rSBz.innerHTML='';
+      var linoBz=data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='blazer_pantalon';});
+      if(linoBz.length) linoBz.forEach(function(item){rSBz.appendChild(s3Card(item));});
+      else rSBz.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // CHALECOS
+    var rChBz=document.getElementById('s3RowChalecos');
+    if(rChBz){
+      rChBz.innerHTML='';
+      var chalecosBz=data.filter(function(d){return d.tipo==='chaleco';});
+      if(chalecosBz.length) chalecosBz.forEach(function(item){rChBz.appendChild(s3Card(item));});
+      else rChBz.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // CAMISAS Y BUZOS
+    var rCamBz=document.getElementById('s3RowCamisas');
+    if(rCamBz){
+      rCamBz.innerHTML='';
+      var camisasBz=data.filter(function(d){return d.tipo==='camisa';});
+      if(camisasBz.length) camisasBz.forEach(function(item){rCamBz.appendChild(s3Card(item));});
+      else rCamBz.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rZBz=document.getElementById('s3RowZapatos');
+    if(rZBz) rZBz.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    return;
+  }
+
+  // GABANES — flujo propio
+  if(cat==='gabanes'){
+    var ocasion=(window.state&&window.state.ocasion)||'cuello_blazer';
+    var tipoGaban=ocasion==='marinero'?'gaban_tipo_marinero':'gaban_tipo_blazer';
+    var gabanLabel=ocasion==='marinero'?'GABANES MARINERO':'GABANES TIPO BLAZER';
+    var rLG=document.getElementById('s3RowLino');
+    var tLG=document.getElementById('s3TitleLino');
+    if(tLG) tLG.textContent=gabanLabel;
+    if(rLG){
+      rLG.innerHTML='';
+      var gabanes=data.filter(function(d){return d.tipo===tipoGaban;});
+      if(gabanes.length) gabanes.forEach(function(item){rLG.appendChild(s3Card(item));});
+      else rLG.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
+    }
+    // CHALECOS
+    var rChG=document.getElementById('s3RowChalecos');
+    if(rChG){
+      rChG.innerHTML='';
+      var chalecosG=data.filter(function(d){return d.tipo==='chaleco';});
+      if(chalecosG.length) chalecosG.forEach(function(item){rChG.appendChild(s3Card(item));});
+      else rChG.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // CAMISAS Y BUZOS
+    var rCamG=document.getElementById('s3RowCamisas');
+    if(rCamG){
+      rCamG.innerHTML='';
+      var camisasG=data.filter(function(d){return d.tipo==='camisa'||d.tipo==='buzo_hilo';});
+      if(camisasG.length) camisasG.forEach(function(item){rCamG.appendChild(s3Card(item));});
+      else rCamG.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    // Mostrar sección LINO LIVIANO
+    var secSohoG=document.getElementById('s3SohoSection');
+    if(secSohoG) secSohoG.style.display='';
+    // TRAJES LINO LIVIANO
+    var rSG=document.getElementById('s3RowSoho');
+    if(rSG){
+      rSG.innerHTML='';
+      var linoG=data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='blazer_pantalon';});
+      if(linoG.length) linoG.forEach(function(item){rSG.appendChild(s3Card(item));});
+      else rSG.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    }
+    var rZG=document.getElementById('s3RowZapatos');
+    if(rZG) rZG.innerHTML='<div class="s4-prox">Muy pronto</div>';
+    return;
+  }
+
+  var CATALOG_OC=['blazer_pantalon','blazer_pantalon_camisa','blazer_pantalon_chaleco','blazer_pantalon_buzo','blazer_pantalon_zapatos','look_completo','blazer_pantalon_tenis'];
+
+  // LINO — 7 cards del color seleccionado
+  var rL=document.getElementById('s3RowLino');
+  var tL=document.getElementById('s3TitleLino');
+  if(rL){
+    rL.innerHTML='';
+    var colorLabel=colorSel?colorSel.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}):'';
+    if(tL) tL.textContent='TRAJES LINO'+(colorLabel?' — '+colorLabel:'');
+    var trajes=colorSel?data.filter(function(d){return d.tipo==='traje'&&d.color===colorSel&&CATALOG_OC.indexOf(d.ocasion)>=0;}):[];
+    trajes.sort(function(a,b){return CATALOG_OC.indexOf(a.ocasion)-CATALOG_OC.indexOf(b.ocasion);});
+    if(trajes.length) trajes.forEach(function(item){rL.appendChild(s3Card(item));});
+    else rL.innerHTML='<div class="s4-prox">Sin disponibilidad para este color</div>';
+  }
+
+  // Ocultar sección LINO LIVIANO en trajes (no aplica aquí)
+  var secSoho=document.getElementById('s3SohoSection');
+  if(secSoho) secSoho.style.display='none';
+
+  // CHALECOS
+  var rCh=document.getElementById('s3RowChalecos');
+  if(rCh){
+    rCh.innerHTML='';
+    var chalecos=data.filter(function(d){return d.tipo==='chaleco';});
+    if(chalecos.length) chalecos.forEach(function(item){rCh.appendChild(s3Card(item));});
+    else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';
+  }
+
+  // CAMISAS Y BUZOS
+  var rCam=document.getElementById('s3RowCamisas');
+  if(rCam){
+    rCam.innerHTML='';
+    var camisas=data.filter(function(d){return d.tipo==='camisa'||d.tipo==='buzo_hilo'||d.tipo==='buzo_capota';});
+    if(camisas.length) camisas.forEach(function(item){rCam.appendChild(s3Card(item));});
+    else rCam.innerHTML='<div class="s4-prox">Muy pronto</div>';
+  }
+
+  // ZAPATOS
+  var rZ=document.getElementById('s3RowZapatos');
+  if(rZ){
+    rZ.innerHTML='';
+    var zapatos=data.filter(function(d){return d.tipo==='zapato';});
+    if(zapatos.length) zapatos.forEach(function(item){rZ.appendChild(s3Card(item));});
+    else rZ.innerHTML='<div class="s4-prox">Muy pronto</div>';
+  }
+
+  // KITS CORBATA — siempre al final en todos los branches
+  var rCo=document.getElementById('s3RowCorbata');
+  if(rCo){
+    rCo.innerHTML='';
+    var corbatas=data.filter(function(d){return d.tipo==='kit_corbata';});
+    if(corbatas.length) corbatas.forEach(function(item){rCo.appendChild(s3Card(item));});
+    else rCo.innerHTML='<div class="s4-prox">Muy pronto</div>';
+  }
 }
-// s3Continuar definida en NAV FIX al final del archivo
-document.addEventListener('DOMContentLoaded',s3Actualizar);
-if(document.readyState!=='loading') s3Actualizar();
+function s3Actualizar(){}
+(function(){
+  var sec=document.getElementById('s3');
+  if(!sec) return;
+  var obs=new MutationObserver(function(){
+    var bkG=document.getElementById('backBtn');
+    if(sec.classList.contains('active')){
+      if(bkG) bkG.classList.add('hidden');
+      var cat=(window.state&&window.state.cat)||'trajes';
+      if(cat==='trajes'||cat==='blazer'||cat==='gabanes'||cat==='buzos_hilo'||cat==='buzos_capota'||cat==='camisas'||cat==='zapatos'||cat==='accesorios') s3RenderCatalogo();
+      else if(!window._navBack) s3Continuar();
+    } else {
+      if(bkG) bkG.classList.remove('hidden');
+    }
+  });
+  obs.observe(sec,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </section>
 
@@ -785,7 +1318,6 @@ if(document.readyState!=='loading') s3Actualizar();
   })();
   
 function zapContinuar(){
-  if(typeof track==='function') track('s_zapatos_continuar',{button_name:'s_zapatos_continuar', location:'s-zapatos'});
   if(!window.state)window.state={};
   window.state.cat='zapatos';
   window.state.zapato={
@@ -830,18 +1362,9 @@ function zapContinuar(){
 .s4-sec-t{font-size:9px;color:#C9A84C;font-weight:500;letter-spacing:.5px;margin-bottom:5px}
 .s4-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .s4-row::-webkit-scrollbar{display:none}
-.s4c{flex-shrink:0;width:170px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
+.s4c{flex-shrink:0;width:150px;background:#0e0906;border-radius:7px;overflow:hidden;border:1.5px solid #2a1c0c;cursor:pointer}
 .s4c.sel{border-color:#C9A84C}
-.s4c-img{width:170px;height:215px;position:relative;background:#140d06}
-.s4c-big{width:200px}
-.s4c-big .s4c-img{width:200px;height:255px}
-.s4c-sm{width:90px}
-.s4c-sm .s4c-img{width:90px;height:115px}
-.s4c-sm .s4c-pv{font-size:9px}
-.s4c-sm .s4c-n{font-size:8px}
-.s4c-sm .s4c-mat{font-size:7px}
-.s4c-sm .s4c-ag{font-size:7px;padding:3px}
-.s4c-sm .s4c-ver{font-size:7px;padding:3px}
+.s4c-img{width:150px;height:190px;position:relative;background:#140d06}
 .s4c-img img{width:100%;height:100%;object-fit:contain;display:block;padding:4px;background:#140d06}
 .s4c-disp-ok{position:absolute;top:0;left:0;right:0;background:#4a9a6a;padding:3px 5px;text-align:center}
 .s4c-disp-no{position:absolute;top:0;left:0;right:0;background:#2a1c0c;padding:3px 5px}
@@ -856,192 +1379,121 @@ function zapContinuar(){
 .s4c-ag{width:100%;padding:4px;border-radius:4px;font-size:8px;font-weight:600;border:none;cursor:pointer;text-align:center}
 .s4c-ag-ok{background:#4a9a6a22;color:#4a9a6a;border:0.5px solid #4a9a6a44}
 .s4c-ag-enc{background:#1a1007;color:#9A8B7A;border:0.5px solid #3a2d20}
-.s4c-ag-on{background:#C9A84C;color:#1C1208}.s4c-dok{background:#4a9a6a;padding:3px 5px;text-align:center;font-size:7px;color:#fff;font-weight:600}.s4c-dno{background:#2a1c0c;padding:3px 5px;text-align:center;font-size:7px;color:#9A8B7A;font-weight:500}.s4c-btns{display:flex;gap:4px;margin-top:3px}.s4c-btns button{flex:1}.s4c-ver{flex:1;padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:8px;cursor:pointer;text-align:center}.s4c-mat{font-size:8px;color:#9A8B7A;margin-bottom:3px}.s4c-expand{padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:7px;cursor:pointer;text-align:center;line-height:1.2;flex:1}
+.s4c-ag-on{background:#C9A84C;color:#1C1208;position:relative}
+.s4c-ag-on::after{content:'✕ Quitar';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#8B2020;color:#fff;border-radius:4px;opacity:0;transition:opacity .15s}
+.s4c-ag-on:hover::after,.s4c-ag-on:active::after{opacity:1}.s4c-dok{background:#4a9a6a;padding:3px 5px;text-align:center;font-size:7px;color:#fff;font-weight:600}.s4c-dno{background:#2a1c0c;padding:3px 5px;text-align:center;font-size:7px;color:#9A8B7A;font-weight:500}.s4c-btns{display:flex;gap:4px;margin-top:3px}.s4c-ver{flex:1;padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:8px;cursor:pointer;text-align:center}.s4c-mat{font-size:8px;color:#9A8B7A;margin-bottom:3px}.s4c-expand{padding:4px 3px;border-radius:4px;background:#1a1007;border:0.5px solid #3a2d20;color:#C9A84C;font-size:7px;cursor:pointer;text-align:center;line-height:1.2;flex:1}
 .s4-prox{background:#140d06;border-radius:6px;padding:8px 10px;font-size:9px;color:#5a4a36;text-align:center;font-style:italic}
 .s4-outfit-btn{width:100%;padding:10px;background:transparent;border:0.5px solid #3a2d20;border-radius:8px;color:#9A8B7A;font-size:9px;cursor:pointer;text-align:center}
 .s4-outfit-tag{background:#C9A84C18;border:0.5px solid #C9A84C33;border-radius:6px;padding:4px 8px;font-size:9px;color:#C9A84C;text-align:center;margin-bottom:4px}
 </style>
 <div class="s4-wrap">
-  <div class="s4-divd"><div class="s4-divl"></div><div class="s4-divt">escoge el producto de tu agrado</div><div class="s4-divl"></div></div>
-  <div class="s4-total">
+  <div class="s4-header">
+    <div class="s4-wa-row" onclick="s4IrAsesor()">
+      <div class="s4-wa-icon">&#128172;</div>
+      <div class="s4-wa-info">
+        <div class="s4-wa-t">Habla con un asesor VINAGA</div>
+        <div class="s4-wa-s">Te ayudamos a confirmar tu pedido de una</div>
+      </div>
+      <div class="s4-wa-arr">&#8250;</div>
+    </div>
+  </div>
+  <div class="s4-sep"></div>
+  <div class="s4-sec-t" id="s4ResumenTitulo">RESUMEN DE TU SELECCIÓN</div>
+  <div id="s4ResumenItems" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">
+    <div class="s4-prox">Agrega prendas desde el catálogo para ver tu resumen</div>
+  </div>
+  <div class="s4-sep"></div>
+  <div class="s4-total" style="margin-top:8px">
     <div><div class="s4-tv" id="s4Total">$0</div><div class="s4-ts" id="s4TotalSub">Agrega algo para ver el precio</div></div>
     <button class="s4-cot s4-cot-off" id="s4CotBtn" onclick="s4Cotizar()">COTIZAR</button>
   </div>
-  <div id="s4SecTrajes">
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t" id="s4TitleColor">TRAJE</div>
-  <div class="s4-row" id="s4RowTrajes"></div>
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t">CHALECOS</div>
-  <div class="s4-row" id="s4RowChalecos"></div>
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t">CAMISAS Y BUZOS</div>
-  <div class="s4-row" id="s4RowCamisas"></div>
-  <div class="s4-sep"></div>
-  <div class="s4-sec-t">ZAPATOS</div>
-  <div class="s4-row" id="s4RowZapatos"></div>
-  </div>
-  <div id="s4SecBlazer" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">BLAZERS</div>
-    <div class="s4-row" id="s4RowBlazer"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">PANTALONES</div>
-    <div class="s4-row" id="s4RowPantalon"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4SecGabanes" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">GABANES</div>
-    <div class="s4-row" id="s4RowGabanes"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">CAMISAS Y BUZOS</div>
-    <div class="s4-row" id="s4RowCamisasGab"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">ZAPATOS</div>
-    <div class="s4-row" id="s4RowZapatosGab"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4SecZapatos" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">ZAPATOS</div>
-    <div class="s4-row" id="s4RowZapatosCat"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">TRAJES</div>
-    <div class="s4-row" id="s4RowTrajesZap"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">CAMISAS</div>
-    <div class="s4-row" id="s4RowCamisasZap"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4SecCamisas" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">CAMISAS</div>
-    <div class="s4-row" id="s4RowCamisasCat"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">BUZOS EN HILO</div>
-    <div class="s4-row" id="s4RowBuzosHilo"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4SecCapota" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">BUZOS DE CAPOTA</div>
-    <div class="s4-row" id="s4RowCapota"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4SecAccesorios" style="display:none">
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">CORBATAS Y CORBATINES</div>
-    <div class="s4-row" id="s4RowCorbatas"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">BUZOS EN HILO</div>
-    <div class="s4-row" id="s4RowBuzosHiloAcc"><div class="s4-prox">Muy pronto</div></div>
-    <div class="s4-sep"></div>
-    <div class="s4-sec-t">ACCESORIOS</div>
-    <div class="s4-row" id="s4RowAccesorios"><div class="s4-prox">Muy pronto</div></div>
-  </div>
-  <div id="s4OutfitTags"></div>
-  <button class="s4-outfit-btn" onclick="s4AgregarOtro()">+ Quiero armar otro outfit</button>
+  <div id="s4OutfitTags" style="margin-top:8px"></div>
 </div>
 <script>
 var s4Outfit={items:[],total:0},s4Outfits=[];
-var S4_SHEET_ID='1McCcnwhejGGd4Mteg37RO1Nbuknb7GLetvsYxnwxIv4';
-var S4_SHEET_NAME='VINAGA_Catalogo_Bot';
-var S4_CACHE={},S4_CONFECCION=100000;
-function s4IrAsesor(){ vinagaAbrirWA('completo'); }
+var S4_SHEET_ID='1YAMuO0gtUm06ECapJbHG5pfvhKgorMhCEsJP8xHtVBw';
+var S4_SHEET_NAME='catalogo de fotos';
+var S4_CONFECCION=100000;
+
+
+function s4IrAsesor(){var msg='#VINAGA-APP\nHola, quisiera hablar con un asesor VINAGA para que me ayude a elegir.';if(window.state){if(window.state.ocasion)msg+='. Busco algo para: '+window.state.ocasion;if(window.state.talla)msg+='. Mi talla estimada: '+window.state.talla.talla;}window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');}
 function s4ParseGViz(txt){return JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));}
-function s4Render(){var cat=(window.state&&window.state.cat)||'trajes';var secB=document.getElementById('s4SecBlazer');if(secB)secB.style.display=(cat==='blazer')?'block':'none';var secT=document.getElementById('s4SecTrajes');if(secT)secT.style.display=(cat==='blazer'||cat==='gabanes'||cat==='camisas'||cat==='buzos_hilo'||cat==='accesorios'||cat==='buzos_capota'||cat==='zapatos')?'none':'block';var secZap=document.getElementById('s4SecZapatos');if(secZap)secZap.style.display=(cat==='zapatos')?'block':'none';var secCam=document.getElementById('s4SecCamisas');if(secCam)secCam.style.display=(cat==='camisas'||cat==='buzos_hilo')?'block':'none';var secCap=document.getElementById('s4SecCapota');if(secCap)secCap.style.display=(cat==='buzos_capota')?'block':'none';var secAcc=document.getElementById('s4SecAccesorios');if(secAcc)secAcc.style.display=(cat==='accesorios')?'block':'none';var secG=document.getElementById('s4SecGabanes');if(secG)secG.style.display=(cat==='gabanes')?'block':'none';var oc=(window.state&&window.state.ocasion)||'hero';S4_CACHE={};var q="SELECT *";var url='https://docs.google.com/spreadsheets/d/'+S4_SHEET_ID+'/gviz/tq?tqx=out:json&sheet='+encodeURIComponent(S4_SHEET_NAME)+'&tq='+encodeURIComponent(q);var row=document.getElementById('s4RowTrajes');if(row)row.innerHTML='<div class="s4-prox">Cargando...</div>';fetch(url).then(function(r){return r.text();}).then(function(txt){var json=s4ParseGViz(txt);var rows=(json.table&&json.table.rows)||[];var data=rows.map(function(r){var v=r.c;var disp=v[5]?v[5].v:1;return{tipo:v[0]?v[0].v:'',color:v[1]?v[1].v:'',ocasion:v[2]?v[2].v:'',url:v[3]?v[3].v:'',precio:v[4]?Number(v[4].v):0,disponible:disp===1||disp===true||disp==='TRUE'||disp==='1'};}).filter(function(d){return d.url;});S4_CACHE[oc]=data;s4BuildGrid(data,oc);}).catch(function(){var r=document.getElementById('s4RowTrajes');if(r)r.innerHTML='<div class="s4-prox">Error cargando</div>';});}
-function s4BuildGrid(data,oc){oc=oc||(window.state&&window.state.ocasion)||'hero';
-  // ── TRAJES: catálogo filtrado por color seleccionado en S1 ──
-  var catBEarly=(window.state&&window.state.cat)||'trajes';
-  if(catBEarly==='trajes'){
-    // Mapeo label S1 → clave color Sheet
-    var colorMap={
-      'Negro':'negro','Azul Oscuro':'azul_oscuro','Gris Oscuro':'gris_oscuro',
-      'Azul Cobalto':'azul_cobalto','Azul Celeste':'azul_celeste','Vinotinto':'vinotinto',
-      'Verde Oscuro':'verde_oscuro','Verde Oliva':'verde_oliva','Verde Esmeralda':'verde_esmeralda',
-      'Beige':'beige'
-    };
-    var labelSel=(window.state&&window.state.color)||'';
-    var colorKey=colorMap[labelSel]||(labelSel.toLowerCase().replace(/ /g,'_'));
-    var titleEl=document.getElementById('s4TitleColor');
-    if(titleEl) titleEl.textContent='TRAJE '+labelSel.toUpperCase();
-    // ── Fila principal: todas las fotos del traje en orden (scroll horizontal) ──
-    var ocOrden=['hero','chaleco','grado','boda','casual','ejecutivo'];
-    var rowTrajes=document.getElementById('s4RowTrajes');
-    if(rowTrajes){
-      rowTrajes.innerHTML='';
-      var trajesFotos=data.filter(function(d){
-        return (d.tipo==='traje_lino_liviano'||d.tipo==='traje_soho') && d.color===colorKey;
-      });
-      // Ordenar por ocOrden
-      var sorted=[];
-      ocOrden.forEach(function(o){
-        trajesFotos.filter(function(d){return d.ocasion===o;}).forEach(function(d){sorted.push(d);});
-      });
-      if(sorted.length) sorted.forEach(function(item){rowTrajes.appendChild(s4MakeCard(item,'s4c-big'));});
-      else rowTrajes.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';
-    }
-    // ── Chalecos ──
-    var chals=data.filter(function(d){return d.tipo==='CHALECO'&&d.ocasion==='hero';});
-    var rCh=document.getElementById('s4RowChalecos');
-    if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(i){rCh.appendChild(s4MakeCard(i,'s4c-sm'));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-    // ── Camisas y Buzos ──
-    var cams=data.filter(function(d){return (d.tipo==='CAMISA'||d.tipo==='BUZO_EN_HILO')&&d.ocasion==='hero';});
-    var rCm=document.getElementById('s4RowCamisas');
-    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(i){rCm.appendChild(s4MakeCard(i,'s4c-sm'));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-    // ── Zapatos ──
-    var zaps=data.filter(function(d){return (d.tipo==='ZAPATO'||d.tipo==='ZAPATO_ITALIANO'||d.tipo==='TENIS_BILBAO')&&d.ocasion==='hero';});
-    var rZp=document.getElementById('s4RowZapatos');
-    if(rZp){rZp.innerHTML='';if(zaps.length)zaps.forEach(function(i){rZp.appendChild(s4MakeCard(i,'s4c-sm'));});else rZp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-    return;
-  }
-  // ── FIN TRAJES ──
-  function f(tipo){var seen={};return data.filter(function(d){if((d.tipo||"").toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc)return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}var row=document.getElementById('s4RowTrajes');if(row){row.innerHTML='';}var chals=data.filter(function(d){return d.tipo==='CHALECO'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCh=document.getElementById('s4RowChalecos');if(rCh){rCh.innerHTML='';if(chals.length)chals.forEach(function(item){rCh.appendChild(s4MakeCard(item));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}var camsT=data.filter(function(d){return d.tipo==='CAMISA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCmT=document.getElementById('s4RowCamisas');if(rCmT){rCmT.innerHTML='';if(camsT.length)camsT.forEach(function(item){rCmT.appendChild(s4MakeCard(item));});else rCmT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var zapsT=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(data.filter(function(d){return d.tipo===t&&d.ocasion==='hero';}));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZT=document.getElementById('s4RowZapatos');if(rZT){rZT.innerHTML='';if(zapsT.length)zapsT.forEach(function(item){rZT.appendChild(s4MakeCard(item));});else rZT.innerHTML='<div class="s4-prox">Muy pronto</div>';}var catB=(window.state&&window.state.cat)||'trajes';var fT=function(tipo){var seen={};return data.filter(function(d){if((d.tipo||'').toUpperCase()!==tipo.toUpperCase())return false;if(d.ocasion!==oc&&d.ocasion!=='hero')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});};
-if(catB==='gabanes'){var gabs=['GABAN_MARINERO','GABAN_TIPO_BLAZER','GABAN_MURCIELAGO','GABAN_ROMEO'].reduce(function(acc,t){return acc.concat(fT(t));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rG=document.getElementById('s4RowGabanes');if(rG){rG.innerHTML='';if(gabs.length)gabs.forEach(function(col){rG.appendChild(s4MakeCard(col));});else rG.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var camsGab=data.filter(function(d){return(d.tipo==='CAMISA'||d.tipo==='BUZO_EN_HILO')&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCG=document.getElementById('s4RowCamisasGab');if(rCG){rCG.innerHTML='';if(camsGab.length)camsGab.forEach(function(col){rCG.appendChild(s4MakeCard(col));});else rCG.innerHTML='<div class="s4-prox">Muy pronto</div>';}var zapsGab=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(data.filter(function(d){return d.tipo===t&&d.ocasion==='hero';}));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZG=document.getElementById('s4RowZapatosGab');if(rZG){rZG.innerHTML='';if(zapsGab.length)zapsGab.forEach(function(col){rZG.appendChild(s4MakeCard(col));});else rZG.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
-if(catB==='zapatos'){var zaps=['ZAPATO','ZAPATO_ITALIANO','TENIS_BILBAO'].reduce(function(acc,t){return acc.concat(data.filter(function(d){return d.tipo===t&&d.ocasion==='hero';}));},[]).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color&&x.tipo===d.tipo})===i;});var rZ=document.getElementById('s4RowZapatosCat');if(rZ){rZ.innerHTML='';if(zaps.length)zaps.forEach(function(col){rZ.appendChild(s4MakeCard(col));});else rZ.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var trajesZap=data.filter(function(d){return(d.tipo==='traje_lino_liviano'||d.tipo==='traje_soho')&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rTZ=document.getElementById('s4RowTrajesZap');if(rTZ){rTZ.innerHTML='';if(trajesZap.length)trajesZap.forEach(function(col){rTZ.appendChild(s4MakeCard(col));});else rTZ.innerHTML='<div class="s4-prox">Muy pronto</div>';}var camsZap=data.filter(function(d){return d.tipo==='CAMISA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCZ=document.getElementById('s4RowCamisasZap');if(rCZ){rCZ.innerHTML='';if(camsZap.length)camsZap.forEach(function(col){rCZ.appendChild(s4MakeCard(col));});else rCZ.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
-if(catB==='buzos_capota'){var caps=fT('CHAQUETA').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCp=document.getElementById('s4RowCapota');if(rCp){rCp.innerHTML='';if(caps.length)caps.forEach(function(col){rCp.appendChild(s4MakeCard(col));});else rCp.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
-if(catB==='camisas'||catB==='buzos_hilo'){var cams=fT('camisa').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var bzh=fT('BUZO_EN_HILO').filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCm=document.getElementById('s4RowCamisasCat');if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(col){rCm.appendChild(s4MakeCard(col));});else rCm.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}var rBH=document.getElementById('s4RowBuzosHilo');if(rBH){rBH.innerHTML='';if(bzh.length)bzh.forEach(function(col){rBH.appendChild(s4MakeCard(col));});else rBH.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}
-if(catB==='blazer'){var blazers=fT('blazer');var pants=fT('pantalon');var rB=document.getElementById('s4RowBlazer');var rP=document.getElementById('s4RowPantalon');if(rB){rB.innerHTML='';if(blazers.length)blazers.forEach(function(col){rB.appendChild(s4MakeCard(col));});else rB.innerHTML='<div class="s4-prox">Muy pronto</div>';}var gabs=fT('gaban');var rG=document.getElementById('s4RowGabanes');if(rG){rG.innerHTML='';if(gabs.length)gabs.forEach(function(col){rG.appendChild(s4MakeCard(col));});else rG.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-  var isCam=(window.state&&(window.state.cat==='camisas'||window.state.cat==='buzos_hilo'||cat==='accesorios'));
-  var isCap=(window.state&&window.state.cat==='buzos_capota');
-  if(isCam){
-    var cams=fT('camisa');var bzh=fT('buzo_hilo');
-    var rCm=document.getElementById('s4RowCamisasCat');
-    var rBH=document.getElementById('s4RowBuzosHilo');
-    if(rCm){rCm.innerHTML='';if(cams.length)cams.forEach(function(col){rCm.appendChild(s4MakeCard(col));});else rCm.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-    if(rBH){rBH.innerHTML='';if(bzh.length)bzh.forEach(function(col){rBH.appendChild(s4MakeCard(col));});else rBH.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-  }
-  if(isCap){
-    var caps=fT('buzo_capota');
-    var rCp=document.getElementById('s4RowCapota');
-    if(rCp){rCp.innerHTML='';if(caps.length)caps.forEach(function(col){rCp.appendChild(s4MakeCard(col));});else rCp.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-  }
-  var isAcc=(window.state&&window.state.cat==='accesorios');
-  if(isAcc){
-    var corbs=fT('corbata');var accs=fT('accesorio');
-    var rCor=document.getElementById('s4RowCorbatas');
-    var rAcc=document.getElementById('s4RowAccesorios');
-    if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-    if(rAcc){rAcc.innerHTML='';if(accs.length)accs.forEach(function(col){rAcc.appendChild(s4MakeCard(col));});else rAcc.innerHTML='<div class="s4-prox">Muy pronto</div>';}
-  }if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}if(catB==='accesorios'){var corbs=data.filter(function(d){return d.tipo==='KIT_DE_CORBATA'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rCor=document.getElementById('s4RowCorbatas');if(rCor){rCor.innerHTML='';if(corbs.length)corbs.forEach(function(col){rCor.appendChild(s4MakeCard(col));});else rCor.innerHTML='<div class="s4-prox">Muy pronto</div>';}var bzhAcc=data.filter(function(d){return d.tipo==='BUZO_EN_HILO'&&d.ocasion==='hero';}).filter(function(d,i,a){return a.findIndex(function(x){return x.color===d.color})===i;});var rBHA=document.getElementById('s4RowBuzosHiloAcc');if(rBHA){rBHA.innerHTML='';if(bzhAcc.length)bzhAcc.forEach(function(col){rBHA.appendChild(s4MakeCard(col));});else rBHA.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
-}
-function s4MakeCard(item,xCls){
+function s4Render(){s4UpdateTotal();}
+function s4BuildGrid(data){var oc=(window.state&&window.state.ocasion)||'hero';function f(tipo){var seen={};return data.filter(function(d){if(d.tipo!==tipo)return false;if(d.ocasion!==oc&&d.ocasion!=='hero'&&d.ocasion!=='portada_principal')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}function fChaleco(){var seen={};return data.filter(function(d){if(d.tipo!=='chaleco')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}function fTipo(tipo){var seen={};return data.filter(function(d){if(d.tipo!==tipo)return false;if(seen[d.color])return false;seen[d.color]=1;return true;});}var CATALOG_OC=['blazer_pantalon','blazer_pantalon_camisa','blazer_pantalon_chaleco','blazer_pantalon_buzo','blazer_pantalon_zapatos','look_completo','blazer_pantalon_tenis'];var colorSel=(window.state&&window.state.color)||null;var rowCP=document.getElementById('s4RowColorPick');var rowT=document.getElementById('s4RowTrajes');var titleT=document.getElementById('s4TrajesTitle');var btnCC=document.getElementById('s4BtnCambiarColor');if(!colorSel){if(titleT)titleT.textContent='ELIGE EL COLOR';if(btnCC)btnCC.style.display='none';if(rowCP){rowCP.style.display='';rowCP.innerHTML='';data.filter(function(d){return d.tipo==='traje'&&d.ocasion==='portada_principal';}).forEach(function(item){rowCP.appendChild(s4MakeColorCard(item));});}if(rowT){rowT.style.display='none';rowT.innerHTML='';}}else{if(titleT)titleT.textContent='TRAJES LINO';if(btnCC)btnCC.style.display='block';if(rowCP)rowCP.style.display='none';if(rowT){rowT.style.display='';rowT.innerHTML='';var trajes=data.filter(function(d){return d.tipo==='traje'&&d.color===colorSel&&CATALOG_OC.indexOf(d.ocasion)>=0;});trajes.sort(function(a,b){return CATALOG_OC.indexOf(a.ocasion)-CATALOG_OC.indexOf(b.ocasion);});trajes.forEach(function(item){rowT.appendChild(s4MakeCard(item));});if(!trajes.length)rowT.innerHTML='<div class="s4-prox">Sin disponibilidad</div>';}}var soho=f('traje_soho');var rSoho=document.getElementById('s4RowSoho');if(rSoho){rSoho.innerHTML='';soho.forEach(function(item){rSoho.appendChild(s4MakeCard(item));});if(!soho.length)rSoho.innerHTML='<div class="s4-prox">Muy pronto</div>';}var chalecos=fChaleco();var rCh=document.getElementById('s4RowChalecos');if(rCh){rCh.innerHTML='';if(chalecos.length)chalecos.forEach(function(item){rCh.appendChild(s4MakeCard(item));});else rCh.innerHTML='<div class="s4-prox">Muy pronto</div>';}var camisas=fTipo('camisa').concat(fTipo('buzo_hilo')).concat(fTipo('buzo_capota'));var rCam=document.getElementById('s4RowCamisas');if(rCam){rCam.innerHTML='';if(camisas.length)camisas.forEach(function(item){rCam.appendChild(s4MakeCard(item));});else rCam.innerHTML='<div class="s4-prox">Muy pronto</div>';}var zapatos=S4_DATA.filter(function(d){return d.tipo==='zapato';});var rZap=document.getElementById('s4RowZapatos');if(rZap){rZap.innerHTML='';if(zapatos.length)zapatos.forEach(function(item){rZap.appendChild(s4MakeCard(item));});else rZap.innerHTML='<div class="s4-prox">Muy pronto</div>';}var catB=(window.state&&window.state.cat)||'trajes';if(catB==='blazer'){var fT=function(tipo){var seen={};return data.filter(function(d){if(d.tipo!==tipo)return false;if(d.ocasion!==oc&&d.ocasion!=='hero')return false;if(seen[d.color])return false;seen[d.color]=1;return true;});};var blazers=fT('blazer');var pants=fT('pantalon');var rB=document.getElementById('s4RowBlazer');var rP=document.getElementById('s4RowPantalon');if(rB){rB.innerHTML='';if(blazers.length)blazers.forEach(function(col){rB.appendChild(s4MakeCard(col));});else rB.innerHTML='<div class="s4-prox">Muy pronto</div>';}if(rP){rP.innerHTML='';if(pants.length)pants.forEach(function(col){rP.appendChild(s4MakeCard(col));});else rP.innerHTML='<div class="s4-prox">Muy pronto</div>';}}var gabanBlazer=S4_DATA.filter(function(d){return d.tipo==='gaban_tipo_blazer';});var rGB=document.getElementById('s4RowGabanBlazer');if(rGB){rGB.innerHTML='';if(gabanBlazer.length)gabanBlazer.forEach(function(item){rGB.appendChild(s4MakeCard(item));});else rGB.innerHTML='<div class="s4-prox">Muy pronto</div>';}var gabanMarinero=S4_DATA.filter(function(d){return d.tipo==='gaban_tipo_marinero';});var rGM=document.getElementById('s4RowGabanMarinero');if(rGM){rGM.innerHTML='';if(gabanMarinero.length)gabanMarinero.forEach(function(item){rGM.appendChild(s4MakeCard(item));});else rGM.innerHTML='<div class="s4-prox">Muy pronto</div>';}}
+function s4MakeCard(item){
   var d=document.createElement('div');
-  d.className='s4c'+(xCls?' '+xCls:'');
+  d.className='s4c';
   var disp=item.disponible;
   var precio=disp?item.precio:(item.precio+S4_CONFECCION);
   var pFmt='$'+precio.toLocaleString('es-CO');
   var dispH=disp?'<div class="s4c-dok">Disponible</div>':'<div class="s4c-dno">Solo fabricacion</div>';
   var fab=disp?'':'<div class="s4c-fab">15 dias habiles</div>';
-  var matMap={'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};var mat=matMap[item.tipo]||(item.tipo?item.tipo.replace(/_/g,' '):'');
+  var displayName=item.label||item.color;
+  var displaySub=item.detalle||item.material||'';
   var bCls=disp?'s4c-ag s4c-ag-ok':'s4c-ag s4c-ag-enc';
-  d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'">'+dispH+'<div class="s4c-pre"><div class="s4c-pv">'+pFmt+'</div></div></div><div class="s4c-info"><div class="s4c-n">'+item.color+'</div><div class="s4c-mat">'+mat+'</div>'+fab+'<div class="s4c-btns"><button class="'+bCls+'" data-added="0">+ Agregar</button><button class="s4c-ver">Ver foto</button></div></div>';
-  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();if(typeof track==='function')track('s4_ver_foto',{tipo:item.tipo,color:item.color,button_name:'s4_ver_foto',location:'s4'});s4Ver(item.url,item.color,mat);};
-  d.querySelector('[data-added]').onclick=function(e){e.stopPropagation();var btn=e.currentTarget;if(btn.getAttribute('data-added')==='1'){btn.setAttribute('data-added','0');btn.className='s4c-ag '+(disp?'s4c-ag-ok':'s4c-ag-enc');btn.textContent='+ Agregar';d.classList.remove('sel');s4RemoveItem(item,precio);}else{btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';d.classList.add('sel');if(typeof track==='function')track('s4_agregar_producto',{tipo:item.tipo,color:item.color,button_name:'s4_agregar_'+item.tipo,location:'s4'});s4AddItem(item,precio);}};
+  d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'">'+dispH+'<div class="s4c-pre"><div class="s4c-pv">'+pFmt+'</div></div></div><div class="s4c-info"><div class="s4c-n">'+displayName+'</div><div class="s4c-mat">'+displaySub+'</div>'+fab+'<div class="s4c-btns"><button class="'+bCls+'" data-added="0">+ Agregar</button><button class="s4c-ver">Ver foto</button></div></div>';
+  d.querySelector('.s4c-ver').onclick=function(e){e.stopPropagation();s4Ver(item.url,displayName,displaySub);};
+  d.querySelector('[data-added]').onclick=function(e){e.stopPropagation();var btn=e.currentTarget;if(btn.getAttribute('data-added')==='1'){btn.setAttribute('data-added','0');btn.className='s4c-ag '+(disp?'s4c-ag-ok':'s4c-ag-enc');btn.textContent='+ Agregar';d.classList.remove('sel');s4RemoveItem(item,precio);}else{btn.setAttribute('data-added','1');btn.className='s4c-ag s4c-ag-on';btn.textContent='Agregado';d.classList.add('sel');s4AddItem(item,precio);}};
   return d;
 }
-function s4AddItem(item,precio){s4Outfit.items.push({color:item.color,tipo:item.tipo,disponible:item.disponible,precio:precio,url:item.url});s4Outfit.total+=precio;s4UpdateTotal();}
-function s4RemoveItem(item,precio){for(var i=0;i<s4Outfit.items.length;i++){if(s4Outfit.items[i].color===item.color&&s4Outfit.items[i].tipo===item.tipo){s4Outfit.items.splice(i,1);break;}}s4Outfit.total=Math.max(0,s4Outfit.total-precio);s4UpdateTotal();}
-function s4UpdateTotal(){var tv=document.getElementById('s4Total');var ts=document.getElementById('s4TotalSub');var btn=document.getElementById('s4CotBtn');if(tv)tv.textContent='$'+s4Outfit.total.toLocaleString('es-CO');var n=s4Outfit.items.length;if(ts)ts.textContent=n>0?(n+' '+(n===1?'item':'items')+' en tu outfit'):'Agrega algo para ver el precio';if(btn)btn.className='s4-cot '+(n>0?'s4-cot-on':'s4-cot-off');}
+function s4MakeColorCard(item){var d=document.createElement('div');d.className='s4c';d.style.cursor='pointer';d.innerHTML='<div class="s4c-img"><img src="'+item.url+'" loading="eager" onerror="this.style.display=\'none\'"><div class="s4c-dok">Ver colección</div></div><div class="s4c-info"><div class="s4c-n">'+item.label+'</div><div class="s4c-mat">'+item.material+'</div><div style="margin-top:8px"><span style="color:#C9A84C;font-size:13px;border:1px solid rgba(201,168,76,0.4);border-radius:16px;padding:5px 14px">Ver estilos →</span></div></div>';d.onclick=function(){if(window.state)window.state.color=item.color;else window.state={color:item.color};s4BuildGrid(S4_DATA);};return d;}
+function vSaveState(){try{var st=window.state||{};localStorage.setItem('vinaga_state',JSON.stringify({cat:st.cat,color:st.color,ocasion:st.ocasion}));}catch(e){}}
+function s4AddItem(item,precio){s4Outfit.items.push({color:item.color,tipo:item.tipo,disponible:item.disponible,precio:precio,url:item.url,label:item.label||item.color,detalle:item.detalle||item.material||''});s4Outfit.total+=precio;s4UpdateTotal();vSaveState();var _ev={currency:'COP',value:precio,items:[{item_id:item.tipo+'_'+(item.color||''),item_name:item.label||item.color,item_category:item.tipo,price:precio}]};if(typeof gtag==='function')gtag('event','add_to_cart',_ev);if(typeof fbq==='function')fbq('track','AddToCart',{value:precio,currency:'COP',content_name:item.label||item.color,content_category:item.tipo});}
+function s4RemoveItem(item,precio){for(var i=0;i<s4Outfit.items.length;i++){if(s4Outfit.items[i].color===item.color&&s4Outfit.items[i].tipo===item.tipo){s4Outfit.items.splice(i,1);break;}}s4Outfit.total=Math.max(0,s4Outfit.total-precio);s4UpdateTotal();if(typeof gtag==='function')gtag('event','remove_from_cart',{currency:'COP',value:precio,items:[{item_id:item.tipo+'_'+(item.color||''),item_name:item.label||item.color,item_category:item.tipo,price:precio}]});}
+function s4UpdateTotal(){
+  var tv=document.getElementById('s4Total');var ts=document.getElementById('s4TotalSub');var btn=document.getElementById('s4CotBtn');
+  if(tv)tv.textContent='$'+s4Outfit.total.toLocaleString('es-CO');
+  var n=s4Outfit.items.length;
+  if(ts)ts.textContent=n>0?(n+' '+(n===1?'item':'items')+' seleccionado'+(n===1?'':'s')):'Agrega prendas desde el catálogo';
+  if(btn)btn.className='s4-cot '+(n>0?'s4-cot-on':'s4-cot-off');
+  // Sincronizar contador flotante en S3
+  var cc=document.getElementById('s3CartCount');var ct=document.getElementById('s3CartTotal');var cb=document.getElementById('s3CartBar');var ch=document.getElementById('s3EmptyHint');
+  if(cc) cc.textContent=n>0?(n+' '+(n===1?'item':'items')+' seleccionado'+(n===1?'':'s')):'0 items seleccionados';
+  if(ct) ct.textContent='$'+s4Outfit.total.toLocaleString('es-CO');
+  if(cb) cb.style.opacity=n>0?'1':'0.45';
+  if(ch) ch.style.display=n>0?'none':'block';
+  var res=document.getElementById('s4ResumenItems');
+  if(res){
+    res.innerHTML='';
+    if(!n){res.innerHTML='<div class="s4-prox">Agrega prendas desde el catálogo para ver tu resumen</div>';return;}
+    s4Outfit.items.forEach(function(it){
+      var row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:10px;background:#0e0906;border-radius:7px;border:1px solid #2a1c0c;padding:8px';
+      row.innerHTML='<img src="'+it.url+'" style="width:54px;height:68px;object-fit:contain;border-radius:4px;background:#140d06;flex-shrink:0">'
+        +'<div style="flex:1"><div style="font-size:11px;color:#E2C97E">'+it.label+'</div>'
+        +'<div style="font-size:9px;color:#9A8B7A;margin-top:2px">'+it.detalle+'</div>'
+        +'<div style="font-size:12px;color:#C9A84C;margin-top:4px;font-weight:600">$'+it.precio.toLocaleString('es-CO')+'</div></div>';
+      res.appendChild(row);
+    });
+  }
+}
 function s4AgregarOtro(){if(!s4Outfit.items.length)return;s4Outfits.push(JSON.parse(JSON.stringify(s4Outfit)));s4Outfit={items:[],total:0};document.querySelectorAll('.s4c').forEach(function(c){c.classList.remove('sel');var b=c.querySelector('button');if(b){b.setAttribute('data-added','0');b.className=b.className.replace('s4c-ag-on','s4c-ag-ok');b.textContent='+ Agregar';}});s4UpdateTotal();s4UpdateOutfitTags();}
 function s4UpdateOutfitTags(){var div=document.getElementById('s4OutfitTags');if(!div)return;div.innerHTML='';s4Outfits.forEach(function(o,i){var t=document.createElement('div');t.className='s4-outfit-tag';t.textContent='Outfit '+(i+1)+' - '+o.items.map(function(it){return it.color;}).join(', ')+' - $'+o.total.toLocaleString('es-CO');div.appendChild(t);});}
-function s4Cotizar(){ if(!s4Outfit.items.length&&!s4Outfits.length)return; vinagaAbrirWA('completo'); }
+function s4Cotizar(){
+  if(!s4Outfit.items.length&&!s4Outfits.length)return;
+  var todos=s4Outfits.concat([s4Outfit]).filter(function(o){return o.items.length>0;});
+  var st=window.state||{};
+  var catLabel={trajes:'Trajes Lino',blazer:'Blazer y Combinados',gabanes:'Gabanes',buzos_hilo:'Buzos en Hilo',camisas:'Camisas',zapatos:'Zapatos'}[st.cat||'trajes']||(st.cat||'Trajes');
+  var msg='Hola, vengo de la asesoría VINAGA 👔\n\n';
+  msg+='📋 CATEGORÍA: '+catLabel+'\n';
+  if(st.color) msg+='🎨 Color: '+st.color.replace(/_/g,' ')+'\n';
+  if(st.ocasion) msg+='📅 Ocasión: '+st.ocasion.replace(/_/g,' ')+'\n';
+  msg+='\n';
+  todos.forEach(function(o,i){
+    if(todos.length>1) msg+='— Outfit '+(i+1)+' —\n';
+    o.items.forEach(function(it){
+      msg+='• '+it.label+(it.detalle?' ('+it.detalle+')':'')+'\n';
+      msg+='  $'+it.precio.toLocaleString('es-CO')+'\n';
+    });
+    msg+='\nTotal: $'+o.total.toLocaleString('es-CO')+'\n\n';
+  });
+  msg+='¿Me pueden ayudar con la cotización?';
+  var _leadVal=todos.reduce(function(a,o){return a+o.total;},0);
+  if(typeof gtag==='function') gtag('event','generate_lead',{currency:'COP',value:_leadVal,categoria:st.cat||'trajes'});
+  if(typeof fbq==='function') fbq('track','Lead',{value:_leadVal,currency:'COP',content_category:st.cat||'trajes'});
+  try{localStorage.removeItem('vinaga_state');}catch(e){}
+  window.open('https://wa.me/573014073086?text='+encodeURIComponent(msg),'_blank');
+}
 </script>
 </section>
 
@@ -1056,7 +1508,7 @@ function s4Cotizar(){ if(!s4Outfit.items.length&&!s4Outfits.length)return; vinag
 </div>
 
 <!-- Floating WhatsApp -->
-<a class="wa-float" href="javascript:void(0)" onclick="vinagaAbrirWA('flotante')">💬 Hablar con asesor</a>
+<a class="wa-float" href="https://wa.me/573014073086?text=Hola%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" onclick="track('whatsapp_click',{desde:'float'})">💬 Hablar con asesor</a>
 
 <!-- Exit modal -->
 <div class="modal" id="exitModal">
@@ -1064,13 +1516,19 @@ function s4Cotizar(){ if(!s4Outfit.items.length&&!s4Outfits.length)return; vinag
     <h3 class="serif">Espera un momento</h3>
     <p>¿Qué te detuvo? Tu respuesta nos ayuda a mejorar</p>
     <div class="opt-list">
-      <button class="opt" data-r="precio">Precio muy alto</button>
-      <button class="opt" data-r="tiempo">No tengo tiempo</button>
-      <button class="opt" data-r="talla">Dudas con la talla</button>
-      <button class="opt" data-r="info">Necesito más información</button>
+      <button class="opt" data-r="precio" data-wa="Hola, me interesa VINAGA pero el precio me genera dudas. ¿Pueden orientarme?">Precio muy alto</button>
+      <button class="opt" data-r="tiempo" data-wa="Hola, me interesa VINAGA pero no tengo tiempo ahora. ¿Pueden contactarme después?">No tengo tiempo</button>
+      <button class="opt" data-r="talla" data-wa="Hola, estoy en VINAGA pero tengo dudas con mi talla. ¿Me pueden ayudar?">Dudas con la talla</button>
+      <button class="opt" data-r="info" data-wa="Hola, estoy en VINAGA y necesito más información antes de decidir.">Necesito más información</button>
       <button class="opt" data-r="mirando">Solo miraba</button>
     </div>
-    <button class="btn-primary" onclick="closeExit()">Continuar asesoría</button>
+    <div id="exitModalWa" style="display:none;margin-top:12px">
+      <a id="exitWaBtn" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:#25D366;color:#fff;font-family:Jost,sans-serif;font-size:13px;font-weight:600;border:none;border-radius:9px;cursor:pointer;text-decoration:none">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablar con un asesor
+      </a>
+    </div>
+    <button class="btn-primary" style="margin-top:10px" onclick="closeExit()">Continuar asesoría</button>
   </div>
 </div>
 
@@ -1080,11 +1538,11 @@ console.log('[VINAGA] script loaded');
 /* ===== CONFIG ===== */
 const _t1 = 'patTsukb90z9D';
 const _t2 = 'CcTH.b1f01a768be11e8a42329ec621a8cbac7145d360333cf4c6036eef0f4e81c353';
-const _AT = _t1 + _t2;
+window._AT = _t1 + _t2;
 const CFG = {
   AIRTABLE_BASE: 'appNyWPAbcyRbB4E6',
   AIRTABLE_TABLE: 'tblLMKc886kXYcVAY',
-  AIRTABLE_TOKEN: _AT,
+  AIRTABLE_TOKEN: _t1 + _t2,
   SHOPIFY_SHOP: 'vinaga-1612.myshopify.com',
   SHOPIFY_TOKEN: '09d042105f7414ed33319315960c3e40',
   WA: '573014073086',
@@ -1115,82 +1573,6 @@ const state = {
   });
 })();
 
-// ============================================
-// VINAGA - Mensaje WhatsApp unificado (Tarea 1)
-// ============================================
-function vinagaAbrirWA(tipoSalida, motivoAbandono){
-  var lineas = [];
-  lineas.push('#VINAGA-APP');
-
-  var utmSource = sessionStorage.getItem('utm_source');
-  var utmMedium = sessionStorage.getItem('utm_medium');
-  var utmCampaign = sessionStorage.getItem('utm_campaign');
-  var utmContent = sessionStorage.getItem('utm_content');
-  if(utmSource) lineas.push('utm_source=' + utmSource);
-  if(utmMedium) lineas.push('utm_medium=' + utmMedium);
-  if(utmCampaign) lineas.push('utm_campaign=' + utmCampaign);
-  if(utmContent) lineas.push('utm_content=' + utmContent);
-  lineas.push('');
-
-  if(tipoSalida === 'inicio'){
-    lineas.push('Cliente prefiere asesoria directa');
-    lineas.push('(no completo el quiz de la app)');
-  } else if(tipoSalida === 'flotante'){
-    lineas.push('Cliente toco boton flotante Hablar con asesor');
-    vinagaAgregarDatosSiExisten(lineas);
-  } else if(tipoSalida === 'abandono'){
-    lineas.push('RESUMEN PARCIAL (cliente intento salir):');
-    vinagaAgregarDatosSiExisten(lineas);
-    lineas.push('');
-    lineas.push('Motivo de salida: ' + (motivoAbandono || 'no especificado'));
-  } else {
-    lineas.push('RESUMEN ASESORIA:');
-    vinagaAgregarDatosSiExisten(lineas);
-    vinagaAgregarProductosSiExisten(lineas);
-  }
-
-  var mensaje = lineas.join('\n');
-  var url = 'https://wa.me/573014073086?text=' + encodeURIComponent(mensaje);
-  console.log('[VINAGA] WA mensaje:', mensaje);
-
-  if(typeof track === 'function') track('whatsapp_click', {desde: tipoSalida, button_name:'wa_'+tipoSalida, location:tipoSalida});
-
-  window.open(url, '_blank');
-}
-
-function vinagaAgregarDatosSiExisten(lineas){
-  var st = window.state || {};
-  if(st.cat) lineas.push('Categoria: ' + st.cat);
-  if(st.ocasion) lineas.push('Ocasion: ' + st.ocasion);
-  if(st.clima) lineas.push('Clima: ' + st.clima);
-  if(st.talla && st.talla.talla) lineas.push('Talla traje: ' + st.talla.talla);
-  if(st.talla && st.talla.camisa) lineas.push('Talla camisa: ' + st.talla.camisa);
-  if(st.zapato && st.zapato.eu) lineas.push('Talla zapato: EU ' + st.zapato.eu);
-  if(st.screen) lineas.push('Ultima pantalla: ' + st.screen);
-}
-
-function vinagaAgregarProductosSiExisten(lineas){
-  if(typeof s4Outfit === 'undefined' && typeof s4Outfits === 'undefined') return;
-  var todos = (typeof s4Outfits !== 'undefined' ? s4Outfits : []).concat(
-    (typeof s4Outfit !== 'undefined' ? [s4Outfit] : [])
-  ).filter(function(o){ return o && o.items && o.items.length > 0; });
-  if(todos.length === 0) return;
-  var mMap = {'traje_lino_liviano':'Lino Liviano','traje_soho':'Pano Soho','CHALECO':'Chaleco','CAMISA':'Camisa','BUZO_EN_HILO':'Buzo en Hilo','CHAQUETA':'Buzo Capota','BLAZER':'Blazer','ZAPATO':'Cuero','ZAPATO_ITALIANO':'Cuero Italiano','TENIS_BILBAO':'Tenis','GABAN_MARINERO':'Gaban Marinero','GABAN_TIPO_BLAZER':'Gaban Tipo Blazer','GABAN_MURCIELAGO':'Gaban Murcielago','GABAN_ROMEO':'Gaban Romeo','KIT_DE_CORBATA':'Corbata','ACCESORIO':'Accesorio'};
-  lineas.push('');
-  lineas.push('Productos seleccionados:');
-  var subtotalTotal = 0;
-  todos.forEach(function(o, i){
-    if(todos.length > 1) lineas.push('Outfit ' + (i+1) + ':');
-    o.items.forEach(function(it){
-      var mat = mMap[it.tipo] || (it.tipo ? it.tipo.replace(/_/g,' ') : '');
-      lineas.push('- [' + mat + '] ' + it.color + ' $' + it.precio.toLocaleString('es-CO'));
-      subtotalTotal += it.precio;
-    });
-  });
-  lineas.push('');
-  lineas.push('Subtotal: $' + subtotalTotal.toLocaleString('es-CO'));
-}
-
 /* ===== Analytics: Umami + console ===== */
 function track(ev, data){
   console.log('%c[VINAGA]','color:#C9A84C;font-weight:bold',ev,data||'');
@@ -1204,12 +1586,12 @@ function track(ev, data){
 /* ===== S1 por categoría ===== */
 const S1_BY_CAT = {
   trajes: {
-    title:'¿Qué color de traje buscas?', sub:'Elige el color y armamos el look ideal para ti',
+    title:'¿Para qué ocasión lo buscas?', sub:'Cuéntanos y armamos el look ideal para ti',
     opts:[
       {v:'grado',    label:'Grado',           sub:'Ceremonia · Fotos memorables', badge:'MÁS PEDIDO', video:'/videos/grado.mp4'},
       {v:'boda',     label:'Boda',            sub:'Novio · Padrino · Invitado', video:'/videos/boda.mp4'},
-      {v:'ejecutivo',  label:'Trabajo',         sub:'Profesional · Ejecutivo', video:'/videos/trabajo.mp4'},
-      {v:'ejecutivo',   label:'Evento especial', sub:'Gala · Cena · Celebración', video:'/videos/evento.mp4'},
+      {v:'trabajo',  label:'Trabajo',         sub:'Profesional · Ejecutivo', video:'/videos/trabajo.mp4'},
+      {v:'evento',   label:'Evento especial', sub:'Gala · Cena · Celebración', video:'/videos/evento.mp4'},
     ]
   },
   blazer: {
@@ -1217,15 +1599,14 @@ const S1_BY_CAT = {
     opts:[
       {v:'formal',  label:'Formal',  sub:'Elegante · Estructurado'},
       {v:'casual',  label:'Casual',  sub:'Relajado · Versátil'},
-      {v:'ejecutivo', label:'Trabajo', sub:'Profesional · Ejecutivo'},
+      {v:'trabajo', label:'Trabajo', sub:'Profesional · Ejecutivo'},
     ]
   },
   gabanes: {
     title:'¿Qué estilo de gabán?', sub:'Elige tu corte',
     opts:[
-      {v:'cuello_blazer', label:'Cuello blazer', sub:'Clásico · Formal'},
-      {v:'marinero',      label:'Marinero',      sub:'Doble botonadura'},
-      {v:'cuello_alto',   label:'Cuello alto',   sub:'Abrigado · Moderno'},
+      {v:'tipo_blazer', label:'Tipo Blazer', sub:'Clásico · Formal'},
+      {v:'marinero',    label:'Marinero',    sub:'Doble botonadura · Cruzado'},
     ]
   },
 };
@@ -1247,14 +1628,14 @@ function renderS1(){
 
 /* ===== Nav ===== */
 const screens = ['s0','s1','s2','s3','s4','s5','s6','s-zapatos'];
-const SKIP_S1 = ['blazer','accesorios','camisas','buzos_capota','zapatos'];
+const SKIP_S1 = ['blazer','buzos_hilo','camisas','buzos_capota','zapatos'];
 function nav(id){
   // Zapatos: ruta especial, salta S1/S2/S3 → s-zapatos
   if(id==='s1' && state.cat==='zapatos'){ return nav('s-zapatos'); }
   // Skip S1 para categorías sin opciones
   if(id==='s1' && SKIP_S1.includes(state.cat)){ return nav('s3'); }
   // S2 skip (ya eliminada del flujo)
-  // s2 se muestra normalmente para trajes
+  if(id==='s2'){ return nav('s3'); }
   if(id==='s1') renderS1();
   if(id==='s-zapatos') renderZapatos();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -1275,20 +1656,15 @@ function updateProgress(){
     s.classList.toggle('active', i <= Math.max(0,idx-1));
   });
 }
-function goBack(){
-  const idx = screens.indexOf(state.screen);
-  console.log('[VINAGA] goBack from',state.screen,'idx',idx);
-  if(idx>0) nav(screens[idx-1]);
-}
+function goBack(){ /* controlado por NAV FIX */ }
 window.goBack = goBack;
-// backBtn onclick manejado por navfix
 
 /* ===== S0: bind handlers a cards estáticas ===== */
 document.querySelectorAll('#s0 .card').forEach(c=>{
   c.addEventListener('click',()=>{
     var m=(c.getAttribute('onclick')||'').match(/nav\(['"](.+?)['"]/);
     if(m) state.cat=m[1];
-    track('categoria_seleccionada',{cat:state.cat, button_name:'s0_cat_'+state.cat, location:'s0'});
+    track('categoria_seleccionada',{cat:state.cat});
     nav('s1');
   });
 });
@@ -1296,7 +1672,8 @@ document.querySelectorAll('#s0grid video').forEach(v=>{
   v.addEventListener('loadeddata',()=>v.classList.add('loaded'));
   v.addEventListener('error',()=>v.style.display='none');
 });
-document.getElementById('waDirect0').addEventListener('click', function(e){ e.preventDefault(); vinagaAbrirWA('inicio'); });
+document.getElementById('waDirect0').href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent('Hola, quiero asesoría de moda VINAGA')}`;
+document.getElementById('waDirect0').addEventListener('click',()=>track('whatsapp_click',{desde:'s0'}));
 
 /* ===== S1/S2 ===== */
 document.querySelectorAll('#s1 .opt').forEach(o=>{
@@ -1414,7 +1791,7 @@ function renderZapatos(){
       document.getElementById('szEU').textContent = eu;
       document.getElementById('szUS').textContent = row.us;
       document.getElementById('szCM').textContent = row.cm+' cm de pie';
-      track('zapato_talla',{eu,us:row.us, button_name:'s_zapatos_'+eu, location:'s-zapatos'});
+      track('zapato_talla',{eu,us:row.us});
     });
   });
   // Scroll to active
@@ -1615,7 +1992,7 @@ function updateTotal(){
   document.getElementById('totalAmount').textContent = '$'+total.toLocaleString('es-CO');
 }
 document.getElementById('btnContinuar').onclick = ()=>{
-  if(state.screen==='s5'){ track('s5_continuar',{button_name:'s5_continuar',location:'s5'}); nav('s6'); }
+  if(state.screen==='s5') nav('s6');
 };
 
 /* ===== S6 Resumen ===== */
@@ -1666,10 +2043,14 @@ function buildResumenText(){
   return txt;
 }
 document.getElementById('btnOutfit').onclick = ()=>{
-  track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent, button_name:'s6_contactar_asesor', location:'s6'});
-  vinagaAbrirWA('completo');
+  track('outfit_confirmado',{total:document.getElementById('totalAmount').textContent});
+  const url = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
+  window.open(url,'_blank');
 };
-document.getElementById('btnWa').onclick = function(e){ e.preventDefault(); vinagaAbrirWA('completo'); };
+document.getElementById('btnWa').onclick = e=>{
+  track('whatsapp_click',{desde:'s6'});
+  e.currentTarget.href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent(buildResumenText())}`;
+};
 
 /* ===== Exit intent ===== */
 let exitShown = false;
@@ -1680,12 +2061,19 @@ document.addEventListener('mouseleave',e=>{
     track('exit_intent',{pantalla:state.screen});
   }
 });
-var _motivoMap = {precio:'precio_alto', tiempo:'sin_tiempo', talla:'dudas_talla', info:'mas_info', mirando:'solo_miraba'};
 document.querySelectorAll('#exitModal .opt').forEach(o=>{
   o.onclick = ()=>{
-    track('exit_razon',{razon:o.dataset.r, button_name:'modal_abandono_'+(_motivoMap[o.dataset.r]||o.dataset.r), location:'modal_abandono'});
-    closeExit();
-    vinagaAbrirWA('abandono', _motivoMap[o.dataset.r] || o.dataset.r);
+    track('exit_razon',{razon:o.dataset.r});
+    var waMsg=o.dataset.wa;
+    var waDiv=document.getElementById('exitModalWa');
+    var waBtn=document.getElementById('exitWaBtn');
+    if(waMsg&&waDiv&&waBtn){
+      waBtn.href='https://wa.me/573014073086?text='+encodeURIComponent(waMsg);
+      waDiv.style.display='block';
+    } else if(waDiv){
+      waDiv.style.display='none';
+      closeExit();
+    }
   };
 });
 function closeExit(){document.getElementById('exitModal').classList.remove('show')}
@@ -1695,7 +2083,7 @@ window.VINAGA = {state, nav, goBack, track, loadProductos, renderColores, render
 window.state = state;
 window.goScreen = nav;
 window.nav = function(cat){
-  var cats = ['trajes','blazer','gabanes','accesorios','camisas','zapatos','buzos_capota'];
+  var cats = ['trajes','blazer','gabanes','buzos_hilo','camisas','zapatos','buzos_capota'];
   if(cats.includes(cat)){ state.cat=cat; nav('s1'); }
   else { nav(cat); }
 };
@@ -1715,10 +2103,12 @@ document.querySelectorAll('#s0 .card').forEach(function(btn){
     nav('s1');
   });
 });
-// backBtn manejado por nav fix
+/* back controlado por handler unificado al final */
 </script>
 
-<!-- s1Continuar y s3Continuar definidas dentro del NAV FIX -->
+<script>
+/* s3Continuar redefinida arriba en S3 — este bloque queda vacío */
+</script>
 <section class="screen" id="s6">
 <style>.s6-wrap{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:24px 16px}.s6-card{background:#140d06;border:0.5px solid #3a2d20;border-radius:14px;padding:24px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}.s6-titulo{font-family:Georgia,serif;font-size:26px;color:#C9A84C;text-align:center;letter-spacing:2px}.s6-sub{font-size:10px;color:#9A8B7A;text-align:center;letter-spacing:1.5px;margin-top:-6px}.s6-div{height:0.5px;background:#2a1c0c}.s6-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}.s6-key{font-size:10px;color:#9A8B7A;letter-spacing:.5px}.s6-val{font-size:13px;color:#E2C97E;font-weight:500}.s6-nota{background:#1a1007;border-left:2px solid #C9A84C44;padding:10px 12px;border-radius:0 8px 8px 0;font-size:10px;color:#9A8B7A;line-height:1.6}.s6-nota b{color:#C9A84C;font-weight:400;display:block;margin-bottom:2px}.s6-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#25D366;color:#fff;font-family:Jost,sans-serif;font-size:13px;font-weight:600;border:none;border-radius:9px;cursor:pointer;letter-spacing:.5px;text-decoration:none}.s6-wa svg{width:18px;height:18px;fill:#fff;flex-shrink:0}.s6-back{width:100%;padding:11px;background:transparent;border:0.5px solid #3a2d20;border-radius:9px;color:#9A8B7A;font-family:Jost,sans-serif;font-size:12px;cursor:pointer}.s6-tiempo{font-size:9px;color:#5a4a36;text-align:center}</style>
 <div class="s6-wrap"><div class="s6-card">
@@ -1735,7 +2125,7 @@ document.querySelectorAll('#s0 .card').forEach(function(btn){
   <div class="s6-div"></div>
   <div class="s6-nota"><b>Que pasa ahora?</b>Nuestro asesor recibe este resumen y te contacta para confirmar tu talla.</div>
   <a id="s6BtnWa" class="s6-wa" href="javascript:void(0)" target="_blank"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Contactar asesor VINAGA</a>
-  <button class="s6-back" onclick="if(typeof track==='function')track('back_s6',{button_name:'back_s6',location:'s6'});showScreen('s4')">Volver</button>
+  <button class="s6-back" onclick="showScreen('s4')">Volver</button>
   <div class="s6-tiempo" id="s6Tiempo"></div>
 </div></div>
 </section>
@@ -1758,8 +2148,7 @@ function s6Mostrar(){
   document.getElementById('s6Zap').textContent=zap.eu?'EU '+zap.eu:'-';
   if(window._appStart){var t=Math.floor((Date.now()-window._appStart)/1000);document.getElementById('s6Tiempo').textContent='Tiempo: '+Math.floor(t/60)+'m '+(t%60)+'s';}
   var msg='Hola VINAGA! Acabe mi asesoria:%0A%0A- Categoria: '+cat+'%0A'+(color.color?'- Color: '+color.color+'%0A':'')+(color.tela?'- Tela: '+color.tela+'%0A':'')+'- Talla: '+(talla.talla||'-')+'%0A- Ajuste: '+(fits[talla.fit]||'-')+'%0A- Camisa: '+(talla.camisa||'-')+'%0A'+(zap.eu?'- Zapato EU: '+zap.eu+'%0A':'')+'%0ASin ocasión especial';
-  document.getElementById('s6BtnWa').href='javascript:void(0)';
-  document.getElementById('s6BtnWa').onclick=function(e){ e.preventDefault(); vinagaAbrirWA('completo'); };
+  document.getElementById('s6BtnWa').href='https://wa.me/573014073086?text='+msg;
   if(typeof trackWhatsApp==='function')trackWhatsApp({cat:st.cat||'',talla:talla.talla||''});
 }
 </script>
@@ -1771,27 +2160,20 @@ function s6Mostrar(){
   if(cfg) window._AT=cfg.dataset.t1+cfg.dataset.t2;
 
   var S1_CATS={
-    trajes:{title:'¿Qué color de traje buscas?',sub:'Elige el color y armamos el look ideal para ti',opts:[
-      {v:'hero',label:'Negro',           sub:'Clásico · Elegante',        video:'/videos/traje_negro.mp4'},
-      {v:'hero',label:'Azul Oscuro',     sub:'Ejecutivo · Formal',        video:'/videos/traje_azul_oscuro.mp4'},
-      {v:'hero',label:'Gris Oscuro',     sub:'Versátil · Sofisticado',    video:'/videos/traje_gris_oscuro.mp4'},
-      {v:'hero',label:'Azul Cobalto',    sub:'Moderno · Dinámico',        video:'/videos/traje_azul_cobalto.mp4'},
-      {v:'hero',label:'Azul Celeste',    sub:'Fresco · Juvenil',          video:'/videos/traje_azul_celeste.mp4'},
-      {v:'hero',label:'Vinotinto',       sub:'Elegante · Distintivo',     video:'/videos/traje_vinotinto.mp4'},
-      {v:'hero',label:'Verde Oscuro',    sub:'Original · Sofisticado',    video:'/videos/traje_verde_oscuro.mp4'},
-      {v:'hero',label:'Verde Oliva',     sub:'Natural · Moderno',         video:'/videos/traje_verde_oliva.mp4'},
-      {v:'hero',label:'Verde Esmeralda', sub:'Audaz · Elegante',          video:'/videos/traje_verde_esmeralda.mp4'},
-      {v:'hero',label:'Beige',           sub:'Casual · Moderno',          video:'/videos/traje_beige.mp4'}
+    trajes:{title:'Cul es la ocasin?',sub:'Cuéntanos y armamos el look ideal para ti',opts:[
+      {v:'grado',label:'Grado',sub:'Ceremonia  Fotos memorables',badge:'MS PEDIDO',video:'/videos/grado.mp4'},
+      {v:'boda',label:'Boda',sub:'Novio  Padrino  Invitado',video:'/videos/boda.mp4'},
+      {v:'trabajo',label:'Trabajo',sub:'Profesional  Ejecutivo',video:'/videos/trabajo.mp4'},
+      {v:'evento',label:'Evento especial',sub:'Gala  Cena  Celebracin',video:'/videos/evento.mp4'}
     ]},
     blazer:{title:'Cul es el estilo?',sub:'Elegimos el corte',opts:[
       {v:'formal',label:'Formal',sub:'Elegante  Estructurado',video:'/videos/formal.mp4'},
       {v:'casual',label:'Casual',sub:'Moderno  Relajado',video:'/videos/casual.mp4'},
       {v:'oficina',label:'Oficina',sub:'Profesional  Ejecutivo',video:'/videos/oficina.mp4'}
     ]},
-    gabanes:{title:'Qu estilo de gabn?',sub:'Elegimos el modelo',opts:[
-      {v:'cuello_blazer',label:'Cuello blazer',sub:'Clsico  Refinado',video:'/videos/cuello_blazer.mp4'},
-      {v:'marinero',label:'Marinero',sub:'Doble botonadura',video:'/videos/marinero.mp4'},
-      {v:'cuello_alto',label:'Cuello alto',sub:'Moderno  Abrigado',video:'/videos/cuello_alto.mp4'}
+    gabanes:{title:'¿Qué estilo de gabán?',sub:'Elige tu corte',opts:[
+      {v:'tipo_blazer',label:'Tipo Blazer',sub:'Clásico · Formal',video:'/videos/gabanes.mp4'},
+      {v:'marinero',label:'Marinero',sub:'Doble botonadura · Cruzado',video:'/videos/marinero.mp4'}
     ]}
   };
   var SKIP_S1=['buzos_hilo','camisas','buzos_capota'];
@@ -1806,10 +2188,10 @@ function s6Mostrar(){
   }
 
   function renderS1Fix(cat){if(!window.state)window.state={};window.state.cat=cat;
-    if(cat==='zapatos'){if(!window.state)window.state={};window.state.cat='zapatos';if(typeof renderZapatos==='function')renderZapatos();showScreen('s-zapatos');return;}
-    if(cat==='blazer'||cat==='trajes'){showScreen('s3');return;}if(cat==='accesorios'){showScreen('s4');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s3');return;}
+    if(cat==='zapatos'){if(!window.state)window.state={};window.state.cat='zapatos';showScreen('s3');return;}
+    if(cat==='blazer'||cat==='buzos_hilo'||cat==='buzos_capota'||cat==='camisas'||cat==='accesorios'){showScreen('s3');return;}if(SKIP_S1.indexOf(cat)>=0){showScreen('s2');return;}
     var cfg2=S1_CATS[cat];
-    if(!cfg2){showScreen('s3');return;}
+    if(!cfg2){showScreen('s2');return;}
     var titleEl=document.getElementById('s1Title');
     var subEl=document.getElementById('s1Sub');
     var grid=document.getElementById('s1Grid');
@@ -1828,26 +2210,46 @@ function s6Mostrar(){
         btn.querySelector('video').style.pointerEvents='none';
         btn.addEventListener('click',function(){
           if(window.state) window.state.ocasion=opt.v;
-          if(window.state&&window.state.cat==='trajes'){
-            window.state.color=opt.label;
-            // Marcar card seleccionada y activar CONTINUAR
-            grid.querySelectorAll('.card').forEach(function(c){c.style.outline='none';});
-            btn.style.outline='2px solid #C9A84C';
-            var bc=document.getElementById('s1ContinuarBtn');
-            if(bc){bc.style.opacity='1';bc.style.pointerEvents='auto';}
-            return;
-          }
-          if(typeof nav==='function'){nav((window.state&&window.state.cat==='gabanes')?'s3':'s2');}else{showScreen((window.state&&window.state.cat==='gabanes')?'s3':'s2');}
+          if(typeof nav==='function'){nav('s2');}else{showScreen('s2');}
         });
         grid.appendChild(btn);
       });
     }
     
-      // Cards extra eliminadas: S1 ahora muestra colores de traje
+      // Cards extra: casual + explorar — solo para trajes
+      if(cat==='trajes'){
+        var cCard=document.createElement('div');
+        cCard.className='card';
+        cCard.innerHTML='<video autoplay muted loop playsinline src="/videos/casual.mp4" style="pointer-events:none"></video><div class="card-label">Casual</div><div class="card-sub">Traje informal con tenis</div>';
+        cCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='casual';showScreen('s2');};
+        grid.appendChild(cCard);
+        var eCard=document.createElement('div');
+        eCard.className='card';
+        eCard.innerHTML='<video autoplay muted loop playsinline src="/videos/explorar.mp4" style="pointer-events:none"></video><div class="card-label">Para uso diario</div><div class="card-sub">Sin ocasión especial</div>';
+        eCard.onclick=function(){if(!window.state)window.state={};window.state.ocasion='hero';showScreen('s2');};
+        grid.appendChild(eCard);
+      }
     showScreen('s1');
   }
 
   document.addEventListener('DOMContentLoaded',function(){
+    // Restaurar sesión guardada
+    if(window._restoredState){
+      var rs=window._restoredState;
+      if(!window.state) window.state={};
+      if(rs.cat) window.state.cat=rs.cat;
+      if(rs.color) window.state.color=rs.color;
+      if(rs.ocasion) window.state.ocasion=rs.ocasion;
+      if(rs.cat&&rs.cat!=='trajes'){
+        // Mostrar banner de sesión restaurada
+        var banner=document.createElement('div');
+        banner.style.cssText='position:fixed;top:0;left:0;right:0;background:#C9A84C;color:#1C1208;font-size:12px;font-weight:600;text-align:center;padding:8px;z-index:9999;cursor:pointer;letter-spacing:.3px';
+        banner.textContent='Continuar donde lo dejaste: '+rs.cat.replace(/_/g,' ')+' →';
+        banner.onclick=function(){document.body.removeChild(banner);renderS1Fix(rs.cat);};
+        setTimeout(function(){if(document.body.contains(banner))document.body.removeChild(banner);},6000);
+        document.body.appendChild(banner);
+      }
+    }
     document.querySelectorAll('.card video').forEach(function(v){v.style.pointerEvents='none';});
     document.querySelectorAll('#s0 .card').forEach(function(btn){
       btn.addEventListener('click',function(){
@@ -1855,76 +2257,41 @@ function s6Mostrar(){
         if(!m) return;
         var cat=m[1];
         if(window.state) window.state.cat=cat; else window.state={cat:cat};
+        if(typeof trackCategoria==='function') trackCategoria(cat);
+        if(typeof fbq==='function') fbq('trackCustom','SelectCategoria',{categoria:cat});
+        vSaveState&&vSaveState();
         renderS1Fix(cat);
       });
     });
-    var bkBtn=document.getElementById('backBtn');
-    if(bkBtn){
-      bkBtn.onclick=function(){
-  var cur=document.querySelector('.screen.active');
-  if(!cur)return;
-  var id=cur.id;
-  var cat=(window.state&&window.state.cat)||'';
-  var skipS1=['blazer','camisas','buzos_hilo','buzos_capota','accesorios'];
-  var dest;
-  if(id==='s4') dest=(cat==='zapatos')?'s-zapatos':(cat==='accesorios')?'s0':(cat==='trajes')?'s1':'s3';
-  else if(id==='s3') dest=(skipS1.indexOf(cat)>=0||cat==='trajes')?'s0':(cat==='gabanes')?'s1':'s2';
-  else if(id==='s2') dest='s1';
-  else if(id==='s1') dest=(cat==='trajes')?'s3':'s0';
-  else if(id==='s-zapatos') dest='s0';
-  else if(id==='s6') dest='s4';
-  else dest='s0';
-  if(typeof track==='function') track('back_button',{desde:id, hacia:dest, button_name:'back_'+id, location:id});
-  if(dest==='s1' && cat==='trajes'){mostrarColoresS1();return;}
-  if(dest==='s1' && cat==='gabanes'){renderS1Fix('gabanes');return;}
-  showScreen(dest);
-};
-    }
+    /* back manejado por script externo */
   });
-
-  // ── Mostrar pantalla de colores (S1) desde S3 ──
-  function mostrarColoresS1(){
-    var cfg2=S1_CATS['trajes'];
-    if(!cfg2) return;
-    var titleEl=document.getElementById('s1Title');
-    var subEl=document.getElementById('s1Sub');
-    var grid=document.getElementById('s1Grid');
-    if(titleEl) titleEl.textContent=cfg2.title;
-    if(subEl) subEl.textContent=cfg2.sub;
-    if(grid){
-      grid.innerHTML='';
-      cfg2.opts.forEach(function(opt){
-        var card=document.createElement('button');
-        card.className='card';
-        card.innerHTML=
-          '<video autoplay loop muted playsinline src="'+opt.video+'" style="pointer-events:none"></video>'+
-          '<span class="card-label">'+opt.label+'</span>'+
-          '<span class="card-sub">'+opt.sub+'</span>';
-        card.addEventListener('click',function(){
-          if(window.state) window.state.color=opt.label;
-          if(typeof track==='function') track('s1_color_click',{button_name:'s1_color_'+opt.label,color:opt.label,location:'s1'});
-          if(typeof s4Render==='function') s4Render();
-          showScreen('s4');
-        });
-        grid.appendChild(card);
-      });
-    }
-    showScreen('s1');
-  }
-
-  // ── Botón CONTINUAR talla (S3) → colores (S1) ──
-  window.s3Continuar=function(){
-    if(typeof track==='function') track('s3_continuar',{button_name:'s3_continuar',location:'s3'});
-    if(typeof s3Actualizar==='function') s3Actualizar();
-    if(window.state&&window.state.cat==='trajes'){mostrarColoresS1();return;}
-    if(typeof s4Render==='function') s4Render();
-    showScreen('s4');
-  };
-
 })();
 /* ===== FIN VINAGA NAV FIX ===== */
 </script>
-
+<!-- back handler unificado -->
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('backBtn');
+  if(!btn) return;
+  btn.onclick=function(){
+    var cur=document.querySelector('.screen.active');
+    if(!cur) return;
+    var id=cur.id;
+    var dest;
+    if(id==='s4') dest='s3';
+    else if(id==='s3') dest='s2';
+    else if(id==='s2') dest='s1';
+    else if(id==='s1') dest='s0';
+    else dest='s0';
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+    var el=document.getElementById(dest);
+    if(el){el.classList.add('active');window.scrollTo(0,0);}
+    btn.classList.toggle('hidden', dest==='s0');
+    if(dest==='s3') s3RenderCatalogo();
+    if(dest==='s2') s2RenderColores();
+  };
+});
+</script>
 
 
 
@@ -1950,5 +2317,109 @@ function s4Ver(url,color,mat){
   document.body.appendChild(o);
 }
 </script>
+
+<!-- ===== VINAGA URL ROUTER ===== -->
+<script>
+(function(){
+  var SCREENS=['s0','s1','s2','s3','s4'];
+
+  function getPath(){
+    var st=window.state||{};
+    var cat=(st.cat||'trajes').toLowerCase();
+    var color=(st.color||'').toLowerCase().replace(/_/g,'-');
+    var sc=document.querySelector('.screen.active');
+    var id=sc?sc.id:'s0';
+    if(id==='s0') return '/';
+    if(id==='s1') return '/'+cat;
+    if(id==='s2') return '/'+cat+'/colores';
+    if(id==='s3') return color?'/'+cat+'/colores/'+color:'/'+cat+'/colores';
+    if(id==='s4') return color?'/'+cat+'/colores/'+color+'/resumen':'/'+cat+'/colores';
+    return '/';
+  }
+
+  function pushNav(id){
+    var st=window.state||{};
+    var cat=(st.cat||'trajes').toLowerCase();
+    var color=(st.color||'').toLowerCase().replace(/_/g,'-');
+    // S3 sin color no debe existir — redirigir a S2 (salvo categorías sin color picker)
+    var noPicker=(cat==='blazer'||cat==='gabanes'||cat==='buzos_hilo'||cat==='buzos_capota'||cat==='camisas'||cat==='zapatos'||cat==='accesorios');
+    if(id==='s3'&&!color&&!noPicker){
+      vinagoIr('s2');
+      setTimeout(function(){typeof s2RenderColores==='function'&&s2RenderColores();},50);
+      return;
+    }
+    var url;
+    if(id==='s0') url='/';
+    else if(id==='s1') url='/'+cat;
+    else if(id==='s2') url='/'+cat+'/colores';
+    else if(id==='s3'&&noPicker) url='/'+cat+'/catalogo';
+    else if(id==='s3') url='/'+cat+'/colores/'+color;
+    else if(id==='s4') url='/'+cat+'/colores/'+(color||'')+'/resumen';
+    else return;
+    history.pushState({screen:id},'',url);
+    var _catLabel={trajes:'Trajes Lino',blazer:'Blazer y Combinados',gabanes:'Gabanes',buzos_hilo:'Buzos en Hilo',buzos_capota:'Buzos de Capota',camisas:'Camisas',zapatos:'Zapatos',accesorios:'Accesorios'};
+    var _catDesc={trajes:'Trajes de lino en múltiples colores. Elige tu look y cotiza al instante.',blazer:'Blazer y trajes combinados. Tres opciones de precio para tu estilo.',gabanes:'Gabanes tipo blazer y marinero en paño. Estilo y abrigo para cada ocasión.',buzos_hilo:'Buzos en hilo cuello medio. Colores disponibles para combinar.',buzos_capota:'Buzos de capota. Comodidad y estilo casual.',camisas:'Camisas slim fit manga larga. Algodón en múltiples colores.',zapatos:'Zapatos de cuero artesanal. Hebillas, Chelsea y más estilos.',accesorios:'Kits de corbata, pañuelo, gemelos y pasador. El detalle que completa el look.'};
+    var _stepLabel={s0:'Inicio',s1:'Ocasión',s2:'Colores',s3:'Catálogo',s4:'Resumen'};
+    var _colorLabel=color?color.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}):'';
+    var _title=id==='s0'?'VINAGA · Asesoría de Moda Masculina':'VINAGA · '+(_catLabel[cat]||cat)+(id==='s3'&&_colorLabel?' · '+_colorLabel:id==='s4'?' · Resumen':'');
+    var _desc=id==='s0'?'Asesoría personalizada de moda masculina. Trajes, gabanes, accesorios y más. Elige tu look y cotiza al instante.':(_catDesc[cat]||'Asesoría de moda masculina VINAGA.');
+    // Actualizar title y meta description dinámicamente
+    document.title=_title;
+    var _metaDesc=document.querySelector('meta[name="description"]');
+    if(_metaDesc) _metaDesc.setAttribute('content',_desc);
+    var _ogTitle=document.querySelector('meta[property="og:title"]');
+    if(_ogTitle) _ogTitle.setAttribute('content',_title);
+    var _ogDesc=document.querySelector('meta[property="og:description"]');
+    if(_ogDesc) _ogDesc.setAttribute('content',_desc);
+    var _ogUrl=document.querySelector('meta[property="og:url"]');
+    if(_ogUrl) _ogUrl.setAttribute('content',location.origin+url);
+    var _canon=document.querySelector('link[rel="canonical"]');
+    if(_canon) _canon.setAttribute('href',location.origin+url);
+    if(typeof gtag==='function'){
+      gtag('event','page_view',{page_location:location.origin+url,page_title:_title});
+      gtag('event','screen_view',{screen_name:_title});
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    SCREENS.forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el) return;
+      new MutationObserver(function(){
+        if(el.classList.contains('active')) pushNav(id);
+      }).observe(el,{attributes:true,attributeFilter:['class']});
+    });
+
+    // Restaurar pantalla desde URL al cargar
+    var path=location.pathname.replace(/\/$/,'');
+    var parts=path.split('/').filter(Boolean);
+    // /trajes/catalogo/negro/resumen → s4
+    // /trajes/catalogo/negro → s3
+    // /trajes/catalogo → s3 sin color
+    // /trajes/colores → s2
+    // /trajes → s1
+    if(parts.length>=4&&parts[1]==='colores'&&parts[3]==='resumen'){
+      if(!window.state) window.state={};
+      window.state.cat=parts[0];
+      window.state.color=parts[2].replace(/-/g,'_');
+      vinagoIr&&vinagoIr('s4');
+    } else if(parts.length>=3&&parts[1]==='colores'&&parts[2]){
+      if(!window.state) window.state={};
+      window.state.cat=parts[0];
+      window.state.color=parts[2].replace(/-/g,'_');
+      vinagoIr&&vinagoIr('s3');
+      setTimeout(function(){typeof s3RenderCatalogo==='function'&&s3RenderCatalogo();},100);
+    } else if(parts.length>=2&&parts[1]==='colores'){
+      if(!window.state) window.state={};
+      window.state.cat=parts[0];
+      vinagoIr&&vinagoIr('s2');
+      setTimeout(function(){typeof s2RenderColores==='function'&&s2RenderColores();},100);
+    } else if(parts.length>=1&&parts[0]&&parts[0]!=='home'){
+      // quedarse en s0/s1, no forzar navegación
+    }
+  });
+})();
+</script>
+<!-- ===== FIN VINAGA URL ROUTER ===== -->
 </body>
 </html>

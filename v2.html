@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VINAGA · Asesoría de Moda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VARIABLES Y RESET
+   ============================================================ */
+:root {
+  --bg:       #1a0f08;
+  --bg2:      #221408;
+  --card:     #2a1a0e;
+  --gold:     #c9a84c;
+  --gold2:    #e8c97a;
+  --white:    #f5f0e8;
+  --gray:     #7a6a5a;
+  --green:    #25D366;
+  --green2:   #1eba58;
+  --red:      #c0392b;
+  --radius:   14px;
+  --header-h: 80px;
+  --trans:    .25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:'Jost',sans-serif;font-size:16px}
+button{cursor:pointer;border:none;outline:none;background:none;font-family:inherit}
+input{outline:none;font-family:inherit}
+img{display:block;max-width:100%}
+
+/* ============================================================
+   PANTALLAS — sistema de navegación
+   ============================================================ */
+.screen {
+  position:fixed;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  background:var(--bg);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease;
+  transform:translateX(30px);
+  -webkit-overflow-scrolling:touch;
+}
+.screen.active {
+  opacity:1;pointer-events:all;transform:translateX(0);
+}
+.screen.slide-out {
+  opacity:0;transform:translateX(-30px);
+}
+
+/* ============================================================
+   HEADER REUTILIZABLE
+   ============================================================ */
+.hdr {
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid rgba(201,168,76,.15);
+  padding:10px 16px 8px;
+}
+.hdr-top {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:6px;
+}
+.hdr-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;letter-spacing:3px;
+  color:var(--gold);
+  text-decoration:none;
+}
+.hdr-pill {
+  display:flex;align-items:center;gap:6px;
+  border:1px solid rgba(201,168,76,.4);
+  border-radius:20px;padding:5px 12px;
+  font-size:12px;color:var(--gold);white-space:nowrap;
+}
+.hdr-back {
+  display:flex;align-items:center;gap:6px;
+  border:1px solid rgba(201,168,76,.4);
+  border-radius:20px;padding:5px 14px;
+  font-size:13px;color:var(--gold);
+  transition:background var(--trans);
+}
+.hdr-back:active{background:rgba(201,168,76,.12)}
+.hdr-addr {
+  font-size:11px;color:var(--gray);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ============================================================
+   BOTÓN FLOTANTE WHATSAPP
+   ============================================================ */
+.wa-float {
+  position:fixed;bottom:20px;right:16px;z-index:200;
+  display:flex;align-items:center;gap:8px;
+  background:var(--green);color:#fff;
+  border-radius:30px;padding:12px 18px;
+  font-size:14px;font-weight:500;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform var(--trans),box-shadow var(--trans);
+  text-decoration:none;
+}
+.wa-float:active{transform:scale(.97);box-shadow:0 2px 10px rgba(37,211,102,.3)}
+.wa-float svg{flex-shrink:0}
+
+/* ============================================================
+   S0 — SPLASH
+   ============================================================ */
+#s0 {
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);
+}
+.s0-inner{text-align:center}
+.s0-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;letter-spacing:8px;
+  color:var(--gold);
+  animation:fadeUp .8s ease both;
+}
+.s0-sub {
+  font-size:11px;letter-spacing:5px;color:var(--gray);
+  margin-top:8px;
+  animation:fadeUp .8s .2s ease both;
+}
+.s0-line {
+  width:40px;height:1px;background:var(--gold);
+  margin:16px auto 0;
+  animation:fadeUp .8s .3s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   S1 — CATEGORÍAS
+   ============================================================ */
+#s1 .s1-hero {
+  padding:20px 16px 8px;
+}
+#s1 .s1-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:500;color:var(--white);
+  line-height:1.2;
+}
+#s1 .s1-sub {
+  font-size:13px;color:var(--gray);margin-top:4px;
+}
+#s1 .s1-trust {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:12px 16px;
+  border:1px solid rgba(201,168,76,.2);border-radius:8px;
+  padding:8px;font-size:12px;color:var(--gray);
+}
+#s1 .s1-trust span{color:var(--gold)}
+.cat-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:0 12px 120px;
+}
+.cat-card {
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:3/4;cursor:pointer;
+  transition:transform var(--trans);
+}
+.cat-card:active{transform:scale(.97)}
+.cat-card img {
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+}
+.cat-card:active img{transform:scale(1.03)}
+.cat-card .cat-overlay {
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.2) 50%, transparent 100%);
+}
+.cat-card .cat-name {
+  position:absolute;bottom:12px;left:12px;right:12px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;color:#fff;
+}
+.cat-badge {
+  position:absolute;top:10px;left:10px;
+  background:var(--gold);color:var(--bg);
+  font-size:10px;font-weight:600;letter-spacing:1px;
+  padding:4px 8px;border-radius:20px;
+  text-transform:uppercase;
+}
+.s1-cta {
+  padding:8px 16px 12px;
+}
+.btn-asesor-text {
+  display:block;width:100%;text-align:center;
+  color:var(--gold);font-size:13px;
+  text-decoration:underline;
+  padding:8px;
+}
+
+/* ============================================================
+   S2 — COLORES (solo trajes)
+   ============================================================ */
+#s2 .s2-intro{padding:20px 16px 12px;text-align:center}
+#s2 .s2-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:500;color:var(--gold);
+}
+#s2 .s2-sub{font-size:13px;color:var(--gray);margin-top:4px}
+.color-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:0 12px 120px;
+}
+.color-card{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:3/4;cursor:pointer;
+  transition:transform var(--trans);
+}
+.color-card:active{transform:scale(.97)}
+.color-card video,.color-card img{
+  width:100%;height:100%;object-fit:cover;
+  pointer-events:none;
+}
+.color-card .color-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.1) 60%,transparent 100%);
+}
+.color-card .color-name{
+  position:absolute;bottom:12px;left:0;right:0;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:500;color:#fff;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   S3 — CATÁLOGO
+   ============================================================ */
+#s3 .s3-totalbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg2);
+  border-bottom:1px solid rgba(201,168,76,.15);
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+#s3 .s3-total-label{font-size:11px;color:var(--gray)}
+#s3 .s3-total-amt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;color:var(--gold);font-weight:500;
+}
+#s3 .s3-totalbar .btn-cotizar{
+  background:var(--gold);color:var(--bg);
+  padding:8px 18px;border-radius:20px;
+  font-size:13px;font-weight:600;letter-spacing:.5px;
+  opacity:.4;pointer-events:none;
+  transition:opacity var(--trans);
+}
+#s3 .s3-totalbar .btn-cotizar.active{
+  opacity:1;pointer-events:all;
+}
+#s3 .s3-guide{
+  text-align:center;font-size:12px;color:var(--gray);
+  padding:10px 16px 0;letter-spacing:1px;
+}
+.s3-section{margin:16px 0 0}
+.s3-sec-title{
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  color:var(--gold);padding:0 16px 10px;
+  text-transform:uppercase;
+}
+.s3-row{
+  display:flex;gap:10px;
+  overflow-x:auto;padding:0 12px 12px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.s3-row::-webkit-scrollbar{display:none}
+/* Card de producto */
+.pcard{
+  flex-shrink:0;width:160px;
+  background:var(--card);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;
+  transition:transform var(--trans);
+  border:1px solid rgba(255,255,255,.06);
+}
+.pcard:active{transform:scale(.97)}
+.pcard-img{
+  position:relative;height:200px;overflow:hidden;
+}
+.pcard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s ease;
+}
+.pcard:active .pcard-img img{transform:scale(1.04)}
+.pcard-price{
+  position:absolute;bottom:8px;left:8px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-weight:600;color:#fff;
+  text-shadow:0 1px 6px rgba(0,0,0,.8);
+}
+.pcard-avail{
+  font-size:11px;font-weight:600;letter-spacing:.5px;
+  text-align:center;padding:5px 0;
+}
+.pcard-avail.ok{background:#1a3a22;color:#4ade80}
+.pcard-avail.no{background:#3a1a1a;color:#f87171}
+.pcard-info{padding:8px 8px 6px}
+.pcard-mat{font-size:10px;color:var(--gray);margin-bottom:2px}
+.pcard-name{font-size:12px;color:var(--white);line-height:1.3}
+.pcard-btns{
+  display:flex;gap:6px;padding:6px 8px 8px;
+}
+.pcard-btns button{
+  flex:1;padding:7px 4px;border-radius:8px;font-size:12px;font-weight:500;
+  transition:all var(--trans);
+}
+.btn-add{
+  background:rgba(37,211,102,.15);color:var(--green);
+  border:1px solid rgba(37,211,102,.3);
+}
+.btn-add.added{
+  background:var(--green);color:#fff;
+  border-color:var(--green);
+}
+.btn-add:active{transform:scale(.96)}
+.btn-ver{
+  background:rgba(201,168,76,.1);color:var(--gold);
+  border:1px solid rgba(201,168,76,.25);
+}
+.btn-ver:active{transform:scale(.96)}
+
+/* Separador entre secciones */
+.s3-sep{
+  height:1px;background:rgba(201,168,76,.12);
+  margin:8px 16px 0;
+}
+/* Botón armar otro outfit */
+.btn-otro{
+  display:block;width:calc(100% - 32px);margin:16px auto 100px;
+  padding:14px;text-align:center;
+  border:1px solid rgba(201,168,76,.3);border-radius:var(--radius);
+  color:var(--gold);font-size:14px;
+  transition:background var(--trans);
+}
+.btn-otro:active{background:rgba(201,168,76,.08)}
+
+/* ============================================================
+   MODAL FOTO
+   ============================================================ */
+.foto-modal{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.95);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;
+}
+.foto-modal.open{display:flex}
+.foto-modal img{
+  max-width:92vw;max-height:75vh;
+  border-radius:12px;object-fit:contain;
+}
+.foto-modal-close{
+  color:var(--gold);font-size:15px;
+  border:1px solid rgba(201,168,76,.4);
+  border-radius:20px;padding:8px 24px;
+}
+
+/* ============================================================
+   S4 — RESUMEN / COTIZACIÓN
+   ============================================================ */
+#s4{padding-bottom:120px}
+#s4 .s4-intro{
+  padding:24px 20px 0;text-align:center;
+}
+#s4 .s4-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:500;color:var(--gold);
+}
+#s4 .s4-sub{font-size:13px;color:var(--gray);margin-top:4px}
+#s4 .s4-items{padding:20px 16px 0}
+/* Card grande de item */
+.s4-item{
+  background:var(--card);border-radius:var(--radius);
+  overflow:hidden;margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.07);
+}
+.s4-item-img{
+  width:100%;height:220px;object-fit:cover;
+}
+.s4-item-info{padding:14px 16px}
+.s4-item-color{
+  font-size:11px;letter-spacing:2px;font-weight:600;
+  color:var(--gold);text-transform:uppercase;margin-bottom:4px;
+}
+.s4-item-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--white);
+}
+.s4-item-detail{font-size:13px;color:var(--gray);margin-top:2px}
+.s4-item-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;color:var(--gold);margin-top:8px;font-weight:500;
+}
+/* Total */
+.s4-total-box{
+  margin:4px 16px 0;
+  background:rgba(0,0,0,.3);border-radius:var(--radius);
+  padding:16px;text-align:center;
+  border:1px solid rgba(201,168,76,.2);
+}
+.s4-total-lbl{font-size:12px;color:var(--gray);letter-spacing:1px}
+.s4-total-amt{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;color:var(--gold);font-weight:500;margin-top:4px;
+}
+/* Input nombre */
+#s4-nombre{
+  display:block;width:calc(100% - 32px);margin:16px auto 0;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);
+  padding:14px 16px;font-size:15px;color:var(--white);
+}
+#s4-nombre::placeholder{color:var(--gray)}
+#s4-nombre:focus{border-color:rgba(201,168,76,.5)}
+/* Botones S4 */
+.btn-cotizar-wa{
+  display:block;width:calc(100% - 32px);margin:14px auto 0;
+  background:var(--green);color:#fff;
+  padding:16px;border-radius:var(--radius);
+  text-align:center;font-size:16px;font-weight:600;
+  letter-spacing:.3px;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+  transition:transform var(--trans),box-shadow var(--trans);
+}
+.btn-cotizar-wa:active{transform:scale(.98);box-shadow:0 2px 10px rgba(37,211,102,.2)}
+.btn-volver-cat{
+  display:block;width:calc(100% - 32px);margin:10px auto 0;
+  background:transparent;
+  border:1px solid rgba(201,168,76,.3);
+  padding:14px;border-radius:var(--radius);
+  text-align:center;font-size:14px;color:var(--gold);
+  transition:background var(--trans);
+}
+.btn-volver-cat:active{background:rgba(201,168,76,.08)}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     S0 — SPLASH
+     ============================================================ -->
+<div id="s0" class="screen active">
+  <div class="s0-inner">
+    <div class="s0-logo">VINAGA</div>
+    <div class="s0-sub">ASESORÍA DIGITAL</div>
+    <div class="s0-line"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     S1 — CATEGORÍAS
+     ============================================================ -->
+<div id="s1" class="screen">
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="hdr-logo">VINAGA</span>
+      <div class="hdr-pill">📦 Enviamos a todo el país</div>
+    </div>
+    <div class="hdr-addr">📍 Cra 74B #52A-69, Normandía · Bogotá &nbsp;|&nbsp; Lun–Sáb 10am–7pm · Dom y Fest 11am–5pm</div>
+  </div>
+  <!-- Intro -->
+  <div class="s1-hero">
+    <div class="s1-title">Asesoría gratuita</div>
+    <div class="s1-sub">Selecciona el catálogo · desliza para ver todos ↓</div>
+  </div>
+  <div class="s1-trust">
+    <span>✦</span> Asesoría gratis &nbsp;·&nbsp; Sin registro &nbsp;·&nbsp; Te responden hoy
+  </div>
+  <!-- Grid de categorías -->
+  <div class="cat-grid" id="catGrid"></div>
+  <!-- CTA texto -->
+  <div class="s1-cta">
+    <button class="btn-asesor-text" onclick="irAsesor()">Prefiero hablar directamente con un asesor →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     S2 — COLORES (solo trajes)
+     ============================================================ -->
+<div id="s2" class="screen">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="hdr-logo">VINAGA</span>
+      <div class="hdr-pill">📦 Enviamos a todo el país</div>
+      <button class="hdr-back" onclick="goBack()">← Volver</button>
+    </div>
+    <div class="hdr-addr">📍 Cra 74B #52A-69, Normandía · Bogotá &nbsp;|&nbsp; Lun–Sáb 10am–7pm</div>
+  </div>
+  <div class="s2-intro">
+    <div class="s2-title">¿Qué color de traje buscas?</div>
+    <div class="s2-sub">Elige el color y armamos el look ideal para ti</div>
+  </div>
+  <div class="color-grid" id="colorGrid"></div>
+</div>
+
+<!-- ============================================================
+     S3 — CATÁLOGO DE PRODUCTOS
+     ============================================================ -->
+<div id="s3" class="screen">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="hdr-logo">VINAGA</span>
+      <div class="hdr-pill">📦 Enviamos a todo el país</div>
+      <button class="hdr-back" onclick="goBack()">← Volver</button>
+    </div>
+    <div class="hdr-addr">📍 Cra 74B #52A-69, Normandía · Bogotá &nbsp;|&nbsp; Lun–Sáb 10am–7pm</div>
+  </div>
+  <!-- Barra de total -->
+  <div class="s3-totalbar">
+    <div>
+      <div class="s3-total-label">Total seleccionado</div>
+      <div class="s3-total-amt" id="s3TotalAmt">$0</div>
+    </div>
+    <button class="btn-cotizar" id="btnCotizar" onclick="irACotizar()">COTIZAR</button>
+  </div>
+  <div class="s3-guide">— escoge el producto de tu agrado —</div>
+  <!-- Contenido dinámico -->
+  <div id="s3Content"></div>
+  <button class="btn-otro" onclick="goBack()">+ Quiero armar otro outfit</button>
+</div>
+
+<!-- ============================================================
+     S4 — RESUMEN / COTIZACIÓN
+     ============================================================ -->
+<div id="s4" class="screen">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="hdr-logo">VINAGA</span>
+      <div class="hdr-pill">📦 Enviamos a todo el país</div>
+      <button class="hdr-back" onclick="goBack()">← Volver</button>
+    </div>
+    <div class="hdr-addr">📍 Cra 74B #52A-69, Normandía · Bogotá &nbsp;|&nbsp; Lun–Sáb 10am–7pm</div>
+  </div>
+  <div class="s4-intro">
+    <div class="s4-title">Tu look VINAGA</div>
+    <div class="s4-sub">Revisa lo que seleccionaste y cotiza con un asesor</div>
+  </div>
+  <div class="s4-items" id="s4Items"></div>
+  <div class="s4-total-box">
+    <div class="s4-total-lbl">Total de tu look</div>
+    <div class="s4-total-amt" id="s4TotalAmt">$0</div>
+  </div>
+  <input id="s4-nombre" type="text" placeholder="Tu nombre (opcional)">
+  <button class="btn-cotizar-wa" onclick="enviarWA()">Quiero cotizar este look 💬</button>
+  <button class="btn-volver-cat" onclick="goBack()">← Volver al catálogo</button>
+</div>
+
+<!-- ============================================================
+     MODAL FOTO
+     ============================================================ -->
+<div class="foto-modal" id="fotoModal" onclick="cerrarFoto()">
+  <img id="fotoModalImg" src="" alt="">
+  <button class="foto-modal-close">Cerrar</button>
+</div>
+
+<!-- ============================================================
+     BOTÓN FLOTANTE WHATSAPP
+     ============================================================ -->
+<a class="wa-float" id="waFloat" href="javascript:void(0)" onclick="irAsesor()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  Hablar con asesor
+</a>
+
+<!-- ============================================================
+     JAVASCRIPT — LÓGICA PRINCIPAL
+     ============================================================ -->
+<script>
+'use strict';
+
+/* ----------------------------------------------------------------
+   STATE GLOBAL — única fuente de verdad
+   ---------------------------------------------------------------- */
+const STATE = {
+  screen: 's0',       // pantalla activa
+  history: [],        // historial para back
+  cat: null,          // categoría seleccionada
+  color: null,        // color seleccionado
+  cart: [],           // items agregados [{id,label,detalle,precio,color,tipo,url,disponible}]
+  sheetData: null,    // cache del Sheet
+};
+
+/* ----------------------------------------------------------------
+   DATOS: CATEGORÍAS S1
+   ---------------------------------------------------------------- */
+const CATS = [
+  { id:'trajes',       label:'Trajes',             badge:'MÁS PEDIDO', video:'/videos/trajes.mp4' },
+  { id:'blazer',       label:'Blazer y combinados', badge:null,         video:'/videos/blazer.mp4' },
+  { id:'gabanes',      label:'Gabanes',             badge:null,         video:'/videos/gabanes.mp4' },
+  { id:'accesorios',   label:'Accesorios',          badge:null,         video:'/videos/accesorios.mp4' },
+  { id:'camisas',      label:'Camisas y Buzos',     badge:null,         video:'/videos/camisas.mp4' },
+  { id:'zapatos',      label:'Zapatos',             badge:null,         video:'/videos/zapatos.mp4' },
+  { id:'buzos_capota', label:'Buzos de capota',     badge:null,         video:'/videos/buzos_capota.mp4' },
+];
+
+/* ----------------------------------------------------------------
+   DATOS: COLORES S2
+   ---------------------------------------------------------------- */
+const COLORES = [
+  { id:'negro',           label:'Negro',          video:'/videos/traje_negro.mp4' },
+  { id:'azul_oscuro',     label:'Azul Oscuro',    video:'/videos/traje_azul_oscuro.mp4' },
+  { id:'gris_oscuro',     label:'Gris Oscuro',    video:'/videos/traje_gris_oscuro.mp4' },
+  { id:'azul_cobalto',    label:'Azul Cobalto',   video:'/videos/traje_azul_cobalto.mp4' },
+  { id:'azul_celeste',    label:'Azul Celeste',   video:'/videos/traje_azul_celeste.mp4' },
+  { id:'vinotinto',       label:'Vinotinto',      video:'/videos/traje_vinotinto.mp4' },
+  { id:'verde_oscuro',    label:'Verde Oscuro',   video:'/videos/traje_verde_oscuro.mp4' },
+  { id:'verde_oliva',     label:'Verde Oliva',    video:'/videos/traje_verde_oliva.mp4' },
+  { id:'verde_esmeralda', label:'Verde Esmeralda',video:'/videos/traje_verde_esmeralda.mp4' },
+  { id:'beige',           label:'Beige',          video:'/videos/traje_beige.mp4' },
+];
+
+/* ----------------------------------------------------------------
+   DATOS: VARIANTES DE TRAJE S3
+   ---------------------------------------------------------------- */
+const VARIANTES_TRAJE = [
+  { key:'hero',      label:'Solo traje',      detalle:'Blazer + Pantalón',                       precio:420000 },
+  { key:'hero',      label:'Traje + Camisa',  detalle:'Blazer + Pantalón + Camisa',              precio:530000 },
+  { key:'chaleco',   label:'Traje + Chaleco', detalle:'Blazer + Pantalón + Chaleco',             precio:500000 },
+  { key:'grado',     label:'Look Grado',      detalle:'Blazer + Pantalón + Buzo',                precio:530000 },
+  { key:'ejecutivo', label:'Look Ejecutivo',  detalle:'Blazer + Pantalón + Zapatos',             precio:670000 },
+  { key:'matrimonio', label:'Look Boda',       detalle:'Blazer + Pantalón + Camisa + Zapatos + Acc', precio:840000 },
+];
+
+/* ----------------------------------------------------------------
+   CONFIG SHEET
+   ---------------------------------------------------------------- */
+const SHEET_ID   = '1PfD7x4dZpUNTHyVU0zf1qX704rTscI1YX1d-80biwf8';
+const SHEET_NAME = 'VINAGA_Catalogo_Bot';
+const WA_NUM     = '573014073086';
+
+/* ----------------------------------------------------------------
+   ROUTER — navegar entre pantallas
+   ---------------------------------------------------------------- */
+function nav(to) {
+  const from = STATE.screen;
+  if (from === to) return;
+
+  const fromEl = document.getElementById(from);
+  const toEl   = document.getElementById(to);
+
+  // Guardar historial
+  STATE.history.push(from);
+
+  // Animación salida
+  if (fromEl) {
+    fromEl.classList.remove('active');
+    fromEl.classList.add('slide-out');
+    setTimeout(() => fromEl.classList.remove('slide-out'), 350);
+  }
+
+  // Hacer scroll al top de la pantalla destino
+  toEl.scrollTop = 0;
+
+  // Animación entrada
+  toEl.classList.add('active');
+  STATE.screen = to;
+
+  // Scroll window al top (iOS fix)
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  const cur = STATE.screen;
+  let prev;
+
+  if      (cur === 's4')  prev = 's3';
+  else if (cur === 's3')  prev = (STATE.cat === 'trajes') ? 's2' : 's1';
+  else if (cur === 's2')  prev = 's1';
+  else if (cur === 's1')  prev = 's0';
+  else return;
+
+  const fromEl = document.getElementById(cur);
+  const toEl   = document.getElementById(prev);
+
+  if (fromEl) {
+    fromEl.classList.remove('active');
+    fromEl.style.transform = 'translateX(30px)';
+    fromEl.style.opacity = '0';
+    setTimeout(() => {
+      fromEl.style.transform = '';
+      fromEl.style.opacity = '';
+    }, 350);
+  }
+
+  toEl.scrollTop = 0;
+  toEl.classList.add('active');
+  STATE.screen = prev;
+}
+
+/* ----------------------------------------------------------------
+   S0 — SPLASH: auto-avance a S1
+   ---------------------------------------------------------------- */
+setTimeout(() => {
+  nav('s1');
+  renderS1();
+}, 1800);
+
+/* ----------------------------------------------------------------
+   S1 — RENDER CATEGORÍAS
+   ---------------------------------------------------------------- */
+function renderS1() {
+  const grid = document.getElementById('catGrid');
+  if (grid.children.length > 0) return; // ya renderizado
+  grid.innerHTML = CATS.map(c => `
+    <div class="cat-card" onclick="selectCat('${c.id}')">
+      <video src="${c.video}" autoplay muted loop playsinline
+        style="width:100%;height:100%;object-fit:cover;pointer-events:none;"
+        onerror="this.style.display='none'"></video>
+      <div class="cat-overlay"></div>
+      ${c.badge ? `<div class="cat-badge">${c.badge}</div>` : ''}
+      <div class="cat-name">${c.label}</div>
+    </div>
+  `).join('');
+}
+
+/* ----------------------------------------------------------------
+   S1 → selección de categoría
+   ---------------------------------------------------------------- */
+function selectCat(catId) {
+  STATE.cat = catId;
+  STATE.cart = [];
+  updateTotal();
+
+  if (catId === 'trajes') {
+    nav('s2');
+    renderS2();
+  } else {
+    nav('s3');
+    renderS3();
+  }
+}
+
+/* ----------------------------------------------------------------
+   S2 — RENDER COLORES
+   ---------------------------------------------------------------- */
+function renderS2() {
+  const grid = document.getElementById('colorGrid');
+  if (grid.children.length > 0) return;
+  grid.innerHTML = COLORES.map(c => `
+    <div class="color-card" onclick="selectColor('${c.id}')">
+      <video src="${c.video}" autoplay muted loop playsinline
+             onerror="this.style.display='none'"></video>
+      <div class="color-overlay"></div>
+      <div class="color-name">${c.label}</div>
+    </div>
+  `).join('');
+}
+
+/* ----------------------------------------------------------------
+   S2 → selección de color
+   ---------------------------------------------------------------- */
+function selectColor(colorId) {
+  STATE.color = colorId;
+  nav('s3');
+  renderS3();
+}
+
+/* ----------------------------------------------------------------
+   SHEET — cargar datos del catálogo
+   ---------------------------------------------------------------- */
+async function loadSheet() {
+  if (STATE.sheetData) return STATE.sheetData;
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+  try {
+    const res = await fetch(url);
+    const txt = await res.text();
+    const json = JSON.parse(txt.substring(47).slice(0, -2));
+    const rows = json.table.rows.map(r => ({
+      tipo:       r.c[0]?.v || '',
+      color:      r.c[1]?.v || '',
+      ocasion:    r.c[2]?.v || '',
+      url_foto:   r.c[3]?.v || '',
+      precio:     r.c[4]?.v || 0,
+      disponible: r.c[5]?.v !== false,
+    })).filter(r => r.tipo);
+    STATE.sheetData = rows;
+    return rows;
+  } catch(e) {
+    console.error('Sheet error:', e);
+    return [];
+  }
+}
+
+/* ----------------------------------------------------------------
+   S3 — RENDER CATÁLOGO
+   ---------------------------------------------------------------- */
+async function renderS3() {
+  const content = document.getElementById('s3Content');
+  content.innerHTML = '<div style="padding:40px;text-align:center;color:var(--gray)">Cargando catálogo...</div>';
+
+  const data = await loadSheet();
+  const cat  = STATE.cat;
+  const col  = STATE.color;
+
+  let html = '';
+
+  if (cat === 'trajes') {
+    // --- SECCIÓN TRAJES: 6 variantes fijas filtradas por color ---
+    const porOcasion = {};
+    data.forEach(d => {
+      if ((d.tipo === 'traje_lino_liviano' || d.tipo === 'traje_soho') && d.color === col) {
+        if (!porOcasion[d.ocasion]) porOcasion[d.ocasion] = d;
+      }
+    });
+
+    // Imagen fallback (hero)
+    const heroFoto = porOcasion['hero'];
+    const colorLabel = COLORES.find(c=>c.id===col)?.label || col;
+
+    html += `<div class="s3-section">
+      <div class="s3-sec-title">Traje ${colorLabel}</div>
+      <div class="s3-row">`;
+
+    VARIANTES_TRAJE.forEach((v, i) => {
+      const foto = porOcasion[v.key] || heroFoto;
+      const uid  = `traje_${i}`;
+      html += renderCard(uid, foto, v.label, v.detalle, v.precio, colorLabel);
+    });
+
+    html += `</div></div>`;
+
+    // --- CHALECOS ---
+    const chalecos = data.filter(d => d.tipo === 'chaleco');
+    if (chalecos.length > 0) {
+      html += `<div class="s3-sep"></div><div class="s3-section">
+        <div class="s3-sec-title">Chalecos</div>
+        <div class="s3-row">`;
+      chalecos.forEach((d,i) => {
+        html += renderCard(`chaleco_${i}`, d, d.color, d.tipo, d.precio, d.color);
+      });
+      html += `</div></div>`;
+    }
+
+    // --- CAMISAS Y BUZOS ---
+    const camisas = data.filter(d => d.tipo === 'camisa' || d.tipo === 'buzo_hilo');
+    if (camisas.length > 0) {
+      html += `<div class="s3-sep"></div><div class="s3-section">
+        <div class="s3-sec-title">Camisas y Buzos</div>
+        <div class="s3-row">`;
+      camisas.forEach((d,i) => {
+        html += renderCard(`camisa_${i}`, d, d.color, d.tipo, d.precio, d.color);
+      });
+      html += `</div></div>`;
+    }
+
+    // --- ZAPATOS ---
+    const zapatos = data.filter(d => d.tipo === 'zapato');
+    if (zapatos.length > 0) {
+      html += `<div class="s3-sep"></div><div class="s3-section">
+        <div class="s3-sec-title">Zapatos</div>
+        <div class="s3-row">`;
+      zapatos.forEach((d,i) => {
+        html += renderCard(`zapato_${i}`, d, d.color, d.tipo, d.precio, d.color);
+      });
+      html += `</div></div>`;
+    }
+
+  } else {
+    // Otras categorías: mostrar todo según tipo
+    const tipoMap = {
+      blazer:      ['blazer','pantalon'],
+      gabanes:     ['gaban'],
+      accesorios:  ['accesorio','corbata'],
+      camisas:     ['camisa','buzo_hilo'],
+      zapatos:     ['zapato'],
+      buzos_capota:['buzo_capota'],
+    };
+    const tipos = tipoMap[cat] || [];
+    const items = data.filter(d => tipos.includes(d.tipo));
+    if (items.length > 0) {
+      html += `<div class="s3-section">
+        <div class="s3-sec-title">${CATS.find(c=>c.id===cat)?.label || cat}</div>
+        <div class="s3-row">`;
+      items.forEach((d,i) => {
+        html += renderCard(`${cat}_${i}`, d, d.color, d.tipo, d.precio, d.color);
+      });
+      html += `</div></div>`;
+    } else {
+      html = '<div style="padding:40px;text-align:center;color:var(--gray)">Próximamente disponible</div>';
+    }
+  }
+
+  content.innerHTML = html;
+
+  // Bind botones después de insertar HTML
+  bindCardButtons();
+}
+
+/* ----------------------------------------------------------------
+   Helper: renderizar una card de producto
+   ---------------------------------------------------------------- */
+function renderCard(uid, item, colorLabel, detalle, precio, colorId) {
+  // item puede ser objeto del Sheet o el objeto heroFoto
+  const url       = item?.url_foto || item?.url || '';
+  const disponible = item?.disponible !== false;
+  const mat       = getMat(item?.tipo || '');
+  const pFmt      = '$' + Number(precio).toLocaleString('es-CO');
+  const colLbl    = (colorLabel||'').replace(/_/g,' ').toUpperCase();
+
+  return `
+  <div class="pcard" data-uid="${uid}" data-precio="${precio}"
+       data-label="${detalle}" data-color="${colLbl}"
+       data-url="${url}" data-tipo="${item?.tipo||''}" data-disponible="${disponible}">
+    <div class="pcard-img">
+      <img src="${url}" alt="${detalle}" loading="lazy"
+           onerror="this.src='https://placehold.co/160x200/2a1a0e/c9a84c?text=VINAGA'">
+      <div class="pcard-price">${pFmt}</div>
+    </div>
+    <div class="pcard-avail ${disponible?'ok':'no'}">
+      ${disponible ? 'Disponible' : 'Solo fabricación'}
+    </div>
+    <div class="pcard-info">
+      <div class="pcard-mat">${mat}</div>
+      <div class="pcard-name">${detalle}</div>
+    </div>
+    <div class="pcard-btns">
+      <button class="btn-add" data-uid="${uid}">+ Agregar</button>
+      <button class="btn-ver" data-url="${url}">Ver foto</button>
+    </div>
+  </div>`;
+}
+
+function getMat(tipo) {
+  const m = {
+    traje_lino_liviano:'Lino Liviano',traje_soho:'Paño Soho',
+    blazer:'Blazer',pantalon:'Pantalón',gaban:'Gabán',
+    camisa:'Camisa',buzo_hilo:'Buzo Hilo',buzo_capota:'Buzo Capota',
+    chaleco:'Chaleco',corbata:'Corbata',accesorio:'Accesorio',zapato:'Zapato',
+  };
+  return m[tipo] || tipo;
+}
+
+/* ----------------------------------------------------------------
+   Bind botones de card (agregar / ver foto)
+   ---------------------------------------------------------------- */
+function bindCardButtons() {
+  document.querySelectorAll('#s3Content .btn-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const uid  = btn.dataset.uid;
+      const card = document.querySelector(`[data-uid="${uid}"].pcard`);
+      if (!card) return;
+
+      const alreadyAdded = btn.classList.contains('added');
+      if (alreadyAdded) {
+        // Quitar
+        btn.classList.remove('added');
+        btn.textContent = '+ Agregar';
+        card.classList.remove('sel');
+        STATE.cart = STATE.cart.filter(i => i.id !== uid);
+      } else {
+        // Agregar
+        btn.classList.add('added');
+        btn.textContent = '✓ Agregado';
+        card.classList.add('sel');
+        STATE.cart.push({
+          id:         uid,
+          label:      card.dataset.label,
+          color:      card.dataset.color,
+          precio:     Number(card.dataset.precio),
+          url:        card.dataset.url,
+          tipo:       card.dataset.tipo,
+          disponible: card.dataset.disponible === 'true',
+        });
+      }
+      updateTotal();
+    });
+  });
+
+  document.querySelectorAll('#s3Content .btn-ver').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      abrirFoto(btn.dataset.url);
+    });
+  });
+}
+
+/* ----------------------------------------------------------------
+   Total cart
+   ---------------------------------------------------------------- */
+function updateTotal() {
+  const total = STATE.cart.reduce((s, i) => s + i.precio, 0);
+  const fmt   = '$' + total.toLocaleString('es-CO');
+  const amtEl = document.getElementById('s3TotalAmt');
+  const btnCot = document.getElementById('btnCotizar');
+  if (amtEl) amtEl.textContent = fmt;
+  if (btnCot) {
+    btnCot.classList.toggle('active', STATE.cart.length > 0);
+  }
+}
+
+/* ----------------------------------------------------------------
+   Ir a cotizar → S4
+   ---------------------------------------------------------------- */
+function irACotizar() {
+  if (STATE.cart.length === 0) return;
+  renderS4();
+  nav('s4');
+}
+
+/* ----------------------------------------------------------------
+   S4 — RENDER RESUMEN
+   ---------------------------------------------------------------- */
+function renderS4() {
+  const items  = STATE.cart;
+  const total  = items.reduce((s, i) => s + i.precio, 0);
+  const colLbl = COLORES.find(c=>c.id===STATE.color)?.label || STATE.color || '';
+
+  // Cards grandes
+  document.getElementById('s4Items').innerHTML = items.map(item => `
+    <div class="s4-item">
+      <img class="s4-item-img" src="${item.url}"
+           onerror="this.src='https://placehold.co/400x220/2a1a0e/c9a84c?text=VINAGA'"
+           alt="${item.label}">
+      <div class="s4-item-info">
+        <div class="s4-item-color">${item.color}</div>
+        <div class="s4-item-label">${item.label}</div>
+        <div class="s4-item-detail">${item.label}</div>
+        <div class="s4-item-price">$${item.precio.toLocaleString('es-CO')}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Total
+  document.getElementById('s4TotalAmt').textContent = '$' + total.toLocaleString('es-CO');
+}
+
+/* ----------------------------------------------------------------
+   Enviar a WhatsApp
+   ---------------------------------------------------------------- */
+function enviarWA() {
+  const nombre = document.getElementById('s4-nombre').value.trim();
+  const total  = STATE.cart.reduce((s, i) => s + i.precio, 0);
+  const colLbl = COLORES.find(c=>c.id===STATE.color)?.label || STATE.color || '';
+  const catLbl = CATS.find(c=>c.id===STATE.cat)?.label || STATE.cat || '';
+
+  let msg = `#VINAGA-APP\n`;
+  msg += `RESUMEN ASESORÍA VINAGA\n`;
+  if (nombre) msg += `Cliente: ${nombre}\n`;
+  msg += `Categoría: ${catLbl}\n`;
+  if (colLbl) msg += `Color: ${colLbl}\n`;
+  msg += `\nProductos seleccionados:\n`;
+  STATE.cart.forEach(i => {
+    msg += `• ${i.color} ${i.label} — $${i.precio.toLocaleString('es-CO')}\n`;
+  });
+  msg += `\nTOTAL: $${total.toLocaleString('es-CO')}`;
+
+  const url = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* ----------------------------------------------------------------
+   Ir directo al asesor (sin cotizar)
+   ---------------------------------------------------------------- */
+function irAsesor() {
+  const msg = `#VINAGA-APP\nHola, me gustaría recibir asesoría personalizada de VINAGA.`;
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+/* ----------------------------------------------------------------
+   Modal foto
+   ---------------------------------------------------------------- */
+function abrirFoto(url) {
+  if (!url) return;
+  document.getElementById('fotoModalImg').src = url;
+  document.getElementById('fotoModal').classList.add('open');
+}
+function cerrarFoto() {
+  document.getElementById('fotoModal').classList.remove('open');
+}
+</script>
+</body>
+</html>
