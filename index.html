@@ -1474,7 +1474,7 @@ function s4Cotizar(){
   var todos=s4Outfits.concat([s4Outfit]).filter(function(o){return o.items.length>0;});
   var st=window.state||{};
   var catLabel={trajes:'Trajes Lino',blazer:'Blazer y Combinados',gabanes:'Gabanes',buzos_hilo:'Buzos en Hilo',camisas:'Camisas',zapatos:'Zapatos'}[st.cat||'trajes']||(st.cat||'Trajes');
-  var msg='Hola, vengo de la asesoría VINAGA 👔\n\n';
+  var msg='#VINAGA-APP\nHola, vengo de la asesoría VINAGA 👔\n\n';
   msg+='📋 CATEGORÍA: '+catLabel+'\n';
   if(st.color) msg+='🎨 Color: '+st.color.replace(/_/g,' ')+'\n';
   if(st.ocasion) msg+='📅 Ocasión: '+st.ocasion.replace(/_/g,' ')+'\n';
@@ -1508,7 +1508,7 @@ function s4Cotizar(){
 </div>
 
 <!-- Floating WhatsApp -->
-<a class="wa-float" href="https://wa.me/573014073086?text=Hola%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" onclick="track('whatsapp_click',{desde:'float'})">💬 Hablar con asesor</a>
+<a class="wa-float" href="https://wa.me/573014073086?text=%23VINAGA-APP%0AHola%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" onclick="track('whatsapp_click',{desde:'float'})">💬 Hablar con asesor</a>
 
 <!-- Exit modal -->
 <div class="modal" id="exitModal">
@@ -1672,7 +1672,7 @@ document.querySelectorAll('#s0grid video').forEach(v=>{
   v.addEventListener('loadeddata',()=>v.classList.add('loaded'));
   v.addEventListener('error',()=>v.style.display='none');
 });
-document.getElementById('waDirect0').href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent('Hola, quiero asesoría de moda VINAGA')}`;
+document.getElementById('waDirect0').href = `https://wa.me/${CFG.WA}?text=${encodeURIComponent('#VINAGA-APP\nHola, quiero asesoría de moda VINAGA')}`;
 document.getElementById('waDirect0').addEventListener('click',()=>track('whatsapp_click',{desde:'s0'}));
 
 /* ===== S1/S2 ===== */
@@ -2033,7 +2033,7 @@ function buildResumenText(){
   const items = Object.entries(state.outfit).filter(([k,p])=>p && !state.removed.has(k));
   let total = items.reduce((s,[,p])=>s+p.precio,0);
   if(state.delivery==='medida') total += 100000;
-  let txt = '*Mi outfit VINAGA*\n\n';
+  let txt = '#VINAGA-APP\n*Mi outfit VINAGA*\n\n';
   items.forEach(([k,p])=>{txt += `• ${p.nombre} — $${p.precio.toLocaleString('es-CO')}\n`});
   txt += `\nEntrega: ${state.delivery==='medida'?'Hecho a medida':'Inmediata'}`;
   txt += `\nTalla: ${state.tallaSugerida} · ${state.talla.fit}`;
@@ -2068,7 +2068,7 @@ document.querySelectorAll('#exitModal .opt').forEach(o=>{
     var waDiv=document.getElementById('exitModalWa');
     var waBtn=document.getElementById('exitWaBtn');
     if(waMsg&&waDiv&&waBtn){
-      waBtn.href='https://wa.me/573014073086?text='+encodeURIComponent(waMsg);
+      waBtn.href='https://wa.me/573014073086?text='+encodeURIComponent('#VINAGA-APP\n'+waMsg);
       waDiv.style.display='block';
     } else if(waDiv){
       waDiv.style.display='none';
@@ -2147,7 +2147,7 @@ function s6Mostrar(){
   document.getElementById('s6Cam').textContent=talla.camisa?'Camisa '+talla.camisa:'-';
   document.getElementById('s6Zap').textContent=zap.eu?'EU '+zap.eu:'-';
   if(window._appStart){var t=Math.floor((Date.now()-window._appStart)/1000);document.getElementById('s6Tiempo').textContent='Tiempo: '+Math.floor(t/60)+'m '+(t%60)+'s';}
-  var msg='Hola VINAGA! Acabe mi asesoria:%0A%0A- Categoria: '+cat+'%0A'+(color.color?'- Color: '+color.color+'%0A':'')+(color.tela?'- Tela: '+color.tela+'%0A':'')+'- Talla: '+(talla.talla||'-')+'%0A- Ajuste: '+(fits[talla.fit]||'-')+'%0A- Camisa: '+(talla.camisa||'-')+'%0A'+(zap.eu?'- Zapato EU: '+zap.eu+'%0A':'')+'%0ASin ocasión especial';
+  var msg='%23VINAGA-APP%0A%0AHola VINAGA! Acabe mi asesoria:%0A%0A- Categoria: '+cat+'%0A'+(color.color?'- Color: '+color.color+'%0A':'')+(color.tela?'- Tela: '+color.tela+'%0A':'')+'- Talla: '+(talla.talla||'-')+'%0A- Ajuste: '+(fits[talla.fit]||'-')+'%0A- Camisa: '+(talla.camisa||'-')+'%0A'+(zap.eu?'- Zapato EU: '+zap.eu+'%0A':'')+'%0A- Ocasión: '+(st.ocasion?st.ocasion.replace(/_/g,' '):'Sin ocasión especial');
   document.getElementById('s6BtnWa').href='https://wa.me/573014073086?text='+msg;
   if(typeof trackWhatsApp==='function')trackWhatsApp({cat:st.cat||'',talla:talla.talla||''});
 }
