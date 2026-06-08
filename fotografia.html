@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VINAGA · Entrenador Sony ZV-E10</title>
+<meta name="description" content="Entrenador de fotografía para la Sony ZV-E10: mapa de botones, modos P/A/S/M, funciones exclusivas (Bokeh, Product Showcase), menús de foto y video, y ajustes recomendados por escena.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VINAGA">
+<meta property="og:title" content="VINAGA · Entrenador Sony ZV-E10">
+<meta property="og:description" content="Domina los menús y ajustes de tu Sony ZV-E10 paso a paso.">
+<meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold-l:#E2C97E;
+  --dark:#1C1208;
+  --titanium:#241A0C;
+  --titanium-2:#2C2010;
+  --text:#F0E6D0;
+  --muted:#9A8A6A;
+  --line:rgba(201,168,76,0.22);
+  --ok:#6FBF73;
+  --warn:#E0A33E;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Jost',sans-serif;
+  background:radial-gradient(ellipse at top,#332412 0%,var(--dark) 70%);
+  color:var(--text);
+  font-weight:300;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:90px;
+}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.5px}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:var(--gold-l);text-decoration:none}
+
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  padding:18px 18px 14px;
+  background:linear-gradient(to bottom,rgba(13,12,10,.97),rgba(13,12,10,.85) 80%,transparent);
+  backdrop-filter:blur(8px);
+  text-align:center;
+}
+.topbar .brand{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.topbar h1{font-size:26px;margin-top:2px;color:var(--text)}
+.topbar h1 b{color:var(--gold-l);font-weight:700}
+.topbar .sub{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+
+/* Search */
+.search-wrap{padding:4px 16px 0}
+.search{
+  width:100%;display:flex;align-items:center;gap:8px;
+  background:var(--titanium-2);border:1px solid var(--line);
+  border-radius:14px;padding:11px 14px;
+}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.search svg{flex:none;opacity:.7}
+
+/* Tabs */
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;padding:9px 15px;border-radius:999px;font-size:13.5px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  transition:.18s;
+}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#1A1206;border-color:transparent;font-weight:500}
+
+/* Sections */
+main{padding:8px 16px 0;max-width:680px;margin:0 auto}
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.lead{font-size:14px;color:var(--muted);line-height:1.55;margin:6px 2px 16px}
+
+/* Accordion card */
+.card{
+  background:linear-gradient(160deg,var(--titanium),var(--titanium-2));
+  border:1px solid var(--line);border-radius:16px;
+  margin-bottom:12px;overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;gap:13px;padding:15px 16px;width:100%;text-align:left;
+}
+.chip{
+  flex:none;width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(201,168,76,.12);border:1px solid var(--line);
+  font-size:20px;
+}
+.card-head .t{flex:1;min-width:0}
+.card-head .t b{display:block;font-size:15.5px;font-weight:500;color:var(--text);letter-spacing:.2px}
+.card-head .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.caret{flex:none;color:var(--gold);transition:transform .22s;font-size:13px}
+.card.open .caret{transform:rotate(180deg)}
+.card-body{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+}
+.card.open .card-body{max-height:1400px}
+.card-body-inner{padding:0 16px 16px;font-size:14px;line-height:1.62;color:#DCD0B4}
+.card-body-inner p{margin:8px 0}
+.card-body-inner strong{color:var(--gold-l);font-weight:500}
+
+/* steps / path */
+.path{
+  display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);
+  border-radius:9px;padding:7px 10px;margin:6px 0;font-size:12.5px;color:var(--gold-l);
+}
+.path em{font-style:normal;color:var(--muted)}
+ul.tips{list-style:none;margin:8px 0 2px}
+ul.tips li{position:relative;padding-left:18px;margin:6px 0}
+ul.tips li:before{content:"›";position:absolute;left:2px;color:var(--gold);font-weight:600}
+
+.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid var(--line);color:var(--gold-l)}
+.pill.ok{color:var(--ok);border-color:rgba(111,191,115,.4)}
+.pill.warn{color:var(--warn);border-color:rgba(224,163,62,.4)}
+
+/* recipe grid */
+.rec-val{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.rec-val:last-child{border-bottom:none}
+.rec-val span:first-child{color:var(--muted)}
+.rec-val span:last-child{color:var(--text);text-align:right;font-weight:400}
+
+/* button map */
+.map-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:10px}
+
+.empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px;display:none}
+
+footer{text-align:center;padding:26px 20px 10px;color:var(--muted);font-size:11.5px;letter-spacing:.5px}
+footer b{color:var(--gold)}
+
+/* quick start banner */
+.qs{
+  background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(201,168,76,.04));
+  border:1px solid var(--line);border-radius:16px;padding:16px;margin:4px 0 16px;
+}
+.qs h3{color:var(--gold-l);font-size:18px;margin-bottom:4px}
+.qs p{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">VINAGA · Foto</div>
+  <h1>Entrenador <b>ZV-E10</b></h1>
+  <div class="sub">Domina los menús y ajustes de tu Sony</div>
+</header>
+
+<div class="search-wrap">
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="q" type="text" placeholder="Buscar ajuste… (ISO, bokeh, audio, 4K)" autocomplete="off">
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="inicio">Inicio</button>
+  <button class="tab" data-tab="botones">Botones</button>
+  <button class="tab" data-tab="modos">Modos P/A/S/M</button>
+  <button class="tab" data-tab="exclusivas">Exclusivas ZV</button>
+  <button class="tab" data-tab="foto">Menú Foto</button>
+  <button class="tab" data-tab="video">Menú Video</button>
+  <button class="tab" data-tab="audio">Audio</button>
+  <button class="tab" data-tab="recetas">Recetas</button>
+</nav>
+
+<main>
+
+<!-- ============ INICIO ============ -->
+<section class="section active" data-sec="inicio">
+  <div class="qs">
+    <h3>Setup inicial en 60 segundos</h3>
+    <p>Lo primero que debes dejar listo al sacar la cámara de la caja. Toca cada paso para ver el detalle.</p>
+  </div>
+
+  <div class="card" data-k="formato tarjeta sd inicializar memoria">
+    <button class="card-head" onclick="tog(this)"><div class="chip">💾</div><div class="t"><b>1. Formatea la tarjeta SD</b><span>Empieza limpio y evita errores de archivo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › ⚙️ Configuración › <strong>Formatear</strong></div>
+      <p>Usa una tarjeta <strong>UHS-I V30</strong> o superior para grabar 4K sin cortes. Formatea siempre <em>en la cámara</em>, no en el PC.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="idioma fecha hora reloj">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🕑</div><div class="t"><b>2. Idioma, fecha y hora</b><span>Para que los archivos queden con metadatos correctos</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › ⚙️ › <strong>Ajuste de área/fecha/hora</strong></div>
+      <p>Importante si planeas ordenar tu material por fecha o publicar con marca temporal.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="calidad raw jpeg heif foto">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🖼️</div><div class="t"><b>3. Calidad de imagen</b><span>RAW para editar, JPEG para rapidez</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 📷 Foto › <strong>Formato archivo</strong></div>
+      <p>Para aprender y editar a fondo: <strong>RAW</strong> o <strong>RAW+JPEG</strong>. Para entregar rápido sin editar: <strong>JPEG Fina/Extra fina</strong>.</p>
+      <span class="pill ok">RAW = máxima latitud</span><span class="pill">JPEG = listo para enviar</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="estabilizador steadyshot active video">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎯</div><div class="t"><b>4. Estabilización (video)</b><span>La ZV-E10 NO tiene estabilizador en el cuerpo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 Video › <strong>SteadyShot</strong> › Activo</div>
+      <p>La ZV-E10 carece de IBIS, así que depende del estabilizador del lente y del <strong>SteadyShot electrónico</strong>. El modo <strong>Activo</strong> recorta un poco la imagen pero suaviza mucho el caminar.</p>
+      <span class="pill warn">Activo = recorte ~1.1x</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="boton c1 custom personalizar">
+    <button class="card-head" onclick="tog(this)"><div class="chip">⭐</div><div class="t"><b>5. Asigna el botón C1</b><span>Acceso de un toque a tu ajuste favorito</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › ⚙️ › <strong>Ajuste tecla person.</strong></div>
+      <p>Sugerencia: asigna <strong>Product Showcase</strong> o <strong>Foco en cara/ojo</strong> al botón C1 para no entrar al menú cada vez.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ BOTONES ============ -->
+<section class="section" data-sec="botones">
+  <p class="lead">La ZV-E10 tiene pocos botones físicos pero cada uno cuenta. Aquí qué hace cada control y cómo aprovecharlo.</p>
+
+  <div class="card" data-k="boton bokeh desenfoque fondo background defocus">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔘</div><div class="t"><b>Botón Bokeh (Desenfoque)</b><span>El botón con el ícono de flor borrosa</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Alterna entre <strong>fondo desenfocado</strong> (abre el diafragma al máximo) y <strong>fondo nítido</strong> (cierra el diafragma). Pensado para vlogs: muestras un producto con fondo cremoso o todo enfocado de un toque.</p>
+      <ul class="tips"><li>Es un atajo: por dentro solo cambia la apertura.</li><li>Para control real del bokeh, usa el modo <strong>A</strong> y la apertura manual.</li></ul>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="switch foto video sq slow motion modo conmutador">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎚️</div><div class="t"><b>Conmutador Foto / Video / S&Q</b><span>El selector de modo en la parte superior</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Cambia entre los tres mundos de la cámara:</p>
+      <ul class="tips">
+        <li><strong>Foto</strong> — fotografía fija.</li>
+        <li><strong>Video</strong> — grabación normal.</li>
+        <li><strong>S&Q</strong> — cámara lenta/rápida (Slow & Quick).</li>
+      </ul>
+      <p>Cada modo recuerda sus propios ajustes de exposición.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="boton rec grabar video rojo movie">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔴</div><div class="t"><b>Botón REC (rojo)</b><span>Graba video desde cualquier modo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>El botón rojo grande inicia/detiene la grabación. Funciona incluso en modo Foto, pero para control fino de video conviene poner el conmutador en <strong>Video</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="rueda control dial iso compensacion drive disp">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎛️</div><div class="t"><b>Rueda de control trasera</b><span>4 direcciones + giro</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>El disco trasero es tu centro de mando rápido:</p>
+      <div class="rec-val"><span>Arriba</span><span>DISP (info en pantalla)</span></div>
+      <div class="rec-val"><span>Derecha</span><span>ISO</span></div>
+      <div class="rec-val"><span>Abajo</span><span>Compensación de exposición</span></div>
+      <div class="rec-val"><span>Izquierda</span><span>Modo de avance (Drive)</span></div>
+      <div class="rec-val"><span>Giro</span><span>Apertura / Velocidad (según modo)</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="boton fn funcion menu rapido">
+    <button class="card-head" onclick="tog(this)"><div class="chip">⚡</div><div class="t"><b>Botón Fn (Función)</b><span>Tu menú rápido de 12 casillas</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Abre una rejilla con tus 12 ajustes más usados sin entrar al menú completo. Aquí cambias el <strong>modo de exposición P/A/S/M</strong>, balance de blancos, área de enfoque, etc.</p>
+      <ul class="tips"><li>Mantén Fn sobre una casilla para reasignarla.</li></ul>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="boton c1 c2 personalizable papelera">
+    <button class="card-head" onclick="tog(this)"><div class="chip">⭐</div><div class="t"><b>Botones C1 y C2</b><span>Personalizables a tu gusto</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p><strong>C1</strong> (arriba) y <strong>C2</strong> (la papelera en captura) se pueden reasignar.</p>
+      <div class="path"><em>MENU</em> › ⚙️ › <strong>Ajuste tecla person.</strong></div>
+      <p>Buenas asignaciones: <strong>Product Showcase</strong>, <strong>Cara/Ojo AF</strong>, <strong>Foco con seguimiento</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="pantalla articulada vari angle selfie flip">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📺</div><div class="t"><b>Pantalla abatible lateral</b><span>Gírala hacia ti para vlog</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>La pantalla totalmente articulada se voltea hacia el frente. Al hacerlo, la cámara muestra el <strong>marco de grabación</strong> y un indicador rojo para que sepas que estás grabando.</p>
+      <p class="map-note">La ZV-E10 no tiene visor electrónico (EVF): todo se compone en pantalla.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ MODOS ============ -->
+<section class="section" data-sec="modos">
+  <p class="lead">La ZV-E10 no tiene dial PASM físico. Cambias de modo desde el botón <strong>Fn</strong> o el menú. Aquí cuándo usar cada uno.</p>
+
+  <div class="card" data-k="cambiar modo exposicion donde fn shoot mode">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔄</div><div class="t"><b>¿Dónde cambio de modo?</b><span>No hay rueda PASM en esta cámara</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>Fn</em> › casilla <strong>Modo de toma</strong> › P / A / S / M</div>
+      <p>También en <em>MENU › 📷/🎬 › Modo de exposición</em>. Tip: asígnalo a un botón si cambias seguido.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="modo p programa automatico facil">
+    <button class="card-head" onclick="tog(this)"><div class="chip">P</div><div class="t"><b>Modo P — Programa</b><span>La cámara decide apertura y velocidad</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Tú controlas ISO, balance de blancos y exposición; la cámara equilibra apertura/velocidad. <strong>Ideal para empezar</strong> y para situaciones rápidas.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="modo a apertura prioridad bokeh retrato profundidad">
+    <button class="card-head" onclick="tog(this)"><div class="chip">A</div><div class="t"><b>Modo A — Prioridad apertura</b><span>El más útil para aprender bokeh</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Tú eliges la <strong>apertura (f)</strong> y la cámara ajusta la velocidad. Controla la profundidad de campo:</p>
+      <ul class="tips">
+        <li><strong>f/1.8 – f/2.8</strong> → fondo muy desenfocado (retrato, producto).</li>
+        <li><strong>f/5.6 – f/8</strong> → casi todo nítido (paisaje, grupo).</li>
+      </ul>
+      <span class="pill ok">El modo recomendado para practicar</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="modo s velocidad obturacion movimiento deporte congelar">
+    <button class="card-head" onclick="tog(this)"><div class="chip">S</div><div class="t"><b>Modo S — Prioridad velocidad</b><span>Congela o difumina el movimiento</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Tú fijas la <strong>velocidad de obturación</strong>:</p>
+      <ul class="tips">
+        <li><strong>1/500 – 1/2000</strong> → congela deporte, mascotas, niños.</li>
+        <li><strong>1/15 – 1/4</strong> → estela de movimiento (con trípode).</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="modo m manual control total estudio flash">
+    <button class="card-head" onclick="tog(this)"><div class="chip">M</div><div class="t"><b>Modo M — Manual</b><span>Control total de los tres parámetros</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Tú decides apertura, velocidad e ISO. Esencial para <strong>luz constante</strong> (estudio, flash) y para que la exposición no cambie sola entre tomas. Usa la <strong>barra de exposición</strong> inferior como guía (0 = correcto).</p>
+      <p>Combínalo con <strong>ISO Auto</strong> para tener control creativo sin pelear con la luz.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="triangulo exposicion iso apertura velocidad relacion">
+    <button class="card-head" onclick="tog(this)"><div class="chip">△</div><div class="t"><b>Recordatorio: el triángulo</b><span>Cómo se compensan los 3</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Apertura ↓ f (1.8)</span><span>+ luz · - profundidad</span></div>
+      <div class="rec-val"><span>Velocidad ↑ (1/2000)</span><span>- luz · congela</span></div>
+      <div class="rec-val"><span>ISO ↑ (3200)</span><span>+ luz · + ruido</span></div>
+      <p>Si subes uno, baja otro para mantener la misma exposición.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ EXCLUSIVAS ZV ============ -->
+<section class="section" data-sec="exclusivas">
+  <p class="lead">Funciones que hacen única a la línea ZV de Sony, pensadas para creadores de contenido.</p>
+
+  <div class="card" data-k="product showcase escaparate producto enfoque rapido vlog">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📦</div><div class="t"><b>Product Showcase Setting</b><span>El enfoque salta al producto que muestras</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>Ajuste presen. de producto</strong> › Activado</div>
+      <p>Desactiva temporalmente la prioridad de cara: cuando acercas un objeto a la cámara, el foco <strong>pasa rápido de tu rostro al producto</strong> sin titubear. Clave para reseñas y unboxings.</p>
+      <span class="pill ok">Asígnalo a C1 para activarlo al vuelo</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="bokeh desenfoque fondo boton flor switch">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🌸</div><div class="t"><b>Background Defocus (Bokeh)</b><span>Fondo cremoso de un toque</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>El botón Bokeh abre el diafragma al máximo para separar el sujeto del fondo. Para que funcione bien:</p>
+      <ul class="tips">
+        <li>Usa un lente luminoso (f/1.8) si puedes.</li>
+        <li>Aleja al sujeto del fondo.</li>
+        <li>Acércate al sujeto.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="soft skin effect piel suave belleza retoque">
+    <button class="card-head" onclick="tog(this)"><div class="chip">✨</div><div class="t"><b>Soft Skin Effect</b><span>Suaviza la piel en tiempo real</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 📷/🎬 › <strong>Efecto piel suave</strong> › Bajo / Medio / Alto</div>
+      <p>Reduce imperfecciones de la piel directamente en cámara. Úsalo en <strong>Bajo</strong> para que se vea natural; en Alto puede sentirse plástico.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="face priority ae exposicion cara prioridad luz">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🙂</div><div class="t"><b>Face Priority en AE</b><span>Tu cara siempre bien expuesta</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › Exposición › <strong>Prioridad cara en AE multi</strong> › Activado</div>
+      <p>La cámara prioriza la exposición de tu rostro aunque el fondo sea muy brillante. Perfecto para vlog a contraluz o ventana detrás.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="microfono direccional viento parabrisas deadcat windscreen">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎤</div><div class="t"><b>Micrófono direccional 3 cápsulas</b><span>Y su parabrisas peludo incluido</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>El micro integrado prioriza el sonido <strong>frontal</strong> (tu voz) y reduce ruido lateral. En exteriores, monta el <strong>parabrisas (deadcat)</strong> incluido para cortar el viento.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ MENU FOTO ============ -->
+<section class="section" data-sec="foto">
+  <p class="lead">Ajustes esenciales del modo fotografía y dónde encontrarlos.</p>
+
+  <div class="card" data-k="iso sensibilidad rango auto minimo maximo ruido">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔆</div><div class="t"><b>ISO</b><span>Sensibilidad a la luz</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path">Rueda <em>Derecha</em> · o <em>Fn › ISO</em></div>
+      <p>Mantenlo lo más bajo posible. Nativo desde <strong>ISO 100</strong>. En <strong>ISO Auto</strong> define un máximo (p.ej. 6400) para limitar el ruido.</p>
+      <span class="pill ok">100–800 limpio</span><span class="pill warn">3200+ ruido visible</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="enfoque af area modo ancho zona spot seguimiento">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎯</div><div class="t"><b>Área de enfoque (AF)</b><span>Dónde mira la cámara</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>Fn</em> › <strong>Área de enfoque</strong></div>
+      <ul class="tips">
+        <li><strong>Ancho</strong> — la cámara elige (uso general).</li>
+        <li><strong>Zona / Spot flexible</strong> — tú eliges el punto.</li>
+        <li><strong>Seguimiento</strong> — fija un sujeto en movimiento.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="ojo eye af animal humano enfoque retrato">
+    <button class="card-head" onclick="tog(this)"><div class="chip">👁️</div><div class="t"><b>AF de ojo (Eye AF)</b><span>Foco clavado en la pupila</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › AF › <strong>AF cara/ojo</strong> · Sujeto: Humano / Animal</div>
+      <p>Activa el reconocimiento de ojo para retratos nítidos. Cambia a <strong>Animal</strong> para mascotas.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="balance blancos wb temperatura color kelvin tungsteno">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🌡️</div><div class="t"><b>Balance de blancos</b><span>Que los colores sean fieles</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>Fn</em> › <strong>Balance de blancos</strong></div>
+      <p>En <strong>Auto</strong> casi siempre acierta. Si grabas RAW puedes corregirlo después. Para luz mixta, fija un valor en <strong>Kelvin</strong> y mantén consistencia.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="medicion exposicion multi centro spot punto">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📊</div><div class="t"><b>Modo de medición</b><span>Cómo lee la luz la cámara</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › Exposición › <strong>Modo medición</strong></div>
+      <p><strong>Multi</strong> para uso general; <strong>Centro</strong> o <strong>Spot</strong> para sujetos a contraluz.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="drive rafaga temporizador disparo continuo bracketing">
+    <button class="card-head" onclick="tog(this)"><div class="chip">⏱️</div><div class="t"><b>Modo de avance (Drive)</b><span>Ráfaga, temporizador, bracketing</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path">Rueda <em>Izquierda</em></div>
+      <p>Disparo único, <strong>ráfaga</strong> (hasta ~11 fps), temporizador (2s/10s, ideal para selfies y evitar trepidación) y horquillado de exposición.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="perfil creativo look apariencia creative look estilo">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎨</div><div class="t"><b>Aspecto creativo / Estilo</b><span>El look de tus JPEG</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › Color/Tono › <strong>Aspecto creativo</strong></div>
+      <p>Presets de color (ST, VV, etc.). Afectan al JPEG; el RAW queda intacto. Empieza en <strong>ST (estándar)</strong>.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ MENU VIDEO ============ -->
+<section class="section" data-sec="video">
+  <p class="lead">Lo que debes saber para grabar video con buena pinta en la ZV-E10.</p>
+
+  <div class="card" data-k="resolucion 4k 1080 fhd uhd grabar formato xavc">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎬</div><div class="t"><b>Resolución y formato</b><span>4K o Full HD</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>Ajustes de grabación</strong></div>
+      <ul class="tips">
+        <li><strong>4K 24/25p</strong> — máxima nitidez, look cine. Sin recorte.</li>
+        <li><strong>4K 30p</strong> — usa recorte de sensor (~1.23x) y más rolling shutter.</li>
+        <li><strong>1080p 120fps</strong> — para cámara lenta suave.</li>
+      </ul>
+      <span class="pill warn">Ojo: 4K 30p recorta</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="velocidad obturacion regla 180 doble fps cinematico">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎞️</div><div class="t"><b>Velocidad de obturación (regla 180°)</b><span>El secreto del movimiento natural</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Pon la velocidad al <strong>doble de tus fps</strong>:</p>
+      <div class="rec-val"><span>24/25p</span><span>1/50</span></div>
+      <div class="rec-val"><span>30p</span><span>1/60</span></div>
+      <div class="rec-val"><span>60p</span><span>1/125</span></div>
+      <p>Con mucha luz necesitarás un <strong>filtro ND</strong> para mantener esta velocidad sin sobreexponer.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="picture profile slog gamma color grading hlg perfil imagen">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📈</div><div class="t"><b>Picture Profile / S-Log</b><span>Más rango dinámico para editar</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>Perfil de imagen</strong></div>
+      <p>Para empezar, graba en perfil <strong>apagado</strong> (color listo). Cuando quieras hacer color grading, prueba <strong>S-Log3</strong> o <strong>HLG</strong>, pero requieren etalonaje y exponer +1/+2 EV.</p>
+      <span class="pill">Principiante: PP off</span><span class="pill warn">S-Log: solo si editas</span>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="active steadyshot estabilizacion electronica recorte caminar">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🤸</div><div class="t"><b>SteadyShot Activo</b><span>Estabilización electrónica</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>SteadyShot</strong> › Activo</div>
+      <p>Sin IBIS, este modo electrónico es tu mejor aliado al caminar. Recorta algo de imagen, así que encuádralo más abierto. Para tomas fijas (trípode), <strong>desactívalo</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="auto iso video bloqueo exposicion ael">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔒</div><div class="t"><b>Exposición estable en video</b><span>Evita que la luz "respire"</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Graba en <strong>Modo M</strong> con velocidad fija (regla 180°) y apertura fija. Deja el <strong>ISO en Auto con tope</strong> para que la exposición no salte bruscamente al moverte entre luz y sombra.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="autofocus video velocidad sensibilidad seguimiento transicion">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎯</div><div class="t"><b>AF en video</b><span>Velocidad y suavidad del foco</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › AF › <strong>Vel. transición AF</strong> y <strong>Sensib. cambio sujeto</strong></div>
+      <p>Baja la velocidad de transición para <strong>cambios de foco suaves y cinematográficos</strong> en lugar de saltos bruscos.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ AUDIO ============ -->
+<section class="section" data-sec="audio">
+  <p class="lead">El audio es la mitad del video. La ZV-E10 te da varias opciones.</p>
+
+  <div class="card" data-k="microfono externo jack 3.5 entrada lavalier rode">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎙️</div><div class="t"><b>Entrada de micrófono (3.5mm)</b><span>Conecta un micro externo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Tiene <strong>jack de 3.5mm</strong> para micros de solapa (lavalier) o de escopeta. La cámara lo detecta automáticamente. Mejora enormemente la voz frente al micro interno.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="auriculares monitoreo headphone usb c sonido">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🎧</div><div class="t"><b>Salida de auriculares</b><span>Monitorea tu audio en vivo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>Sí, la ZV-E10 incluye <strong>jack de auriculares</strong> (poco común en su rango). Úsalo para confirmar que el micro está captando bien antes de grabar todo en vano.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="nivel grabacion audio rec level ganancia">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔊</div><div class="t"><b>Nivel de grabación de audio</b><span>Que no sature ni quede bajo</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>Nivel grabación audio</strong></div>
+      <p>Ajusta para que los picos de tu voz lleguen a <strong>−12 dB</strong> sin tocar el rojo (0 dB = saturación). Mira el vúmetro en pantalla.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="reduccion viento windscreen filtro corte">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🌬️</div><div class="t"><b>Reducción de viento</b><span>Para el micro interno en exteriores</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="path"><em>MENU</em> › 🎬 › <strong>Reducción ruido viento</strong></div>
+      <p>Actívalo en exteriores. Combínalo con el <strong>parabrisas peludo</strong> incluido para el micro de 3 cápsulas.</p>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="zapata multi interface shoe accesorio micro digital">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🔌</div><div class="t"><b>Zapata Multi Interface</b><span>Audio digital sin cables ni pilas</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <p>La zapata superior transmite <strong>audio digital</strong>. Con micros Sony compatibles (ECM-W2BT, etc.) grabas sin cable ni batería extra y con señal más limpia.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ RECETAS ============ -->
+<section class="section" data-sec="recetas">
+  <p class="lead">Puntos de partida listos para copiar. Ajusta según tu luz.</p>
+
+  <div class="card" data-k="receta vlog caminar calle hablar camara vlogging">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🚶</div><div class="t"><b>Vlog caminando</b><span>Hablándole a la cámara en la calle</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Conmutador</span><span>Video</span></div>
+      <div class="rec-val"><span>Resolución</span><span>4K 24p (o 1080 60p)</span></div>
+      <div class="rec-val"><span>Modo</span><span>M · ISO Auto (tope 6400)</span></div>
+      <div class="rec-val"><span>Velocidad</span><span>1/50 (24p)</span></div>
+      <div class="rec-val"><span>SteadyShot</span><span>Activo</span></div>
+      <div class="rec-val"><span>Foco</span><span>Cara/Ojo + Product Showcase</span></div>
+      <div class="rec-val"><span>Extra</span><span>Filtro ND si hay sol</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="receta retrato persona bokeh fondo desenfocado">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📸</div><div class="t"><b>Retrato con bokeh</b><span>Fondo cremoso, ojos nítidos</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Conmutador</span><span>Foto</span></div>
+      <div class="rec-val"><span>Modo</span><span>A (apertura)</span></div>
+      <div class="rec-val"><span>Apertura</span><span>f/1.8 – f/2.8</span></div>
+      <div class="rec-val"><span>ISO</span><span>100–400</span></div>
+      <div class="rec-val"><span>Foco</span><span>AF Ojo (Humano)</span></div>
+      <div class="rec-val"><span>Piel</span><span>Soft Skin: Bajo</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="receta producto reseña unboxing mesa tabletop">
+    <button class="card-head" onclick="tog(this)"><div class="chip">📦</div><div class="t"><b>Reseña de producto</b><span>Mostrar objetos a cámara</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Conmutador</span><span>Video</span></div>
+      <div class="rec-val"><span>Modo</span><span>M · ISO Auto</span></div>
+      <div class="rec-val"><span>Apertura</span><span>f/4 – f/5.6 (para que el producto quede nítido)</span></div>
+      <div class="rec-val"><span>Foco</span><span>Product Showcase: ON</span></div>
+      <div class="rec-val"><span>Luz</span><span>Difusa frontal · WB fijo</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="receta poca luz noche interior alto iso">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🌙</div><div class="t"><b>Poca luz / interior</b><span>Sin IBIS, cuida la velocidad</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Modo</span><span>A o M</span></div>
+      <div class="rec-val"><span>Apertura</span><span>Lo más abierta posible (f/1.8)</span></div>
+      <div class="rec-val"><span>ISO</span><span>Hasta 6400 (acepta algo de ruido)</span></div>
+      <div class="rec-val"><span>Velocidad</span><span>No bajes de 1/60 a pulso</span></div>
+      <div class="rec-val"><span>Tip</span><span>Apóyate o usa trípode</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="receta accion deporte mascota movimiento rapido rafaga">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🏃</div><div class="t"><b>Acción / mascotas</b><span>Congelar el movimiento</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Modo</span><span>S (velocidad)</span></div>
+      <div class="rec-val"><span>Velocidad</span><span>1/1000 o más</span></div>
+      <div class="rec-val"><span>Drive</span><span>Ráfaga continua</span></div>
+      <div class="rec-val"><span>Foco</span><span>AF-C + Seguimiento · Ojo Animal</span></div>
+      <div class="rec-val"><span>ISO</span><span>Auto (sube lo que haga falta)</span></div>
+    </div></div>
+  </div>
+
+  <div class="card" data-k="receta camara lenta slow motion sq 120fps">
+    <button class="card-head" onclick="tog(this)"><div class="chip">🐢</div><div class="t"><b>Cámara lenta</b><span>Slow motion suave</span></div><div class="caret">▼</div></button>
+    <div class="card-body"><div class="card-body-inner">
+      <div class="rec-val"><span>Conmutador</span><span>S&Q</span></div>
+      <div class="rec-val"><span>Captura</span><span>120 fps</span></div>
+      <div class="rec-val"><span>Reproducción</span><span>24p (= 5x lento)</span></div>
+      <div class="rec-val"><span>Velocidad</span><span>1/250 aprox.</span></div>
+      <div class="rec-val"><span>Luz</span><span>Necesita bastante luz</span></div>
+    </div></div>
+  </div>
+</section>
+
+<div class="empty" id="empty">Sin resultados. Prueba otra palabra (ISO, bokeh, audio, vlog…).</div>
+
+</main>
+
+<footer>
+  <b>VINAGA</b> · Entrenador Sony ZV-E10 · Guía de referencia<br>
+  Las rutas de menú pueden variar según la versión de firmware.
+</footer>
+
+<script>
+// ---- Tabs ----
+var tabs = document.getElementById('tabs');
+var sections = document.querySelectorAll('.section');
+tabs.addEventListener('click', function(e){
+  var b = e.target.closest('.tab');
+  if(!b) return;
+  document.getElementById('q').value='';
+  filter('');
+  tabs.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  b.classList.add('active');
+  var tab = b.dataset.tab;
+  sections.forEach(function(s){ s.classList.toggle('active', s.dataset.sec===tab); });
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ---- Accordion ----
+function tog(btn){
+  var card = btn.closest('.card');
+  card.classList.toggle('open');
+}
+
+// ---- Search across all cards ----
+var q = document.getElementById('q');
+var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+var emptyEl = document.getElementById('empty');
+
+q.addEventListener('input', function(){ filter(this.value.trim().toLowerCase()); });
+
+function filter(term){
+  if(!term){
+    // restore tab view
+    allCards.forEach(function(c){ c.style.display=''; c.classList.remove('open'); });
+    var active = tabs.querySelector('.tab.active').dataset.tab;
+    sections.forEach(function(s){ s.classList.toggle('active', s.dataset.sec===active); });
+    emptyEl.style.display='none';
+    return;
+  }
+  // search mode: show all sections, filter cards
+  sections.forEach(function(s){ s.classList.add('active'); });
+  var hits = 0;
+  allCards.forEach(function(c){
+    var hay = (c.dataset.k||'') + ' ' + c.textContent.toLowerCase();
+    var match = hay.indexOf(term) !== -1;
+    c.style.display = match ? '' : 'none';
+    if(match){ c.classList.add('open'); hits++; }
+  });
+  // hide empty sections during search
+  sections.forEach(function(s){
+    var anyVisible = Array.prototype.some.call(s.querySelectorAll('.card'), function(c){return c.style.display!=='none';});
+    s.style.display = anyVisible ? '' : 'none';
+    var lead = s.querySelector('.lead, .qs'); if(lead) lead.style.display = anyVisible ? 'none':'';
+  });
+  emptyEl.style.display = hits ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
